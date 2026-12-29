@@ -3329,7 +3329,7 @@ function applyMerged(o){const before=JSON.stringify(S);S=mergeState(S,o);if(JSON
 /* Mac (Chrome/Edge): a folder handle, read every ligne-f-progress*.json in it, write ligne-f-progress.json */
 async function permOK(ask){if(!SYNCH)return false;try{let p=await SYNCH.queryPermission({mode:"readwrite"});if(p!=="granted"&&ask)p=await SYNCH.requestPermission({mode:"readwrite"});return p==="granted"}catch(e){return false}}
 async function writeSync(){if(!await permOK())return;try{const fh=await SYNCH.getFileHandle("ligne-f-progress.json",{create:true});const w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();S.lastSync=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}catch(e){}}
-function syncSoon(){if(NSYNC){clearTimeout(syncT);syncT=setTimeout(nativeWrite,1500);return}if(!SYNCH)return;clearTimeout(syncT);syncT=setTimeout(writeSync,2500)}
+function syncSoon(){ghSoon();if(NSYNC){clearTimeout(syncT);syncT=setTimeout(nativeWrite,1500);return}if(!SYNCH)return;clearTimeout(syncT);syncT=setTimeout(writeSync,2500)}
 async function pullSync(ask){if(!await permOK(ask)){SYNC_NEEDS=!!SYNCH;return false}SYNC_NEEDS=false;let changed=false;
  try{for await (const [name,h] of SYNCH.entries()){if(h.kind==="file"&&/^ligne-f-progress.*\.json$/i.test(name)){try{const o=JSON.parse(await (await h.getFile()).text());if(applyMerged(o))changed=true}catch(e){}}}}catch(e){}
  await writeSync();if(changed)route();return true}
@@ -3355,7 +3355,7 @@ function bindSync(){const msg=$("#syncmsg");if(!msg)return;
  const n=$("#syncnow");if(n)n.onclick=async()=>{msg.textContent="Syncing…";if(NSYNC){await nativePull();msg.textContent=NINFO&&NINFO.icloud?"Synced ✓":"iCloud Drive is off on this Mac.";return}const ok=await pullSync(true);msg.textContent=ok?"Synced ✓":"Permission needed — try again."};
  const d=$("#syncdl");if(d)d.onclick=()=>saveProgressFile(msg);
  const u=$("#syncup");if(u)u.onchange=()=>{if(u.files[0])loadProgressFile(u.files[0],msg)}}
-function syncBar(){if(NSYNC)return"";if(FSA&&(location.protocol==="file:"||ISAPP)){if(!SYNCH||!SYNC_NEEDS)return"";return`<div class="band" style="padding-block:12px;background:color-mix(in srgb,var(--blue) 14%,var(--bg))"><div class="wrap row" style="justify-content:space-between"><span><b>Sync with your iPhone:</b> allow Ligne F to open your sync folder to pick up the latest progress.</span><button class="btn" id="syncgo">Sync now</button></div></div>`}
+function syncBar(){if(NSYNC||ghOn())return"";if(FSA&&(location.protocol==="file:"||ISAPP)){if(!SYNCH||!SYNC_NEEDS)return"";return`<div class="band" style="padding-block:12px;background:color-mix(in srgb,var(--blue) 14%,var(--bg))"><div class="wrap row" style="justify-content:space-between"><span><b>Sync with your iPhone:</b> allow Ligne F to open your sync folder to pick up the latest progress.</span><button class="btn" id="syncgo">Sync now</button></div></div>`}
  return`<div class="band" style="padding-block:12px;background:color-mix(in srgb,var(--blue) 14%,var(--bg))"><div class="wrap row" style="justify-content:space-between"><span class="small"><b>Studying on Mac and iPhone?</b> Load your latest progress first, save it when you finish.</span><div class="row"><label class="btn" style="display:inline-flex;align-items:center;min-height:40px">Load progress<input type="file" id="hsyncup" accept=".json,application/json" hidden></label><button class="btn ghost" id="hsyncdl" style="min-height:40px">Save progress</button></div><span class="small" id="hsyncmsg" style="flex-basis:100%"></span></div></div>`}
 function bindSyncBar(){const g=$("#syncgo");if(g)g.onclick=async()=>{await pullSync(true);home()};const m=$("#hsyncmsg");const d=$("#hsyncdl");if(d)d.onclick=()=>saveProgressFile(m);const u=$("#hsyncup");if(u)u.onchange=()=>{if(u.files[0])loadProgressFile(u.files[0],m)}}
 
@@ -3596,6 +3596,56 @@ function routineView(){S.rt=S.rt||{days:{}};const just=RT_JUST;RT_JUST=null;
  $("#gadd").onclick=ga;$("#gfr").onkeydown=e=>{if(e.key==="Enter")ga()};$("#gen").onkeydown=e=>{if(e.key==="Enter")ga()};
  const gi=$("#gimp");if(gi)gi.onclick=()=>{const k=importGapsNote();gm.textContent=k<0?" No note called “Gaps” found.":` Imported ${k} new gap${k===1?"":"s"}.`;paintGaps()};
 }
+
+/* ================= AUTOMATIC SYNC THROUGH A PRIVATE GITHUB REPOSITORY =================
+   Progress lives in ligne-f-progress.json in a private repository of the learner's own. The access key is kept only on this
+   device (localStorage "lignef-gh"), never inside the progress itself, so it is never written to iCloud, GitHub or a saved file. */
+const GHFILE="ligne-f-progress.json";
+let GH=(()=>{try{return JSON.parse(localStorage.getItem("lignef-gh")||"null")||{}}catch(e){return{}}})();
+const GH_HOSTED=!!(window.claude&&window.claude.use);   // the claude.ai page can only reach its own files, not GitHub
+const ghOn=()=>!GH_HOSTED&&!!(GH.repo&&GH.token);
+const ghKeep=()=>{try{localStorage.setItem("lignef-gh",JSON.stringify(GH))}catch(e){}};
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(String(s).replace(/\s/g,""))));
+let GH_SHA=null,GH_LAST="",GH_BUSY=null,GH_T=null,GH_PUSHED=0;
+/* compare only what mergeState shares between devices, in a fixed key order, so two devices don't keep re-saving the same progress */
+const GH_KEYS=["done","cards","exams","xp","min","spoke","last","streak","notes","rt","gaps"];
+const canon=o=>o===null||typeof o!=="object"?JSON.stringify(o):Array.isArray(o)?"["+o.map(canon).join(",")+"]":"{"+Object.keys(o).sort().filter(k=>o[k]!==undefined).map(k=>JSON.stringify(k)+":"+canon(o[k])).join(",")+"}";
+const ghSig=o=>{const x={};GH_KEYS.forEach(k=>{if(o&&o[k]!==undefined)x[k]=o[k]});return canon(x)};
+async function ghFetch(path,opt={}){const r=await fetch("https://api.github.com/repos/"+GH.repo+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+GH.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.headers||{})}});return r}
+function ghErr(r){return r.status===401?"GitHub refused the key. It may have expired: make a new one and paste it in Method › Sync with GitHub.":r.status===403?"The key can't write to that repository. Give it Contents: Read and write.":r.status===404?"GitHub can't find that repository with this key. Check the name, and that the key includes it.":"GitHub answered "+r.status+"."}
+function ghStatus(m,ok){GH.msg=m;GH.ok=!!ok;if(ok)GH.at=Date.now();ghKeep();const el=$("#ghstat");if(el)el.textContent=ghLine()}
+const ghLine=()=>!ghOn()?"Not connected on this device.":GH.ok?`Synced ${GH.at?new Date(GH.at).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"}):""} with ${GH.repo}.`:(GH.msg||"Connected to "+GH.repo+".");
+async function ghPull(){if(!ghOn())return false;const r=await ghFetch("/contents/"+GHFILE);
+ if(r.status===404){const rr=await ghFetch("");if(!rr.ok)throw ghErr(rr);GH_SHA=null;GH_LAST="";return false}
+ if(!r.ok)throw ghErr(r);const j=await r.json();GH_SHA=j.sha;let txt="";
+ if(j.content)txt=b64d(j.content);else if(j.size){const raw=await ghFetch("/contents/"+GHFILE,{headers:{Accept:"application/vnd.github.raw+json"}});if(!raw.ok)throw ghErr(raw);txt=await raw.text()}
+ let o=null;try{o=JSON.parse(txt)}catch(e){}GH_LAST=o?ghSig(o):"";return o?applyMerged(o):false}
+async function ghPush(){if(!ghOn())return;
+ for(let k=0;k<2;k++){const sig=ghSig(S);if(sig===GH_LAST)return;const body=JSON.stringify(S);const r=await ghFetch("/contents/"+GHFILE,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Ligne F progress "+new Date().toISOString(),content:b64e(body),...(GH_SHA?{sha:GH_SHA}:{})})});
+  if(r.ok){const j=await r.json();GH_SHA=j.content&&j.content.sha;GH_LAST=sig;GH_PUSHED=Date.now();return}
+  if((r.status===409||r.status===422)&&k===0){await ghPull();continue}throw ghErr(r)}}
+function ghSync(){if(!ghOn())return Promise.resolve();if(GH_BUSY)return GH_BUSY;
+ GH_BUSY=(async()=>{try{const ch=await ghPull();await ghPush();ghStatus("",true);if(ch){updateBadge();const h=location.hash||"#parcours";if(!/^#(carnet|lecon|examen|revision|test)/.test(h)&&!RC)route()}}
+  catch(e){ghStatus(typeof e==="string"?e:navigator.onLine===false?"Offline: your progress will sync when you're back online.":"Couldn't reach GitHub just now. It will try again.",false)}
+  finally{GH_BUSY=null}})();return GH_BUSY}
+function ghSoon(now){if(!ghOn())return;clearTimeout(GH_T);const wait=now?0:Math.max(15000,90000-(Date.now()-GH_PUSHED));GH_T=setTimeout(()=>{if(GH_BUSY)return ghSoon();(GH_SHA===null&&!GH_LAST?ghSync():ghPush().then(()=>ghStatus("",true)).catch(e=>{if(typeof e==="string"&&/refused|can't/.test(e))ghStatus(e,false);else ghSync()}))},wait)}
+function ghInit(){if(!ghOn())return;ghSync();
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ghSync();else ghSoon(true)});
+ window.addEventListener("focus",()=>ghSync());window.addEventListener("online",()=>ghSync());setInterval(()=>{if(document.visibilityState==="visible")ghSync()},5*60e3)}
+function ghCard(){if(GH_HOSTED)return`<h2 style="margin-top:28px" id="ghsync">Sync with GitHub</h2><div class="card"><p class="small" style="margin:0">Automatic sync works in the Home Screen app at <b>olabiyitolu.github.io/ligne-f</b> and in the Mac app. This Claude page keeps using Load and Save progress.</p></div>`;return`<h2 style="margin-top:28px" id="ghsync">Sync with GitHub</h2><div class="card"><p class="small" style="margin-top:0">Keeps your progress, notes, routine and gaps the same on your iPhone and Mac, with no Load or Save taps. Ligne F saves to <b>${GHFILE}</b> in a private repository of yours. Do this once on each device.</p>
+ <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><label class="small">Private repository<input class="ans" id="ghrepo" placeholder="username/ligne-f-progress" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(GH.repo||"")}"></label><label class="small">Access key<input class="ans" id="ghtok" type="password" placeholder="${ghOn()?"Saved on this device":"github_pat_…"}" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="ghgo">${ghOn()?"Save and sync now":"Connect"}</button>${ghOn()?`<button class="btn ghost" id="ghoff">Disconnect this device</button>`:""}</div>
+ <p class="small" id="ghstat" aria-live="polite">${esc(ghLine())}</p><p class="small muted" style="margin:0">The key stays on this device only. It isn't saved in your progress or sent anywhere except GitHub.</p></div>`}
+function bindGh(){const go=$("#ghgo");if(!go)return;const st=$("#ghstat");
+ go.onclick=async()=>{const repo=$("#ghrepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$|\/$/g,""),tok=$("#ghtok").value.trim()||GH.token||"";
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){st.textContent="Type the repository as username/name, for example OlabiyiTolu/ligne-f-progress.";return}
+  if(!tok){st.textContent="Paste the access key first.";return}
+  go.disabled=true;st.textContent="Checking with GitHub…";const prev={...GH};GH={repo,token:tok};
+  try{const r=await ghFetch("");if(!r.ok)throw ghErr(r);const j=await r.json();if(!j.private)throw"That repository is public, so anyone could read your notes. Make it private on GitHub, or use a private one.";
+   GH_SHA=null;GH_LAST="";ghKeep();const was=!prev.repo;await ghSync();if(GH.ok){st.textContent="Connected ✓ "+ghLine();if(was)ghInit()}}
+  catch(e){GH=prev;ghKeep();st.textContent=typeof e==="string"?e:"Couldn't reach GitHub. Check your connection and try again."}
+  go.disabled=false;$("#ghtok").value=""};
+ const off=$("#ghoff");if(off)off.onclick=()=>{GH={};try{localStorage.removeItem("lignef-gh")}catch(e){}method()}}
 
 /* ================= ROUTER ================= */
 /* ================= NOTES (Carnet) ================= */
@@ -3935,16 +3985,16 @@ function method(){const code=(()=>{try{return btoa(unescape(encodeURIComponent(J
  <li><a href="https://discovery.ucl.ac.uk/10143786/1/TESOL%20Quarterly%20-%202022.pdf">Shadowing and pronunciation development — TESOL Quarterly 2022</a></li>
  <li><a href="https://www.cambridge.org/core/product/A9B6DE512B6A009237FF0EE2298B88A2/core-reader">The importance of input — Cambridge</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1636777/pdf">Beyond comprehensible input — Frontiers in Psychology 2025</a></li>
  <li><a href="https://www.berlitz.com/en-ca/blog/how-long-learn-french">FSI hours for French (via Berlitz)</a> · <a href="https://www.ccfs-sorbonne.fr/en/?p=100413">CEFR levels and hours — CCFS Sorbonne</a></li></ul>
- ${syncCard()}
+ ${ghCard()}${syncCard()}
  <h2 style="margin-top:28px">Back up your progress</h2><div class="card"><p class="small muted">Progress is saved in this browser only. Copy this code somewhere safe; paste it on another device to restore.</p><textarea rows="3" id="bk" readonly>${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">Copy code</button></div><textarea rows="2" id="rs" placeholder="Paste a backup code here" style="margin-top:14px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="rsb">Restore</button><button class="btn red" id="rst">Reset all progress</button><span class="small" id="bkm"></span></div></div>
  </div></section>`;
- bindSync();
+ bindGh();bindSync();
  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);$("#bkm").textContent="Copied ✓"}catch(e){$("#bk").select();$("#bkm").textContent="Select and copy manually"}};
  $("#rsb").onclick=()=>{try{S=Object.assign(S,JSON.parse(decodeURIComponent(escape(atob($("#rs").value.trim())))));save();$("#bkm").textContent="Restored ✓"}catch(e){$("#bkm").textContent="That code didn't work"}};
  let armed=false;$("#rst").onclick=()=>{if(!armed){armed=true;$("#rst").textContent="Tap again to confirm";return}S={done:{},xp:0,streak:0,last:"",cards:{},min:0,dir:"fr",exams:{},voice:S.voice,err:{},miss:[],rate:1,type:false};save();$("#bkm").textContent="Progress reset";$("#rst").textContent="Reset all progress";armed=false}}
 
 if(!(S.setup&&S.setup.done)&&!location.hash&&Object.keys(S.done).length===0)location.hash="setup";
-route();initSync();
+route();initSync();ghInit();
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})})</script>

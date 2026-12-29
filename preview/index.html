@@ -4000,7 +4000,7 @@ function fnv(s){let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^
 function voicePref(){try{return localStorage.getItem("lignef-preview-voice2")||"natural"}catch(e){return"natural"}}
 (function(){try{const c=localStorage.getItem("lignef-preview-audidx");if(c)AUD.set=new Set(JSON.parse(c))}catch(e){}
  fetch(AUD.base+"audio/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)){AUD.set=new Set(a);try{localStorage.setItem("lignef-preview-audidx",JSON.stringify(a))}catch(e){}}}).catch(()=>{})})();
-function audEl(){if(!AUD.el){AUD.el=new Audio();AUD.el.preload="auto";try{AUD.el.preservesPitch=true;AUD.el.webkitPreservesPitch=true}catch(e){}}return AUD.el}
+function audEl(){if(!AUD.el){AUD.el=new Audio();["playing","ended","error"].forEach(e=>AUD.el.addEventListener(e,()=>{if(!/^(data|$)/.test(AUD.el.src))document.title="Ligne F · audio "+e+" "+(AUD.el.duration||0).toFixed(1)+"s"}));AUD.el.preload="auto";try{AUD.el.preservesPitch=true;AUD.el.webkitPreservesPitch=true}catch(e){}}return AUD.el}
 /* iPhone only lets a page play sound it started from a tap, so the player is unlocked on the first tap */
 document.addEventListener("pointerdown",function un(){const a=audEl();a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";a.play().catch(()=>{});document.removeEventListener("pointerdown",un,true)},true);
 function clipURL(t){if(voicePref()!=="natural"||!AUD.set)return null;const h=fnv(akey(t));return AUD.set.has(h)?AUD.base+"audio/"+h+".mp3":null}

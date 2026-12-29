@@ -383,6 +383,7 @@ h2{font-weight:750;font-weight:700;letter-spacing:-.02em}h3{letter-spacing:-.012
 /* word cards: buttons on top, word below, the same in every card */
 .vocab .word{align-items:center;align-content:flex-start}
 .vocab .word>div:last-child{flex:1 1 100%;min-width:0}
+.hero2 .big1{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3969,7 +3970,7 @@ function todayView(){const nu=nextUnit(),done=Object.keys(S.done).length,due=due
  const C=2*Math.PI*42,pct=Math.min(1,minD/tot),ui=U.indexOf(nu);
  const cta=RT.run?`<button class="btn big1" data-tgo="${RT.i}">Back to ${esc(cur.n)} · <span id="tdleft">${mmss(rtLeft())}</span> left</button>`
   :paused?`<button class="btn big1" data-tstart="${RT.i}">Resume ${esc(cur.n)} · ${mmss(RT.left)} left</button>`
-  :nx>=0?`<button class="btn big1" data-tstart="${nx}">${doneN?"Continue with":"Start"} ${esc(RB[nx].n)} · ${RB[nx].m} min</button>`
+  :nx>=0?`<button class="btn big1" data-tstart="${nx}">${doneN?"Next:":"Start"} ${esc(RB[nx].n)} · ${RB[nx].m} min</button>`
   :`<div class="fb ok" style="margin:0;text-align:center">All five blocks done today. Très bien !</div>`;
  const row=(href,ico,col,name,sub)=>`<a class="lrow" href="${href}"><span class="ic" style="background:${col}">${ic(ico)}</span><span><b>${name}</b><small>${sub}</small></span>${ic("chev")}</a>`;
  app.innerHTML=`<section class="band"><div class="wrap">

@@ -1,10 +1,10 @@
 {
  "name": "Ligne F — French A1 to C2",
  "short_name": "Ligne F",
- "start_url": "./#parcours",
+ "start_url": "./#aujourdhui",
  "scope": "./",
  "display": "standalone",
- "background_color": "#ffffff",
+ "background_color": "#f4f5f7",
  "theme_color": "#0a4fa3",
  "icons": [
   {

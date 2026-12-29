@@ -4009,8 +4009,10 @@ function clipSay(t,r,onend){const url=clipURL(t);if(!url)return false;stopClip()
  try{synth&&synth._c&&synth._c()}catch(e){}
  const a=audEl(),rate=Math.max(0.5,Math.min(1.5,(r?Math.max(0.75,r):1)*(S.rate||1)));
  const go=src=>{if(tok!==AUD.tok)return;a.onended=()=>{if(tok===AUD.tok&&onend)onend()};a.onerror=()=>{if(tok!==AUD.tok)return;sayDevice(t,r,onend)};a.src=src;a.playbackRate=rate;a.play().catch(()=>{if(tok===AUD.tok)sayDevice(t,r,onend)})};
- if(window.caches&&!navigator.onLine){caches.open("lignef-preview-audio").then(c=>c.match(url)).then(m=>m?m.blob().then(b=>go(URL.createObjectURL(b))):go(url)).catch(()=>go(url))}
- else{go(url);if(window.caches&&AUD.base!=="./")caches.open("lignef-preview-audio").then(c=>c.match(url).then(m=>m||fetch(url).then(x=>x.ok&&c.put(url,x)))).catch(()=>{})}
+ const ab=new URL(url,location.href).href;
+ const net=()=>fetch(ab).then(x=>{if(!x.ok)throw 0;if(window.caches&&AUD.base!=="./"){const y=x.clone();caches.open("lignef-preview-audio").then(c=>c.put(ab,y)).catch(()=>{})}return x.blob()});
+ (window.caches?caches.open("lignef-preview-audio").then(c=>c.match(ab)).then(m=>m?m.blob():null).catch(()=>null):Promise.resolve(null))
+  .then(b=>b||net()).then(b=>{if(tok!==AUD.tok)return;const o=URL.createObjectURL(b);const old=AUD.obj;AUD.obj=o;go(o);if(old)setTimeout(()=>URL.revokeObjectURL(old),1000)}).catch(()=>{if(tok===AUD.tok)go(url)});
  return true}
 if(synth&&!synth._c){synth._c=synth.cancel.bind(synth);try{synth.cancel=function(){stopClip();synth._c()}}catch(e){}}
 async function saveAllAudio(cb){if(!window.caches||!AUD.set)return{ok:false};const c=await caches.open("lignef-preview-audio"),all=[...AUD.set];let n=0,fail=0;

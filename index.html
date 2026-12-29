@@ -2989,7 +2989,23 @@ function headword(fr){return fr.replace(/\(.*?\)/g,"").split(/[,|/]/)[0].replace
 function exampleFor(fr){const h=headword(fr);if(!h||h.length<3)return null;const re=new RegExp("(^|[\\s'’«(])"+h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[\\s.,!?;:»)])","i");return CORPUS.find(c=>re.test(c.fr))||null}
 
 /* ================= SPEAKING CHECK (free browser speech recognition) ================= */
-const SR=ISAPP?LocalSR:(window.SpeechRecognition||window.webkitSpeechRecognition);
+/* iPhone/iPad (iOS 27): after one recognition session is cut short, later sessions stay deaf (WebKit bugs 321436, 326069).
+   Work-around reported there: a short spoken cue before each session, start right after it ends, continuous off, and never stop()/abort() a running session. */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+class IOSSR{constructor(){this.lang="fr-FR";this.maxAlternatives=1;this.interimResults=false;this.continuous=false;this._dead=false}
+ start(){const N=window.SpeechRecognition||window.webkitSpeechRecognition;const fail=e=>{this.onerror&&this.onerror({error:e});this.onend&&this.onend()};
+  if(IOSSR.busy){fail("busy");return}
+  const r=new N();r.lang=this.lang;r.continuous=false;r.interimResults=false;r.maxAlternatives=this.maxAlternatives;IOSSR.busy=r;let got=false,wd=null;
+  const fin=()=>{if(IOSSR.busy===r)IOSSR.busy=null;clearTimeout(wd)};
+  r.onstart=()=>{if(!this._dead&&this.onstart)this.onstart()};
+  r.onresult=e=>{got=true;if(!this._dead&&this.onresult)this.onresult(e)};
+  r.onerror=e=>{got=true;if(!this._dead&&this.onerror)this.onerror(e)};
+  r.onend=()=>{fin();if(!this._dead&&this.onend)this.onend()};
+  let gone=false;const go=()=>{if(gone)return;gone=true;setTimeout(()=>{try{r.start();wd=setTimeout(()=>{if(!got&&IOSSR.busy===r){IOSSR.busy=null;if(!this._dead){this._dead=true;fail("ios-stuck")}}},15000)}catch(e){fin();fail("audio-capture")}},150)};
+  try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("À vous.");u.lang="fr-FR";try{if(typeof FRV!=="undefined"&&FRV)u.voice=FRV}catch(_){}u.rate=1.1;u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,4000)}else go()}catch(e){go()}}
+ stop(){}abort(){this._dead=true}}
+const NATIVE_SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SR=ISAPP?LocalSR:(NATIVE_SR&&IOS?IOSSR:NATIVE_SR);
 const MIC='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="currentColor"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
 const micBtn=(t,cls="sm")=>`<button class="play mic ${cls}" data-mic="${esc(t)}" aria-label="Say it: ${esc(t)}" title="Say it — speaking check">${MIC}</button>`;
 function spokenForm(s){return String(s).replace(/\((?:m|f|m\.\/f|pl|adj|adv|inf|fam)\.?\)/g,"").replace(/\([^)]*\)/g,"").replace(/(\d+)\s?h\s?(\d{2})\b/g,(m,a,b)=>a+" heures "+b).replace(/(\d+)\s?h\b/g,"$1 heures").replace(/(\d+)\s?%/g,"$1 pour cent").replace(/\d+/g,m=>{const n=+m;return n<1e6?nfr(n):m}).replace(/\s+/g," ").trim()}
@@ -3010,12 +3026,12 @@ let REC=null;
 function listenCheck(target,btn){let box=btn.parentNode.querySelector(":scope > .heard");if(!box){box=document.createElement("div");box.className="heard";btn.parentNode.appendChild(box)}
  if(!SR){box.innerHTML=`<span class="small">Speaking check needs Chrome, Edge or Safari with microphone access. It works in the installed Ligne F app; the hosted page can't use the microphone.</span>`;return}
  try{if(REC)REC.abort()}catch(e){}
- const r=new SR();REC=r;r.lang="fr-FR";r.interimResults=false;r.maxAlternatives=3;btn.classList.add("rec");box.innerHTML=`<span class="small">Listening… say: <b>${esc(spokenForm(target))}</b></span>`;
+ const r=new SR();REC=r;r.lang="fr-FR";r.interimResults=false;r.maxAlternatives=3;btn.classList.add("rec");box.innerHTML=`<span class="small">${SR===IOSSR?"After « À vous », say":"Listening… say"}: <b>${esc(spokenForm(target))}</b></span>`;
  r.onresult=ev=>{const alts=[...ev.results[0]].map(x=>x.transcript);let best=null;alts.forEach(h=>{const s=scoreSpeech(target,h);if(!best||s.pct>best.pct)best={...s,h}});
   const col=best.pct>=85?"var(--ok)":best.pct>=60?"#b26a00":"var(--red)";
   box.innerHTML=`<b style="color:${col}">${best.pct}%</b> <span class="small">${best.words.map((w,i)=>`<span style="color:${best.hit.has(i)?"var(--ok)":"var(--red)"};font-weight:600">${esc(w)}</span>`).join(" ")}</span><br><span class="small muted">Heard: “${esc(best.h)}”${best.pct<85?" · red words weren't recognised — listen again and retry.":" · très bien !"}</span>`;
   if(best.pct>=85){S.spoke=(S.spoke||0)+1;bump(1)}};
- r.onerror=ev=>{box.innerHTML=`<span class="small">${ev.error==="model-missing"?"The French speech model isn't installed yet — open Method › Run setup again › Microphone to download it (once).":ev.error==="engine"?"The speech engine had a problem — try again.":ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Microphone blocked. Allow it in your browser, or use the installed Ligne F app (the hosted page can't use the microphone).":ev.error==="no-speech"?"I didn't hear anything — try again, a bit louder.":"Speech check unavailable here ("+esc(ev.error)+")."}</span>`};
+ r.onerror=ev=>{box.innerHTML=`<span class="small">${ev.error==="model-missing"?"The French speech model isn't installed yet — open Method › Run setup again › Microphone to download it (once).":ev.error==="engine"?"The speech engine had a problem — try again.":ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Microphone blocked. Allow it in your browser, or use the installed Ligne F app (the hosted page can't use the microphone).":ev.error==="no-speech"?"I didn't hear anything — try again, a bit louder.":ev.error==="busy"?"Still finishing the last check — try again in a few seconds.":ev.error==="ios-stuck"?"Your iPhone's speech recognition stopped answering. This is a known iOS problem: wait a minute, or close Ligne F fully (swipe it away) and open it again.":"Speech check unavailable here ("+esc(ev.error)+")."}</span>`};
  r.onprocessing=()=>{box.innerHTML=`<span class="small">Checking what you said…</span>`};r.onend=()=>btn.classList.remove("rec");
  try{r.start()}catch(e){box.innerHTML=`<span class="small">Couldn't start the microphone.</span>`;btn.classList.remove("rec")}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mic]");if(b){e.preventDefault();listenCheck(b.dataset.mic,b)}});
@@ -3556,7 +3572,7 @@ function routineView(){S.rt=S.rt||{days:{}};const just=RT_JUST;RT_JUST=null;
  <section class="band" id="speakbox"><div class="narrow">
  <div class="card"><h2>Speaking: talk about your day</h2><p class="muted" style="margin-top:0">Aim for 10 minutes without stopping. Don't look words up while you talk: when you reach for one, say it another way and note it afterwards.</p>
   <p class="small" style="margin:0 0 12px">Idea for today: <b lang="fr">${esc(prompt)}</b> ${playBtn(prompt,"sm")}</p>
-  <div class="row"><button class="btn" id="recgo">● Record</button><span id="recclock" class="small" style="font-variant-numeric:tabular-nums"></span>${!ISAPP&&(window.SpeechRecognition||window.webkitSpeechRecognition)?`<label class="row small"><input type="checkbox" id="reclive"> Also write down what I say</label>`:""}</div>
+  <div class="row"><button class="btn" id="recgo">● Record</button><span id="recclock" class="small" style="font-variant-numeric:tabular-nums"></span>${!ISAPP&&!IOS&&(window.SpeechRecognition||window.webkitSpeechRecognition)?`<label class="row small"><input type="checkbox" id="reclive"> Also write down what I say</label>`:""}</div>
   <div class="meter2" style="margin-top:10px"><i id="recmeter" style="background:var(--b2)"></i></div>
   <p class="small muted" id="recmsg" style="margin:8px 0 0">${ISAPP?"When you stop, the Mac writes down what you said (offline, with Whisper), so you can spot your gaps.":"Your recording stays on this device. Prefer Voice Memos? Load the file below."}</p>
   <label class="small" style="display:block;margin-top:10px">Load a recording <input type="file" id="recfile" accept="audio/*" style="font-size:14px;max-width:100%"></label>
@@ -3931,6 +3947,6 @@ if(!(S.setup&&S.setup.done)&&!location.hash&&Object.keys(S.done).length===0)loca
 route();initSync();
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})})</script>
 </body>
 </html>

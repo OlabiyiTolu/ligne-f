@@ -23,8 +23,6 @@ S.rt.days[ld(new Date())]={b:{review:now-5400e3,lesson:now-3600e3}};
 localStorage.setItem("lignef-preview-v1",JSON.stringify(S));localStorage.setItem("lignef-preview-rt",JSON.stringify({i:2,left:600000,end:0,run:false}))}catch(e){}})();</script>
 <script src="words.js"></script>
 <script src="ipa.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /*
 VOICE: confident, warm coach; clear like transit signage.
@@ -336,6 +334,50 @@ body.focus{--tabh:0px}body.focus #nav{display:none}body.focus .xclose{display:gr
 @media(hover:none){.kb{display:none}}
 .pill .ico{fill:currentColor;stroke:none}
 .rtb.done b{text-decoration:none;color:var(--mute)}
+/* ================= v6 modern pass: system font, softer surfaces, floating tab bar, gradient Today card ================= */
+:root{--blue:light-dark(#0b63e5,#3d8bff);--bg:light-dark(#f2f3f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--card2:light-dark(#f0f1f5,#2c2c2e);--rule:light-dark(#e4e6eb,#38383a);--ink:light-dark(#0b0c0f,#f5f5f7);--mute:light-dark(#686d7d,#98989f);--sel:color-mix(in srgb,var(--blue) 14%,transparent);--sh:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06),0 0 0 .5px var(--rule);--sh2:0 18px 44px rgba(16,24,40,.18),0 0 0 .5px var(--rule)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(30px,3.8vw,40px);font-weight:800;letter-spacing:-.035em}
+h2{font-weight:750;font-weight:700;letter-spacing:-.02em}h3{letter-spacing:-.012em}
+.card{border-radius:24px}
+.btn{border-radius:999px;font-weight:650;font-weight:600}
+.chip{border-radius:999px}
+.eyebrow,.sect{letter-spacing:.05em}
+.kpi{border-radius:20px}.kpi b{font-size:24px;letter-spacing:-.02em}
+.lrow .ic{border-radius:11px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+.list{padding:2px 16px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:var(--card2)}
+.seg .chip{border:0;background:transparent;min-height:38px;border-radius:11px;padding:6px 14px;font-weight:600;color:var(--ink)}
+.seg .chip.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px var(--rule)}
+.top{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid var(--rule)}
+.top::before{height:2px;opacity:.75}
+.pill{box-shadow:0 0 0 .5px var(--rule)}
+/* floating glass tab bar on iPhone */
+@media(max-width:899px){
+ :root{--tabh:calc(80px + env(safe-area-inset-bottom))}
+ #nav{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border:.5px solid var(--rule);border-radius:32px;background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(24px);backdrop-filter:saturate(1.8) blur(24px);box-shadow:0 12px 32px rgba(0,0,0,.16)}
+ #nav>a{min-height:52px;border-radius:26px;font-size:10.5px;gap:2px}
+ #nav>a.on{background:var(--sel)}
+ #nav .due{top:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 70%,transparent)}
+ .lnav{bottom:0}
+}
+@media(min-width:900px){.top{background:color-mix(in srgb,var(--card) 92%,var(--bg))}#nav>a,#nav .nav2 a{border-radius:12px}}
+/* Today: gradient routine card */
+.hero2{background:radial-gradient(120% 90% at 0% 0%,#2b7bff 0%,transparent 60%),linear-gradient(150deg,#0b5fe0 0%,#3b49df 55%,#6a3fd4 100%);color:#fff;box-shadow:0 20px 44px color-mix(in srgb,#3b49df 30%,transparent)}
+.hero2 h2{color:#fff}.hero2 .muted{color:rgba(255,255,255,.8)}
+.hero2 .ring .rbg{stroke:rgba(255,255,255,.22)}.hero2 .ring .rfg{stroke:#fff}.hero2 .ringtx span{color:rgba(255,255,255,.8)}
+.hero2 .tblock{background:rgba(255,255,255,.13);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero2 .tblock .tdot{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.hero2 .tblock.done .tdot{background:#fff;color:#2a47d8;box-shadow:none}
+.hero2 .tblock.done .tname{color:rgba(255,255,255,.72)}
+.hero2 .tblock.run{box-shadow:inset 0 0 0 2px #fff;background:rgba(255,255,255,.22)}
+.hero2 .tmin{color:rgba(255,255,255,.78)}
+.hero2 .big1{background:#fff;color:#1f3fc4;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hero2 .fb.ok{background:rgba(255,255,255,.18);color:#fff}
+.nextl{border-left:0;box-shadow:var(--sh),inset 5px 0 0 var(--lc)}
+.flash{border-radius:28px}.flash .big{letter-spacing:-.02em}
+.rtcur{box-shadow:var(--sh),inset 0 4px 0 var(--pc)}
+.info{border-radius:22px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3176,7 +3218,7 @@ class IOSSR{constructor(){this.lang="fr-FR";this.maxAlternatives=1;this.interimR
   try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("À vous.");u.lang="fr-FR";try{if(typeof FRV!=="undefined"&&FRV)u.voice=FRV}catch(_){}u.rate=1.1;u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,4000)}else go()}catch(e){go()}}
  stop(){}abort(){this._dead=true}}
 const NATIVE_SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const SR=ISAPP?LocalSR:(NATIVE_SR&&IOS?IOSSR:NATIVE_SR);
+let SR=ISAPP?LocalSR:(NATIVE_SR&&IOS?IOSSR:NATIVE_SR);
 const MIC='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="currentColor"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
 const micBtn=(t,cls="sm")=>`<button class="play mic ${cls}" data-mic="${esc(t)}" aria-label="Say it: ${esc(t)}" title="Say it — speaking check">${MIC}</button>`;
 function spokenForm(s){return String(s).replace(/\((?:m|f|m\.\/f|pl|adj|adv|inf|fam)\.?\)/g,"").replace(/\([^)]*\)/g,"").replace(/(\d+)\s?h\s?(\d{2})\b/g,(m,a,b)=>a+" heures "+b).replace(/(\d+)\s?h\b/g,"$1 heures").replace(/(\d+)\s?%/g,"$1 pour cent").replace(/\d+/g,m=>{const n=+m;return n<1e6?nfr(n):m}).replace(/\s+/g," ").trim()}
@@ -3599,7 +3641,8 @@ function vscore(v){let s=0;if(/fr[-_]FR/i.test(v.lang))s+=10;else if(/^fr/i.test
 function pickVoice(){try{FRVS=synth.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a));FRV=FRVS.find(v=>v.name===S.voice)||FRVS[0]||null}catch(e){}}
 if(synth){pickVoice();synth.onvoiceschanged=()=>{const had=FRVS.length;pickVoice();if(!had&&FRVS.length){const h=location.hash||"#aujourdhui";if((h==="#aujourdhui"||h==="#parcours")&&typeof route==="function")route();else if(h==="#setup"&&typeof setup==="function")setup()}}}
 let rate=1;
-function say(t,r,onend,vi,voice){if(!synth){onend&&onend();return}try{synth.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,", ").replace(/___/g," ").replace(/\s\/\s/g,", "));
+function say(t,r,onend,vi,voice){if(!voice&&clipSay(t,r,onend))return;sayDevice(t,r,onend,vi,voice)}
+function sayDevice(t,r,onend,vi,voice){if(!synth){onend&&onend();return}try{synth.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,", ").replace(/___/g," ").replace(/\s\/\s/g,", "));
  let v=voice||FRV;if(!voice&&vi!=null){const ff=FRVS.filter(x=>/fr[-_]FR/i.test(x.lang));const pool=ff.length>1?ff:FRVS;if(pool.length>1)v=pool[vi%pool.length];else u.pitch=vi%2?0.8:1.15}
  u.lang=v?v.lang:"fr-FR";if(v)u.voice=v;u.rate=Math.max(0.4,Math.min(1.6,(r||1)*(S.rate||1)*0.95));if(onend)u.onend=onend;synth.speak(u)}catch(e){onend&&onend()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.preventDefault();say(b.dataset.say,b.dataset.slow?0.6:null,null,b.dataset.v!=null?+b.dataset.v:null)}});
@@ -3927,7 +3970,7 @@ function todayView(){const nu=nextUnit(),done=Object.keys(S.done).length,due=due
  app.innerHTML=`<section class="band"><div class="wrap">
  <div class="thead"><div><p class="eyebrow">${esc(date)}</p><h1 style="margin:0">${greet} !</h1></div></div>
  <div class="tgrid"><div class="tcol">
-  <div class="card"><div class="dayhead"><div class="ringw"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rbg"/><circle cx="50" cy="50" r="42" class="rfg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}"/></svg><div class="ringtx"><b>${minD}</b><span>of ${tot} min</span></div></div>
+  <div class="card hero2"><div class="dayhead"><div class="ringw"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rbg"/><circle cx="50" cy="50" r="42" class="rfg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}"/></svg><div class="ringtx"><b>${minD}</b><span>of ${tot} min</span></div></div>
    <div><h2 style="margin:0 0 4px">Today's routine</h2><p class="muted" style="margin:0">${doneN} of 5 blocks done${rs?` · ${rs}-day routine streak`:""}</p></div></div>
    <div class="tblocks">${RB.map((b,i)=>`<button class="tblock ${rtDone(b.id)?"done":""} ${RT.run&&RT.i===i?"run":""}" data-tgo="${i}" style="--pc:${b.c}"><span class="tdot">${rtDone(b.id)?ic("check"):i+1}</span><span class="tname">${esc(b.n)}</span><span class="tmin">${RT.run&&RT.i===i?"running":b.m+" min"}</span></button>`).join("")}</div>
    ${cta}</div>
@@ -3950,6 +3993,90 @@ function todayView(){const nu=nextUnit(),done=Object.keys(S.done).length,due=due
  document.querySelectorAll("[data-tgo]").forEach(x=>x.onclick=()=>{const i=+x.dataset.tgo;if(!RT.run&&RT.i!==i)rtSel(i);location.hash="routine"});
  bindSyncBar();bindAsrBanner();const vok=$("#vok");if(vok)vok.onclick=()=>{S.voiceOK=1;save();route()};
  rtPaint()}
+/* ================= v6: natural French voice (pre-recorded with Kokoro) ================= */
+const AUD={base:"../",set:null,el:null,tok:0};
+function akey(t){return String(t).replace(/\(e\)|\(s\)|\(es\)/g,"").normalize("NFC").replace(/\s+/g," ").trim()}
+function fnv(s){let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^=ch;h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
+function voicePref(){try{return localStorage.getItem("lignef-preview-voice2")||"natural"}catch(e){return"natural"}}
+(function(){try{const c=localStorage.getItem("lignef-preview-audidx");if(c)AUD.set=new Set(JSON.parse(c))}catch(e){}
+ fetch(AUD.base+"audio/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)){AUD.set=new Set(a);try{localStorage.setItem("lignef-preview-audidx",JSON.stringify(a))}catch(e){}}}).catch(()=>{})})();
+function audEl(){if(!AUD.el){AUD.el=new Audio();AUD.el.preload="auto";try{AUD.el.preservesPitch=true;AUD.el.webkitPreservesPitch=true}catch(e){}}return AUD.el}
+/* iPhone only lets a page play sound it started from a tap, so the player is unlocked on the first tap */
+document.addEventListener("pointerdown",function un(){const a=audEl();a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";a.play().catch(()=>{});document.removeEventListener("pointerdown",un,true)},true);
+function clipURL(t){if(voicePref()!=="natural"||!AUD.set)return null;const h=fnv(akey(t));return AUD.set.has(h)?AUD.base+"audio/"+h+".mp3":null}
+function stopClip(){AUD.tok++;const a=AUD.el;if(a){a.onended=null;a.onerror=null;try{a.pause()}catch(e){}}}
+function clipSay(t,r,onend){const url=clipURL(t);if(!url)return false;stopClip();const tok=AUD.tok;
+ try{synth&&synth._c&&synth._c()}catch(e){}
+ const a=audEl(),rate=Math.max(0.5,Math.min(1.5,(r?Math.max(0.75,r):1)*(S.rate||1)));
+ const go=src=>{if(tok!==AUD.tok)return;a.onended=()=>{if(tok===AUD.tok&&onend)onend()};a.onerror=()=>{if(tok!==AUD.tok)return;sayDevice(t,r,onend)};a.src=src;a.playbackRate=rate;a.play().catch(()=>{if(tok===AUD.tok)sayDevice(t,r,onend)})};
+ if(window.caches&&!navigator.onLine){caches.open("lignef-preview-audio").then(c=>c.match(url)).then(m=>m?m.blob().then(b=>go(URL.createObjectURL(b))):go(url)).catch(()=>go(url))}
+ else{go(url);if(window.caches&&AUD.base!=="./")caches.open("lignef-preview-audio").then(c=>c.match(url).then(m=>m||fetch(url).then(x=>x.ok&&c.put(url,x)))).catch(()=>{})}
+ return true}
+if(synth&&!synth._c){synth._c=synth.cancel.bind(synth);try{synth.cancel=function(){stopClip();synth._c()}}catch(e){}}
+async function saveAllAudio(cb){if(!window.caches||!AUD.set)return{ok:false};const c=await caches.open("lignef-preview-audio"),all=[...AUD.set];let n=0,fail=0;
+ const keys=new Set((await c.keys()).map(r=>r.url));
+ for(let i=0;i<all.length;i+=8){await Promise.all(all.slice(i,i+8).map(async h=>{const u=new URL(AUD.base+"audio/"+h+".mp3",location.href).href;if(!keys.has(u)){try{const x=await fetch(u);if(x.ok)await c.put(u,x);else fail++}catch(e){fail++}}n++}));cb&&cb(n,all.length)}
+ return{ok:!fail,fail}}
+function voiceCard(){const v=voicePref(),n=AUD.set?AUD.set.size:0;return`<div class="card" style="margin-top:16px"><h3>French voice</h3>
+ <div class="seg" role="radiogroup" aria-label="French voice">${[["natural","Natural voice"],["device","Device voice"]].map(([k,l])=>`<button class="chip ${v===k?"on":""}" role="radio" aria-checked="${v===k}" data-vp="${k}">${l}</button>`).join("")}</div>
+ <p class="small muted" style="margin:10px 0 0">${v==="natural"?`Lessons, words, phrases and stories play a natural French voice recorded for Ligne F${n?` (${n.toLocaleString()} recordings)`:""}. Anything else, like your notes, uses your device's voice.`:"Everything is read by your device's built-in voice."}</p>
+ ${v==="natural"&&window.caches?`<div class="row" style="margin-top:12px"><button class="btn ghost" id="aall">Save all audio for offline use</button><span class="small muted" id="aallm">About 60 MB. Clips you play are saved anyway.</span></div>`:""}
+ <div class="row" style="margin-top:12px"><button class="btn ghost" data-say="Bonjour ! Je m'appelle Hugo et j'habite à Lyon.">Hear a sample</button></div></div>`}
+function bindVoiceCard(){document.querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("lignef-preview-voice2",b.dataset.vp)}catch(e){}method()});
+ const g=$("#aall");if(g)g.onclick=async()=>{g.disabled=true;const m=$("#aallm");const r=await saveAllAudio((n,t)=>{m.textContent=`Saving… ${n} of ${t}`});m.textContent=r.ok?"All audio saved on this device ✓":"Some clips couldn't be saved. Check your connection and try again.";g.disabled=false}}
+
+/* ================= v6: Whisper speaking check inside the browser (opt-in, iPhone and other browsers) ================= */
+const WW={worker:null,pend:new Map(),id:0,warm:null};
+function wwOn(){try{return localStorage.getItem("lignef-preview-ww")==="on"}catch(e){return false}}
+function wwWorker(){if(WW.worker)return WW.worker;
+ const src=`import {pipeline,env} from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/dist/transformers.min.js";
+env.allowLocalModels=false;let asr=null;
+async function load(p){if(asr)return asr;let f16=false;try{const ad=navigator.gpu&&await navigator.gpu.requestAdapter();f16=!!(ad&&ad.features.has("shader-f16"))}catch(e){}
+ const ids=["onnx-community/whisper-small","Xenova/whisper-small"];let err=null;
+ for(const id of ids){if(f16){try{asr=await pipeline("automatic-speech-recognition",id,{device:"webgpu",dtype:{encoder_model:"fp16",decoder_model_merged:"q4"},progress_callback:p});return asr}catch(e){err=e}}
+  try{asr=await pipeline("automatic-speech-recognition",id,{device:"wasm",dtype:"q8",progress_callback:p});return asr}catch(e){err=e}}
+ throw err}
+self.onmessage=async e=>{const m=e.data;try{if(m.type==="load"){await load(x=>self.postMessage({id:m.id,progress:x}));self.postMessage({id:m.id,ok:true})}
+ else{const a=await load(()=>{});const r=await a(m.audio,{language:"french",task:"transcribe"});self.postMessage({id:m.id,ok:true,text:r.text})}}catch(err){self.postMessage({id:m.id,ok:false,error:String(err&&err.message||err)})}};`;
+ WW.worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})),{type:"module"});
+ WW.worker.onmessage=e=>{const m=e.data,p=WW.pend.get(m.id);if(!p)return;if(m.progress){p.prog&&p.prog(m.progress);return}WW.pend.delete(m.id);p.res(m)};
+ WW.worker.onerror=()=>{for(const p of WW.pend.values())p.res({ok:false,error:"worker"});WW.pend.clear();WW.worker=null;WW.warm=null};return WW.worker}
+function wwCall(msg,prog){return new Promise(res=>{const id=++WW.id;WW.pend.set(id,{res,prog});try{wwWorker().postMessage({...msg,id})}catch(e){WW.pend.delete(id);res({ok:false,error:"worker"})}})}
+class WebSR extends LocalSR{_run(){return this._runWhisper()}}
+WebSR.prototype._runWhisper=async function(){
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){throw{error:"not-allowed"}}
+ if(!WW.warm)WW.warm=wwCall({type:"load"});
+ const ctx=new (window.AudioContext||window.webkitAudioContext)(),sr=ctx.sampleRate,src=ctx.createMediaStreamSource(stream),node=ctx.createScriptProcessor(4096,1,1);
+ const chunks=[],lv=[];let heard=false,last=Date.now(),floor=0.003;
+ node.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));chunks.push(d);let q=0;for(let i=0;i<d.length;i++)q+=d[i]*d[i];const rms=Math.sqrt(q/d.length);lv.push(rms);
+  if(lv.length<=2)floor=Math.max(floor,rms);if(rms>Math.max(0.012,floor*3)){heard=true;last=Date.now()}};
+ src.connect(node);node.connect(ctx.destination);this.onstart&&this.onstart();const t0=Date.now();
+ await new Promise(r=>{const iv=setInterval(()=>{const n=Date.now();if(this._stop||(heard&&n-last>1300)||(!heard&&n-t0>8000)||n-t0>20000){clearInterval(iv);r()}},60)});
+ try{node.disconnect();src.disconnect();stream.getTracks().forEach(t=>t.stop());ctx.close()}catch(_){}
+ if(!heard){if(!this._stop)this.onerror&&this.onerror({error:"no-speech"});this.onend&&this.onend();return}
+ const thr=Math.max(0.008,floor*2);let a=lv.findIndex(x=>x>thr),b=lv.length-1;while(b>a&&lv[b]<=thr)b--;a=Math.max(0,a-2);b=Math.min(lv.length-1,b+3);
+ const part=chunks.slice(a,b+1),raw=new Float32Array(part.reduce((n,c)=>n+c.length,0));let o=0;part.forEach(c=>{raw.set(c,o);o+=c.length});
+ const k=sr/16000,all=new Float32Array(Math.floor(raw.length/k)+8000);for(let i=0;i<all.length-8000;i++)all[i]=raw[Math.floor(i*k)];
+ let peak=0;for(let i=0;i<all.length;i++)peak=Math.max(peak,Math.abs(all[i]));if(peak>0&&peak<0.5){const g=Math.min(8,0.7/peak);for(let i=0;i<all.length;i++)all[i]*=g}
+ this.onprocessing&&this.onprocessing();
+ const w=await WW.warm;if(!w||!w.ok){WW.warm=null;this.onerror&&this.onerror({error:"engine"});this.onend&&this.onend();return}
+ const r=await wwCall({type:"rec",audio:all});
+ const text=(r&&r.ok&&r.text||"").replace(/\s+/g," ").trim();
+ if(!r||!r.ok)this.onerror&&this.onerror({error:"engine"});
+ else if(!text||/amara\.org|sous-titr|merci d'avoir regard|abonnez-vous/i.test(text))this.onerror&&this.onerror({error:"no-speech"});
+ else this.onresult&&this.onresult({results:[[{transcript:text}]]});
+ this.onend&&this.onend()};
+if(!ISAPP&&wwOn()&&navigator.mediaDevices)SR=WebSR;
+function listenCard(){if(ISAPP)return`<div class="card" style="margin-top:16px"><h3>Speaking check</h3><p class="small muted" style="margin:0">On this Mac the speaking check uses Whisper large-v3-turbo, offline. It's the most accurate option Ligne F has.</p></div>`;
+ const on=wwOn();return`<div class="card" style="margin-top:16px"><h3>Speaking check</h3>
+ <div class="seg" role="radiogroup" aria-label="Speaking check">${[["apple",IOS?"Apple (built in)":"Browser (built in)"],["ww","Whisper small"]].map(([k,l])=>`<button class="chip ${(on?"ww":"apple")===k?"on":""}" role="radio" aria-checked="${(on?"ww":"apple")===k}" data-ww="${k}">${l}</button>`).join("")}</div>
+ <p class="small muted" style="margin:10px 0 0">${on?"Whisper small runs on this device after a one-time download of about 250 MB. It can take a few seconds to check each sentence. If it can't run here, Ligne F tells you, and you can switch back.":"Uses your device's own speech recognition: instant and nothing to download. Whisper small is an optional extra you can try."}</p>
+ ${on?`<div class="row" style="margin-top:12px"><button class="btn ghost" id="wwget">Download and test Whisper</button></div><div class="meter2" style="margin-top:10px"><i id="wwbar"></i></div><p class="small" id="wwmsg" style="margin:6px 0 0"></p>`:""}</div>`}
+function bindListenCard(){document.querySelectorAll("[data-ww]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("lignef-preview-ww",b.dataset.ww==="ww"?"on":"off")}catch(e){}SR=b.dataset.ww==="ww"&&navigator.mediaDevices?WebSR:(NATIVE_SR&&IOS?IOSSR:NATIVE_SR);method()});
+ const g=$("#wwget");if(g)g.onclick=async()=>{g.disabled=true;const m=$("#wwmsg"),bar=$("#wwbar"),files={};m.textContent="Starting the download…";
+  const r=await (WW.warm=wwCall({type:"load"},p=>{if(p&&p.file&&p.total){files[p.file]=[p.loaded||0,p.total];const t=Object.values(files).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);bar.style.width=(t[0]/t[1]*100).toFixed(0)+"%";m.textContent=`Downloading… ${Math.round(t[0]/1048576)} of ${Math.round(t[1]/1048576)} MB`}}));
+  if(r&&r.ok){bar.style.width="100%";m.innerHTML="Whisper is ready on this device ✓ Try the microphone below.";const t=document.createElement("div");t.className="word";t.style.marginTop="10px";t.innerHTML=`<span style="flex:1"><b lang="fr">Je voudrais un café, s'il vous plaît.</b></span>${micBtn("Je voudrais un café, s'il vous plaît.")}`;m.after(t)}
+  else{WW.warm=null;m.textContent="Whisper couldn't run on this device ("+(r&&r.error||"unknown")+"). Switch back to the built-in option.";g.disabled=false}}}
 
 /* ================= HOME + MAP ================= */
 const nextUnit=()=>U.find(u=>!S.done[u.id])||U[U.length-1];
@@ -4196,7 +4323,8 @@ function method(){const code=(()=>{try{return btoa(unescape(encodeURIComponent(J
  ["Assessment","A placement test to find your level, practice that re-tests your mistakes, spaced review that measures what you remember over time, and a checkpoint exam at the end of every level with a skill-by-skill breakdown."]];
  const cnt=l=>U.filter(u=>u.lv===l).length;
  app.innerHTML=`<section class="band"><div class="narrow"><h1>Settings</h1>
- <div class="card"><h3>Appearance</h3><div class="row" role="radiogroup" aria-label="Appearance">${["auto","light","dark"].map(t=>`<button class="chip ${themeNow()===t?"on":""}" role="radio" aria-checked="${themeNow()===t}" data-thm="${t}">${{auto:"Match my device",light:"Light",dark:"Dark"}[t]}</button>`).join("")}</div></div>
+ <div class="card"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Appearance">${["auto","light","dark"].map(t=>`<button class="chip ${themeNow()===t?"on":""}" role="radio" aria-checked="${themeNow()===t}" data-thm="${t}">${{auto:"Match my device",light:"Light",dark:"Dark"}[t]}</button>`).join("")}</div></div>
+ ${voiceCard()}${listenCard()}
  ${ghCard()}${syncCard()}
  <div class="card" style="margin:16px 0 0"><div class="row" style="justify-content:space-between"><span><b>Setup checklist</b>: voice, microphone, native recordings, sync.</span><a class="btn ghost" style="text-decoration:none" href="#setup">Run setup again</a></div></div>
  <h2 style="margin-top:28px">Back up your progress</h2><div class="card"><p class="small muted">Progress is saved in this browser only. Copy this code somewhere safe; paste it on another device to restore.</p><textarea rows="3" id="bk" readonly>${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">Copy code</button></div><textarea rows="2" id="rs" placeholder="Paste a backup code here" style="margin-top:14px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="rsb">Restore</button><button class="btn red" id="rst">Reset all progress</button><span class="small" id="bkm"></span></div></div>
@@ -4224,7 +4352,7 @@ function method(){const code=(()=>{try{return btoa(unescape(encodeURIComponent(J
  <li><a href="https://www.cambridge.org/core/product/A9B6DE512B6A009237FF0EE2298B88A2/core-reader">The importance of input — Cambridge</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1636777/pdf">Beyond comprehensible input — Frontiers in Psychology 2025</a></li>
  <li><a href="https://www.berlitz.com/en-ca/blog/how-long-learn-french">FSI hours for French (via Berlitz)</a> · <a href="https://www.ccfs-sorbonne.fr/en/?p=100413">CEFR levels and hours — CCFS Sorbonne</a></li></ul>
  </div></section>`;
- bindGh();bindSync();document.querySelectorAll("[data-thm]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.thm);method()});
+ bindGh();bindSync();bindVoiceCard();bindListenCard();document.querySelectorAll("[data-thm]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.thm);method()});
  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);$("#bkm").textContent="Copied ✓"}catch(e){$("#bk").select();$("#bkm").textContent="Select and copy manually"}};
  $("#rsb").onclick=()=>{try{S=Object.assign(S,JSON.parse(decodeURIComponent(escape(atob($("#rs").value.trim())))));save();$("#bkm").textContent="Restored ✓"}catch(e){$("#bkm").textContent="That code didn't work"}};
  let armed=false;$("#rst").onclick=()=>{if(!armed){armed=true;$("#rst").textContent="Tap again to confirm";return}S={done:{},xp:0,streak:0,last:"",cards:{},min:0,dir:"fr",exams:{},voice:S.voice,err:{},miss:[],rate:1,type:false};save();$("#bkm").textContent="Progress reset";$("#rst").textContent="Reset all progress";armed=false}}

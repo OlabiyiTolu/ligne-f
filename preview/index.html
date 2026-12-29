@@ -349,7 +349,9 @@ h2{font-weight:750;font-weight:700;letter-spacing:-.02em}h3{letter-spacing:-.012
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:var(--card2)}
 .seg .chip{border:0;background:transparent;min-height:38px;border-radius:11px;padding:6px 14px;font-weight:600;color:var(--ink)}
 .seg .chip.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px var(--rule)}
-.top{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid var(--rule)}
+.top{border-bottom:.5px solid var(--rule)}
+/* the frosted glass sits on a layer behind the header, because a blur on the header itself would pin the tab bar to the header */
+@media(max-width:899px){.top{background:transparent}.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}}
 .top::before{height:2px;opacity:.75}
 .pill{box-shadow:0 0 0 .5px var(--rule)}
 /* floating glass tab bar on iPhone */

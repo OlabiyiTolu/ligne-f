@@ -4021,7 +4021,8 @@ function voiceCard(){const v=voicePref(),n=AUD.set?AUD.set.size:0;return`<div cl
  <div class="seg" role="radiogroup" aria-label="French voice">${[["natural","Natural voice"],["device","Device voice"]].map(([k,l])=>`<button class="chip ${v===k?"on":""}" role="radio" aria-checked="${v===k}" data-vp="${k}">${l}</button>`).join("")}</div>
  <p class="small muted" style="margin:10px 0 0">${v==="natural"?`Lessons, words, phrases and stories play a natural French voice recorded for Ligne F${n?` (${n.toLocaleString()} recordings)`:""}. Anything else, like your notes, uses your device's voice.`:"Everything is read by your device's built-in voice."}</p>
  ${v==="natural"&&window.caches?`<div class="row" style="margin-top:12px"><button class="btn ghost" id="aall">Save all audio for offline use</button><span class="small muted" id="aallm">About 60 MB. Clips you play are saved anyway.</span></div>`:""}
- <div class="row" style="margin-top:12px"><button class="btn ghost" data-say="Bonjour ! Je m'appelle Hugo et j'habite à Lyon.">Hear a sample</button></div></div>`}
+ <div class="row" style="margin-top:12px"><button class="btn ghost" data-say="Je m'appelle Hugo et j'habite à Lyon.">Hear a sample</button></div>
+ <p class="small muted" style="margin:12px 0 0">The natural voice is Kokoro (Apache 2.0 licence), speaking with the SIWIS French voice data by Honnet et al. (CC BY 4.0).</p></div>`}
 function bindVoiceCard(){document.querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("lignef-preview-voice2",b.dataset.vp)}catch(e){}method()});
  const g=$("#aall");if(g)g.onclick=async()=>{g.disabled=true;const m=$("#aallm");const r=await saveAllAudio((n,t)=>{m.textContent=`Saving… ${n} of ${t}`});m.textContent=r.ok?"All audio saved on this device ✓":"Some clips couldn't be saved. Check your connection and try again.";g.disabled=false}}
 

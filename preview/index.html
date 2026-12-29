@@ -3756,7 +3756,7 @@ function routineView(){S.rt=S.rt||{days:{}};const just=RT_JUST;RT_JUST=null;
   <div class="row" style="margin-top:10px"><button class="btn" id="gadd">Add to Gaps</button>${nlist().some(x=>/^\s*(mes\s+)?(gaps?|lacunes?)\s*$/i.test(x.title||""))?`<button class="btn ghost" id="gimp">Import my “Gaps” note</button>`:""}<span class="small" id="gmsg" aria-live="polite"></span></div>
   <div id="glist" style="margin-top:14px"></div></div>
  </div></section>`;
- rtPaint();paintRecUI();paintRecs();paintGaps();recsLoad();
+ rtPaint();paintRecUI();paintRecs();paintGaps();recsLoad();{const sb=$(".rtblocks"),on=$(".rtb.on");if(sb&&on&&sb.scrollWidth>sb.clientWidth)sb.scrollLeft=Math.max(0,on.offsetLeft-sb.offsetLeft-16)}
  document.querySelectorAll("[data-rb]").forEach(x=>x.onclick=()=>{const i=+x.dataset.rb;if(RT.run&&RT.i!==i)RT.left=rtLeft(),RT.run=false;if(RT.i!==i)rtSel(i);RT_JUST=null;routineView()});
  $("#rtgo").onclick=()=>{RT.run?rtPause():rtStart();routineView()};
  $("#rtreset").onclick=()=>{rtReset()};

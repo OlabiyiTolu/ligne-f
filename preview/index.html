@@ -229,7 +229,7 @@ input.ans,textarea{background:var(--card);border:1.5px solid var(--rule);font-si
 .play.mic.rec{animation:ring 1.1s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.fb,.opt.bad,.opt.good,.flash #back,.play.mic.rec{animation:none}.btn,.opt,a.card{transition:none}}
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 97%,transparent);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}
 .top::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--a1) 0 16.6%,var(--a2) 16.6% 33.3%,var(--b1) 33.3% 50%,var(--b2) 50% 66.6%,var(--c1) 66.6% 83.3%,var(--c2) 83.3%);opacity:.9}
 .tb{display:flex;align-items:center;gap:8px;height:56px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .tbsp{flex:1}
@@ -287,9 +287,9 @@ body.focus{--tabh:0px}body.focus #nav{display:none}body.focus .xclose{display:gr
 .tblock.run{box-shadow:inset 0 0 0 2px var(--pc)}
 .big1{width:100%;min-height:56px;font-size:17.5px;border-radius:16px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.kpi{background:var(--card);border-radius:16px;padding:12px 12px 10px;box-shadow:var(--sh);text-decoration:none;display:block;min-width:0}
+.kpi{background:var(--card);border-radius:16px;padding:11px 10px 9px;box-shadow:var(--sh);text-decoration:none;display:block;min-width:0}
 .kpi b{display:flex;align-items:center;gap:3px;font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi b small{font-size:14px;color:var(--mute);font-weight:700}
-.kpi span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{display:block;font-size:12px;line-height:1.25;color:var(--mute)}
 .kpi .ico{width:19px;height:19px;color:#f26b1d;fill:currentColor;stroke:none}
 .nextl{border-left:6px solid var(--lc)}
 .list{padding:4px 16px}
@@ -3927,7 +3927,7 @@ function todayView(){const nu=nextUnit(),done=Object.keys(S.done).length,due=due
  <div class="thead"><div><p class="eyebrow">${esc(date)}</p><h1 style="margin:0">${greet} !</h1></div></div>
  <div class="tgrid"><div class="tcol">
   <div class="card"><div class="dayhead"><div class="ringw"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rbg"/><circle cx="50" cy="50" r="42" class="rfg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}"/></svg><div class="ringtx"><b>${minD}</b><span>of ${tot} min</span></div></div>
-   <div><h2 style="margin:0 0 4px">Today's routine</h2><p class="muted" style="margin:0">${doneN} of 5 blocks done${rs?` · ${rs} day streak`:""}</p></div></div>
+   <div><h2 style="margin:0 0 4px">Today's routine</h2><p class="muted" style="margin:0">${doneN} of 5 blocks done${rs?` · ${rs}-day routine streak`:""}</p></div></div>
    <div class="tblocks">${RB.map((b,i)=>`<button class="tblock ${rtDone(b.id)?"done":""} ${RT.run&&RT.i===i?"run":""}" data-tgo="${i}" style="--pc:${b.c}"><span class="tdot">${rtDone(b.id)?ic("check"):i+1}</span><span class="tname">${esc(b.n)}</span><span class="tmin">${RT.run&&RT.i===i?"running":b.m+" min"}</span></button>`).join("")}</div>
    ${cta}</div>
   ${pend?`<a class="card lrow" href="#examen-${pend.toLowerCase()}"><span class="ic" style="background:${LV[pend].c}">${ic("star")}</span><span><b>${pend} checkpoint exam</b><small>You've finished every ${pend} station. About 20 minutes.</small></span>${ic("chev")}</a>`:""}

@@ -3905,7 +3905,7 @@ document.querySelectorAll("i[data-ic]").forEach(e=>{e.outerHTML=ic(e.dataset.ic)
 function navMark(h){document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v.split(" ").some(v=>v.endsWith("-")?h.startsWith(v):h===v||h.startsWith(v+"-"))));
  const f=/^(lecon-|examen-|test$|setup$)/.test(h);document.body.classList.toggle("focus",f);
  const x=$("#xclose");if(x)x.href=h==="setup"?"#aujourdhui":(h.startsWith("examen")||h==="test")?"#pratique":"#parcours";
- const g=document.querySelector(".tb .gear");if(g)g.classList.toggle("on",h==="methode");try{updateBadge()}catch(e){}}
+ const g=document.querySelector(".tb .gear");if(g)g.classList.toggle("on",h==="methode");try{updateBadge();rtPaint()}catch(e){}}
 function themeNow(){try{const t=localStorage.getItem("lignef-preview-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return"auto"}}
 function setTheme(t,init){try{if(!init){if(t==="auto")localStorage.removeItem("lignef-preview-theme");else localStorage.setItem("lignef-preview-theme",t)}}catch(e){}
  const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;

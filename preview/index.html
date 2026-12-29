@@ -322,7 +322,7 @@ body.focus{--tabh:0px}body.focus #nav{display:none}body.focus .xclose{display:gr
 .rtdays .days{margin-top:0;max-width:none}
 .days .dd i{background:color-mix(in srgb,var(--blue) 55%,var(--card2));opacity:1}.days .dd.full i{background:var(--ok)}.days .dd small{color:var(--mute);opacity:1}
 @media(min-width:900px){
- .rtlayout{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main blocks" "main days";align-items:start}
+ .rtlayout{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"main blocks" "main days";align-items:start}
  .rtmain{grid-area:main}.rtdays{grid-area:days}
  .rtblocks{grid-area:blocks;flex-direction:column;overflow:visible;margin:0;padding:8px;background:var(--card);border-radius:20px;box-shadow:var(--sh);gap:2px}
  .rtb{box-shadow:none;background:transparent;width:100%}.rtb .go{display:inline}
@@ -335,6 +335,7 @@ body.focus{--tabh:0px}body.focus #nav{display:none}body.focus .xclose{display:gr
 .rvbar #show{min-height:56px;font-size:17px;border-radius:16px}
 @media(hover:none){.kb{display:none}}
 .pill .ico{fill:currentColor;stroke:none}
+.rtb.done b{text-decoration:none;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3730,7 +3731,7 @@ function routineView(){S.rt=S.rt||{days:{}};const just=RT_JUST;RT_JUST=null;
   listen:`<p class="small muted" style="margin:10px 0 0">These open outside Ligne F. In YouTube, turn on CC › French. If you only understand half, that's the right level.</p>`};
  app.innerHTML=`<section class="band"><div class="wrap">
  <div class="thead"><div><p class="eyebrow">${doneN} of 5 blocks today</p><h1 style="margin:0">Your 90-minute day</h1></div>
- <div class="rtstat"><span><b>${streak}</b> day streak</span><span><b>${best}</b> best</span><span><b>${glist().length}</b> gaps</span></div></div>
+ <div class="rtstat"><span><b>${streak}</b> routine streak</span><span><b>${best}</b> best</span><span><b>${glist().length}</b> gaps</span></div></div>
  ${just!=null?`<div class="fb ok" style="margin:16px 0 0">${RB[just].n} done ✓ ${doneN===5?"That's all five blocks today. Très bien !":"Next up: "+b.n+"."}</div>`:""}
  <div class="rtlayout">
  <div class="rtblocks">${RB.map((x,i)=>`<button class="rtb ${i===RT.i?"on":""} ${rtDone(x.id)?"done":""}" data-rb="${i}" style="--pc:${x.c}" aria-pressed="${i===RT.i}"><span class="dot" style="background:${x.c}">${rtDone(x.id)?"✓":i+1}</span><span><b>${x.n}</b><small>${x.m} min${rtDone(x.id)?" · done":""}</small></span>${i===RT.i&&RT.run?`<span class="go">● running</span>`:""}</button>`).join("")}</div>
@@ -3904,7 +3905,7 @@ document.querySelectorAll("i[data-ic]").forEach(e=>{e.outerHTML=ic(e.dataset.ic)
 function navMark(h){document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v.split(" ").some(v=>v.endsWith("-")?h.startsWith(v):h===v||h.startsWith(v+"-"))));
  const f=/^(lecon-|examen-|test$|setup$)/.test(h);document.body.classList.toggle("focus",f);
  const x=$("#xclose");if(x)x.href=h==="setup"?"#aujourdhui":(h.startsWith("examen")||h==="test")?"#pratique":"#parcours";
- const g=document.querySelector(".tb .gear");if(g)g.classList.toggle("on",h==="methode")}
+ const g=document.querySelector(".tb .gear");if(g)g.classList.toggle("on",h==="methode");try{updateBadge()}catch(e){}}
 function themeNow(){try{const t=localStorage.getItem("lignef-preview-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return"auto"}}
 function setTheme(t,init){try{if(!init){if(t==="auto")localStorage.removeItem("lignef-preview-theme");else localStorage.setItem("lignef-preview-theme",t)}}catch(e){}
  const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;

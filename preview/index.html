@@ -248,7 +248,7 @@ input.ans,textarea{background:var(--card);border:1.5px solid var(--rule);font-si
 #nav .nav2{display:none}
 main#app{padding-bottom:calc(var(--tabh) + 28px);min-height:70vh}
 body.focus{--tabh:0px}body.focus #nav{display:none}body.focus .xclose{display:grid}body.focus .gear{display:none}
-#rtpill{bottom:calc(var(--tabh) + 12px);border-radius:16px}
+@media(max-width:899px){#rtpill{position:fixed;top:calc(env(safe-area-inset-top) + 10px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);z-index:45;min-width:0;flex-direction:row;align-items:center;gap:6px;height:36px;padding:0 12px;border-width:2px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap}#rtpill b{font-size:14.5px}#rtpill span{display:none}body.rtrun .logo span.t{display:none}}
 /* ---------- Mac and wide windows: sidebar ---------- */
 @media(min-width:900px){
  :root{--tabh:0px;--hdr:0px}
@@ -3647,10 +3647,10 @@ setInterval(()=>{if(RT.run&&rtLeft()<=0){RT.run=false;RT.left=0;rtSaveT();RT_JUS
 function rtPaint(){const b=RB[RT.i],left=rtLeft(),pct=100-left/(b.m*6e4)*100;
  const c=$("#rtclock");if(c){c.textContent=mmss(left);const m=$("#rtmeter");if(m)m.style.width=Math.max(0,Math.min(100,pct))+"%";const g=$("#rtgo");if(g)g.textContent=RT.run?"Pause":left<b.m*6e4&&left>0?"Resume":"Start "+b.m+" min"}
  const tl=$("#tdleft");if(tl)tl.textContent=mmss(left);
- let p=$("#rtpill");const away=!/^#?(routine|aujourdhui)?$/.test(location.hash||"")&&!document.body.classList.contains("focus");
+ let p=$("#rtpill");const away=!/^#?(routine|aujourdhui)?$/.test(location.hash||"");
  if((RT.run||RT_JUST!=null)&&away){if(!p){p=document.createElement("a");p.id="rtpill";p.href="#routine";document.body.appendChild(p)}
   p.style.setProperty("--pc",RB[RT_JUST!=null?RT_JUST:RT.i].c);p.innerHTML=RT_JUST!=null?`<b>${esc(RB[RT_JUST].n)} done ✓</b><span>Back to your routine →</span>`:`<b>${esc(b.n)} · ${mmss(left)}</b><span>Routine — tap to go back</span>`}
- else if(p)p.remove()}
+ else if(p)p.remove();document.body.classList.toggle("rtrun",!!$("#rtpill"))}
 window.addEventListener("hashchange",()=>rtPaint());
 
 /* gaps: words or sentences you couldn't say; each becomes a review card due tomorrow */

@@ -5431,7 +5431,7 @@ function todayView(){const nu=nextUnit(),hr=new Date().getHours(),greet=hr<5||hr
  </div><div class="tcol">
   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">How long today?</h3><a class="small" href="#routine">Open the routine</a></div>
    <div class="dmodes">${DAYMODES.map(([m,n,s])=>`<button class="dmode ${m===mins?"on":""}" data-dm="${m}"><b>${m<60?m+" min":m/60+" h"}</b><span>${n}</span></button>`).join("")}</div>
-   <p class="small muted" style="margin:10px 0 0">Today's topic: <b>${esc(nu.t)}</b>. Every block in your routine uses it.</p>
+   <p class="small muted" style="margin:10px 0 0">Today's topic: <b>${esc(dayTopic().t)}</b>. Every block in your routine uses it.</p>
    <div class="tblocks mini">${RB.map((b,i)=>`<button class="tblock ${rtDone(b.id)?"done":""}" data-tgo="${i}" style="--pc:${b.c}"><span class="tdot">${rtDone(b.id)?ic("check"):i+1}</span><span class="tname">${esc(rbN(b))}</span><span class="tmin">${b.m} min</span></button>`).join("")}</div></div>
   <div class="kpis"><a class="kpi" href="#revision"><b${dueList().length?' style="color:var(--red)"':""}>${dueList().length}</b><span>cards due</span></a><a class="kpi" href="#parcours"><b>${done}<small>/${U.length}</small></b><span>lessons</span></a><a class="kpi" href="#progres"><b>${Math.round(S.min/60)}</b><span>hours</span></a></div>
   ${done===0?`<a class="card lrow" href="#test"><span class="ic" style="background:var(--a1)">${ic("flag")}</span><span><b>Already know some French?</b><small>Take the placement test to find your starting point.</small></span>${ic("chev")}</a>`:""}
@@ -5835,7 +5835,7 @@ function msResult(u,X,practice){const n=X.q.length,ok=X.log.filter(l=>l.ok).leng
 XR["maitrise"]=()=>{const due=msDue(),done=U.filter(u=>S.done[u.id]),mast=done.filter(u=>(msOf(u.id)||{}).ok);
  app.innerHTML=`<section class="band"><div class="narrow"><h1>Mastery checks</h1><p class="muted">${done.length} lessons completed · ${mast.length} mastered</p>${due.length?`<div class="card list">${due.map(x=>`<a class="lrow" href="#maitrise-${x.u.id}"><span class="tag" style="background:${LV[x.u.lv].c}">${x.u.lv}</span><span><b>${esc(x.u.t)}</b><small>${esc(x.u.can)}</small></span>${ic("chev")}</a>`).join("")}</div>`:`<div class="card"><p style="margin:0">No checks are ready. Each lesson's check opens three days after you complete it.</p></div>`}</div></section>`};
 U.forEach(u=>{XR["maitrise-"+u.id]=()=>msCheck(u)});
-TODAY_HOOKS.push(()=>{const d=msDue();if(!d.length)return"";const x=d[0];return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Mastery check ready</h3><span class="small muted">${d.length} waiting</span></div><p class="small" style="margin:6px 0 10px">${esc(x.u.t)}: can you still ${esc(x.u.can.charAt(0).toLowerCase()+x.u.can.slice(1))} on your own? 7 questions, no hints.</p><a class="btn sm" href="#maitrise-${x.u.id}">Check it</a></div>`});
+TODAY_HOOKS.push(()=>{const d=msDue();if(!d.length)return"";const x=d[0];return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Mastery check ready</h3><span class="small muted">${d.length} waiting</span></div><p class="small" style="margin:6px 0 10px">${esc(x.u.t)}: can you still ${esc((x.u.can.charAt(0).toLowerCase()+x.u.can.slice(1)).replace(/[.!?]+$/,""))} on your own? 7 questions, no hints.</p><a class="btn sm" href="#maitrise-${x.u.id}">Check it</a></div>`});
 
 /* ---------- moving up by demonstrated ability ---------- */
 function readyUp(){const cur=curLv(),nx=LVORD[LVORD.indexOf(cur)+1];if(!nx)return null;const us=U.filter(u=>u.lv===cur),mast=us.filter(u=>(msOf(u.id)||{}).ok).length,need=Math.ceil(us.length*0.7);
@@ -5967,8 +5967,8 @@ setTimeout(frApply,200);
 
 /* ---------- one topic for the whole day ---------- */
 function dayTopic(){const d=lday();if(!S.topic||S.topic.d!==d)S.topic={d,u:nextUnit().id};return U.find(u=>u.id===S.topic.u)||nextUnit()}
-function rbTopic(b){try{const u=dayTopic(),can=u.can.charAt(0).toLowerCase()+u.can.slice(1);const t={lesson:` Today's topic: ${u.t}.`,listen:` Start with the dialogue from ${u.t} in Listening in five stages, then real French.`,tutor:` Steer the talk toward today's topic: ${can}.`,write:` Write about today's topic: ${u.sp}`,accent:` Shadow lines from ${u.t}.`,read:` Pick a story at ${u.lv}.`,gram:` Use the verbs from ${u.t}.`}[b.id];return t||""}catch(e){return""}}
-TODAY_HOOKS.unshift(()=>{const u=dayTopic();return`<div class="card topic"><span class="small muted">Today's topic</span><div class="row" style="justify-content:space-between;margin-top:2px"><b>${esc(u.t)}</b><span class="tag" style="background:${LV[u.lv].c}">${u.lv}</span></div><p class="small" style="margin:4px 0 0">${esc(u.can)}. Every block today comes back to it: the lesson, listening, conversation and writing.</p></div>`});
+function rbTopic(b){try{const u=dayTopic(),can=(u.can.charAt(0).toLowerCase()+u.can.slice(1)).replace(/[.!?]+$/,"");const t={lesson:` Today's topic: ${u.t}.`,listen:` Start with the dialogue from ${u.t} in Listening in five stages, then real French.`,tutor:` Steer the talk toward today's topic: ${can}.`,write:` Write about today's topic: ${u.sp}`,accent:` Shadow lines from ${u.t}.`,read:` Pick a story at ${u.lv}.`,gram:` Use the verbs from ${u.t}.`}[b.id];return t||""}catch(e){return""}}
+/* the Today card already names the topic (phase 2); dayTopic keeps it fixed for the whole day */
 
 /* ---------- motivation: week, bests, rest days, voice then and now, own sentences ---------- */
 function dstr(n){return dayAdd(lday(),-n)}

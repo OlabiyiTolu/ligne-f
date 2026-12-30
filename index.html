@@ -3866,14 +3866,14 @@ function fbBody(d,extra){if(!d||d.r==="ok"||!d.T)return"";const T=d.T,Uu=d.U,tm=
  d.ops.forEach(p=>{const ti=p.op==="split"?[p.i,p.i+1]:p.i!=null&&p.op!=="ins"?[p.i]:[],uj=p.op==="merge"?[p.j,p.j+1]:p.j!=null&&p.op!=="del"?[p.j]:[];
   const k=p.op==="del"?"gone":p.op==="ins"?"ext":p.k;const c=k==="gone"?"x gone":k==="ext"?"ext":cls(k);
   ti.forEach(i=>tm[i]=c);uj.forEach(j=>um[j]=c);
-  const tw=ti.map(i=>T[i].k).join(" "),uw=uj.map(j=>Uu[j].k).join(" ");
-  if(k==="hyph"){if(!tw.includes("-"))note("nh"+tw,`No hyphen in <b>${esc(tw)}</b>.`);
-   else if(q&&/-(t-)?(je|tu|il|elle|on|nous|vous|ils|elles|ce)$/.test(tw))note("hq","The hyphen joins the verb and the pronoun when you flip them to ask a question: "+exs(tw,["est-ce","a-t-il"]));
-   else if(/-(moi|toi|le|la|les|lui|leur|nous|vous|y|en)$/.test(tw))note("hi","In a command, a hyphen joins the verb and the pronoun after it: "+exs(tw,["donne-moi","allez-y"]));
-   else note("hw"+tw,`<b>${esc(tw)}</b> is written with a hyphen.`)}
-  if(k==="apos")note("ap","The apostrophe marks a dropped vowel before a vowel sound: <b>"+esc(tw)+"</b> (c'est = ce + est, l'ami = le + ami).");
-  if(k==="acc")note("ac"+tw,`Accent: <b>${esc(tw)}</b>, not ${esc(uw)}.`);
-  if(k==="slip")note("sp"+tw,`Spelling: <b>${esc(tw)}</b>, not ${esc(uw)}.`+(SPTIP[tw]?" "+SPTIP[tw]:""));
+  const tw=ti.map(i=>T[i].k).join(" "),uw=uj.map(j=>Uu[j].d).join(" "),td=ti.map(i=>T[i].d).join(" ");
+  if(k==="hyph"){if(!tw.includes("-"))note("nh"+tw,`No hyphen in <b>${esc(td)}</b>.`);
+   else if(q&&/-(t-)?(je|tu|il|elle|on|nous|vous|ils|elles|ce)$/.test(tw))note("hq","The hyphen joins the verb and the pronoun when you flip them to ask a question: "+exs(td,["est-ce","a-t-il"]));
+   else if(/-(moi|toi|le|la|les|lui|leur|nous|vous|y|en)$/.test(tw))note("hi","In a command, a hyphen joins the verb and the pronoun after it: "+exs(td,["donne-moi","allez-y"]));
+   else note("hw"+tw,`<b>${esc(td)}</b> is written with a hyphen.`)}
+  if(k==="apos")note("ap","The apostrophe marks a dropped vowel before a vowel sound: <b>"+esc(td)+"</b> (c'est = ce + est, l'ami = le + ami).");
+  if(k==="acc")note("ac"+tw,`Accent: <b>${esc(td)}</b>, not ${esc(uw)}.`);
+  if(k==="slip")note("sp"+tw,`Spelling: <b>${esc(td)}</b>, not ${esc(uw)}.`+(tw.includes("-")&&!uw.includes("-")?" Note the hyphen too.":"")+(SPTIP[tw]?" "+SPTIP[tw]:""));
   if(k==="wrong"){const ax=AXP[tw+"|"+uw]||AXP[uw+"|"+tw];if(ax)note("ax"+tw,ax)}});
  const line=(arr,marks)=>arr.map((w,i)=>esc(w.pre)+(marks[i]?`<mark class="dw ${marks[i]}">${esc(w.d)}</mark>`:esc(w.d))+esc(w.post)).join(" ");
  return`<div class="dfx"><span class="dlab">You wrote</span>${line(Uu,um)||"—"}</div><div class="dfx"><span class="dlab">Answer</span>${line(T,tm)}${extra?" "+extra:""}</div>${notes.length?`<ul class="dnote">${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`}

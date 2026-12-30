@@ -1,5 +1,5 @@
 /* Ligne F offline cache. Always asks the network first (4 s limit), so a new version on GitHub Pages shows the next time the app opens; falls back to the saved copy offline. */
-const V="lignef-5ddd8c6488",FILES=["./", "index.html", "words.js", "ipa.js", "dict.js", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
+const V="lignef-a85d092a4d",FILES=["./", "index.html", "words.js", "ipa.js", "dict.js", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&!k.endsWith("-fonts")&&!k.endsWith("-audio")).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function netFirst(r,c){return new Promise(res=>{let done=false;const hit=()=>c.match(r,{ignoreSearch:true});

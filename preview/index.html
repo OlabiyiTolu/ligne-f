@@ -421,7 +421,7 @@ button.lrow{width:100%;text-align:left;border:0;background:none;font:inherit;col
 button.lrow:hover{background:var(--sel)}
 .card.lrow{display:flex;padding:14px 16px}
 .dfx{margin-top:8px;font-weight:500;line-height:1.75}.dlab{display:inline-block;min-width:5.8em;font-size:.74em;text-transform:uppercase;letter-spacing:.05em;opacity:.7;font-weight:700;margin-right:6px}mark.dw{color:inherit;border-radius:5px;padding:1px 4px;font-weight:700}mark.dw.x{background:color-mix(in srgb,var(--red) 24%,transparent)}mark.dw.m{background:color-mix(in srgb,#ffb000 32%,transparent)}mark.dw.gone{outline:1.5px dashed currentColor;outline-offset:-1px}mark.dw.ext{background:transparent;text-decoration:line-through;opacity:.65}.dnote{margin:8px 0 0;padding-left:1.2em;font-weight:500;font-size:.92em}.dnote li{margin:3px 0}
-.lftoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,0px) + 16px);z-index:80;max-width:min(560px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:var(--sh2);border-radius:16px;padding:12px 16px;font-size:15px}.lftoast.bad{box-shadow:0 0 0 2px var(--red),var(--sh2)}.lftoast.ok{box-shadow:0 0 0 2px var(--ok),var(--sh2)}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.spill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--card);box-shadow:var(--sh);white-space:nowrap;align-self:center}.spill .ico{width:16px;height:16px}.spill.ok .ico{color:var(--ok)}.spill.bad{color:var(--red)}.bkrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--rule)}.bkrow:first-child{border-top:0}.bkrow>span:nth-child(2){flex:1}.resbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--sel);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.lftoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,0px) + 16px);z-index:80;max-width:min(560px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:var(--sh2);border-radius:16px;padding:12px 16px;font-size:15px}.lftoast.bad{box-shadow:0 0 0 2px var(--red),var(--sh2)}.lftoast.ok{box-shadow:0 0 0 2px var(--ok),var(--sh2)}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.spill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--card);box-shadow:var(--sh);white-space:nowrap;align-self:center}.spill .ico{width:16px;height:16px}.spill.ok .ico{color:var(--ok)}.spill.bad{color:var(--red)}.bkrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--rule)}.bkrow:first-child{border-top:0}.bkrow>span:nth-child(2){flex:1}.lfmodal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.lfmodal .card{width:min(420px,100%)}.resbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--sel);border-radius:12px;padding:8px 12px;margin:0 0 12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -4683,15 +4683,15 @@ function method(){const code=(()=>{try{return btoa(unescape(encodeURIComponent(J
 const AI_MODEL="claude-haiku-5-5",AIK="lignef-ai",AI_IN=0.10/1e6,AI_OUT=0.50/1e6;
 function aiCfg(){try{return JSON.parse(localStorage.getItem(AIK)||"{}")||{}}catch(e){return{}}}
 function aiSet(o){const c=Object.assign(aiCfg(),o);try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}return c}
-const aiOn=()=>!!aiCfg().key;
+const aiOn=()=>!!aiMode();
 function aiMonth(){return new Date().toISOString().slice(0,7)}
 function aiUsage(){const c=aiCfg(),u=c.use&&c.use.m===aiMonth()?c.use:{m:aiMonth(),i:0,o:0,n:0};return{...u,usd:u.i*AI_IN+u.o*AI_OUT}}
 function aiCount(us){if(!us)return;const u=aiUsage();u.i+=(us.input_tokens||0)+(us.cache_read_input_tokens||0)*0.1+(us.cache_creation_input_tokens||0)*1.25;u.o+=us.output_tokens||0;u.n++;delete u.usd;aiSet({use:u})}
 const AI_ERR={key:"Add your Claude key in Settings first.",auth:"Claude refused the key. Check it in Settings › Claude tutor.",credit:"Your Claude Console credit has run out. Add credit at platform.claude.com, then try again.",rate:"Claude is busy right now. Wait a moment and try again.",net:"No connection to Claude. Check the internet and try again.",bad:"Claude's answer came back in a shape Ligne F couldn't read. Try again."};
 let AI_NOTHINK=true;
-async function aiAsk(o){const k=aiCfg().key;if(!k)throw{code:"key",msg:AI_ERR.key};
+async function aiAsk(o){const k=await aiKeyGet();
  const body={model:AI_MODEL,max_tokens:o.max||1500,system:o.system,messages:o.messages};if(AI_NOTHINK)body.thinking={type:"disabled"};
- let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify(body),signal:o.signal})}catch(e){if(e&&e.name==="AbortError")throw{code:"abort"};throw{code:"net",msg:AI_ERR.net}}
+ let r;try{r=await aiPost(k,body,o.signal)}catch(e){if(e&&e.name==="AbortError")throw{code:"abort"};throw{code:"net",msg:AI_ERR.net}}
  let j=null;try{j=await r.json()}catch(e){}
  if(!r.ok){const m=(j&&j.error&&j.error.message)||"";
   if(r.status===400&&AI_NOTHINK&&/thinking/i.test(m)){AI_NOTHINK=false;return aiAsk(o)}
@@ -4711,7 +4711,7 @@ function aiNeedKey(where){return`<div class="card" style="box-shadow:0 0 0 2px v
 function aiErrBox(e){return`<div class="fb no">${esc((e&&e.msg)||"Something went wrong. Try again.")}${e&&(e.code==="auth"||e.code==="key")?` <a href="#methode-claude">Open Settings</a>`:""}</div>`}
 
 /* settings card */
-function aiCard(){const c=aiCfg(),u=aiUsage();return`<h2 style="margin-top:28px" id="claude">Claude tutor</h2><div class="card">
+function aiCardV7(){const c=aiCfg(),u=aiUsage();return`<h2 style="margin-top:28px" id="claude">Claude tutor</h2><div class="card">
  <p class="small" style="margin-top:0">Conversation practice, writing correction, the listening lab and the level check's writing and speaking parts use <b>Claude Haiku 5.5</b> with your own key. The key is saved only on this device and is never synced or sent anywhere except to Claude. Do this once on each device.</p>
  ${c.key?`<p class="small"><b>Connected</b> · key ending ${esc(c.key.slice(-4))} · this month: ${u.n} request${u.n===1?"":"s"}, about $${u.usd<0.01&&u.usd>0?"0.01":u.usd.toFixed(2)}</p>`:""}
  <label class="small">Claude API key<input class="ans" id="aikey" type="password" placeholder="${c.key?"Saved on this device":"sk-ant-…"}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -4723,7 +4723,7 @@ function aiCard(){const c=aiCfg(),u=aiUsage();return`<h2 style="margin-top:28px"
  <li>Open <b>API keys</b>, choose <b>Create key</b>, name it “Ligne F”, and copy it.</li>
  <li>Paste it above and tap <b>Save key</b>. Repeat on your other device.</li></ol>
  <p class="small muted">Anyone who can open Ligne F on this device can use the key. If a device is lost, delete the key in the Console.</p></details></div>`}
-function bindAi(){const m=$("#aimsg"),s=$("#aisave");if(!s)return;
+function bindAiV7(){const m=$("#aimsg"),s=$("#aisave");if(!s)return;
  s.onclick=()=>{const v=($("#aikey").value||"").trim();if(!/^sk-ant-[\w-]{20,}$/.test(v)){m.textContent="That doesn't look like a Claude API key (it starts with sk-ant-).";return}aiSet({key:v});m.textContent="Saved on this device.";method();setTimeout(()=>{const t=$("#aitest");if(t)t.click()},50)};
  const t=$("#aitest");if(t)t.onclick=async()=>{const mm=$("#aimsg");mm.textContent="Testing…";try{const r=await aiAsk({max:30,system:"Reply with one short French greeting.",messages:[{role:"user",content:"Bonjour"}]});mm.textContent="Working ✓ Claude says: "+r.text}catch(e){mm.textContent=(e&&e.msg)||"Test failed."}};
  const d=$("#aidel");if(d)d.onclick=()=>{const c=aiCfg();delete c.key;try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}method()}}
@@ -5108,6 +5108,73 @@ async function bindBackups(){const el=$("#snaplist");if(!el)return;const L2=awai
  const d=$("#bkdl");if(d)d.onclick=backupDownload}
 
 dvInit();setTimeout(()=>snapAdd("day"),4000);
+/* ================= v8: Claude key protection =================
+   Mac app (after its one-time update): the key lives in the macOS Keychain (Electron safeStorage) and the main
+   process sends requests to Claude, so the page never holds the key.
+   iPhone and other browsers: the key is encrypted on the device with a PIN (PBKDF2 + AES-GCM) and unlocked once per session. */
+const KC=window.lignefKey||null;let AI_PLAIN=null,AI_PLAIN_T=0,AI_UNLOCKING=null;
+function aiMode(){const c=aiCfg();return c.kc?"kc":c.enc?"pin":c.key?"plain":""}
+const aiLast4=()=>{const c=aiCfg();return c.last4||(c.key?String(c.key).slice(-4):"")};
+const b64u=u=>{let s="";new Uint8Array(u).forEach(x=>s+=String.fromCharCode(x));return btoa(s)},unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pinKey(pin,salt,it){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function pinLock(key,pin){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000;const k=await pinKey(pin,salt,it);const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(key));return{salt:b64u(salt),iv:b64u(iv),ct:b64u(ct),it}}
+async function pinOpen(enc,pin){const k=await pinKey(pin,unb64(enc.salt),enc.it||600000);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(enc.iv)},k,unb64(enc.ct));return new TextDecoder().decode(pt)}
+const pinOK=p=>/^.{6,}$/.test(p||"");
+/* the unlocked key stays in memory only, for 6 hours at most */
+function aiPlain(){if(AI_PLAIN&&Date.now()-AI_PLAIN_T<6*3600e3)return AI_PLAIN;AI_PLAIN=null;return null}
+function aiForget(){AI_PLAIN=null}
+function aiUnlockUI(){if(AI_UNLOCKING)return AI_UNLOCKING;AI_UNLOCKING=new Promise((res,rej)=>{
+ const ov=document.createElement("div");ov.className="lfmodal";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Unlock Claude");
+ ov.innerHTML=`<div class="card"><h3 style="margin-top:0">Unlock Claude</h3><p class="small muted" style="margin-top:0">Your Claude key is locked on this device. Type your PIN to use Claude until you close Ligne F.</p><input class="ans" id="pinin" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-label="PIN"><p class="small" id="pinmsg" aria-live="polite" style="min-height:1.4em;margin:8px 0"></p><div class="row"><button class="btn" id="pingo">Unlock</button><button class="btn ghost" id="pinx">Cancel</button></div></div>`;
+ document.body.appendChild(ov);const inp=ov.querySelector("#pinin"),msg=ov.querySelector("#pinmsg");inp.focus();let bad=0,wait=0;
+ const close=()=>{ov.remove();AI_UNLOCKING=null};
+ const go=async()=>{if(Date.now()<wait){msg.textContent="Too many tries. Wait a moment.";return}const p=inp.value;if(!p)return;msg.textContent="Unlocking…";
+  try{const k=await pinOpen(aiCfg().enc,p);AI_PLAIN=k;AI_PLAIN_T=Date.now();close();kcMigrate(k);res(k)}catch(e){bad++;inp.value="";msg.textContent="That PIN didn't work.";if(bad>=5){wait=Date.now()+30e3;bad=0}}};
+ ov.querySelector("#pingo").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();if(e.key==="Escape"){close();rej({code:"locked",msg:"Claude is locked. Unlock it with your PIN to continue."})}};
+ ov.querySelector("#pinx").onclick=()=>{close();rej({code:"locked",msg:"Claude is locked. Unlock it with your PIN to continue."})}});return AI_UNLOCKING}
+async function aiKeyGet(){const m=aiMode();
+ if(m==="kc"){if(!KC)throw{code:"key",msg:"Your Claude key is kept in the Mac app's Keychain. Add the key in Settings to use Claude here."};return"@kc"}
+ if(m==="plain")return aiCfg().key;
+ if(m==="pin")return aiPlain()||await aiUnlockUI();
+ throw{code:"key",msg:AI_ERR.key}}
+/* one transport for both: the Mac app's main process, or a direct request from this device */
+async function aiPost(k,body,signal){
+ if(k==="@kc"){const r=await KC.post(JSON.stringify(body));if(signal&&signal.aborted)throw{name:"AbortError"};if(!r||!r.status){if(r&&r.error==="nokey"){aiSet({kc:0});throw{code:"key",msg:AI_ERR.key}}throw new Error((r&&r.error)||"net")}
+  return{ok:r.status>=200&&r.status<300,status:r.status,json:async()=>JSON.parse(r.text||"null")}}
+ return fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify(body),signal})}
+/* Mac app: move a key into the Keychain as soon as it is readable */
+async function kcMigrate(k){if(!KC||!k)return false;try{if(!await KC.available())return false;const r=await KC.set(k);if(r&&r.ok){const c=aiCfg();delete c.key;delete c.enc;c.kc=1;c.last4=r.last4;try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}aiForget();return true}}catch(e){}return false}
+async function kcInit(){if(!KC)return;try{const m=aiMode();if(m==="plain")await kcMigrate(aiCfg().key);else if(!m){const h=await KC.has();if(h)aiSet({kc:1,last4:h.last4})}}catch(e){}}
+
+function aiCard(){const c=aiCfg(),u=aiUsage(),m=aiMode(),l4=aiLast4();
+ const use=m?`<p class="small" style="margin:0 0 10px">This month: ${u.n} request${u.n===1?"":"s"}, about $${u.usd<0.01&&u.usd>0?"0.01":u.usd.toFixed(2)}</p>`:"";
+ const intro=`<p class="small" style="margin-top:0">Conversation practice, writing correction, the listening lab and the level check's writing and speaking parts use <b>Claude Haiku 5.5</b> with your own key. The key is never synced. Do this once on each device.</p>`;
+ const how=`<details style="margin-top:12px"><summary class="small"><b>How to get a key</b></summary><ol class="small" style="padding-left:20px;margin:8px 0 0"><li>Go to <b>platform.claude.com</b> and sign in or create a Claude Console account. It's separate from your Claude plan.</li><li>Open <b>Billing</b> and add prepaid credit. $5 lasts a few months at an hour a day.</li><li>In <b>Limits</b>, set a monthly spend limit, such as $5, so a lost device can never cost much.</li><li>Open <b>API keys</b>, choose <b>Create key</b>, name it “Ligne F”, and copy it.</li><li>Paste it above. Repeat on your other device.</li></ol><p class="small muted">If a device is lost, delete the key in the Console.</p></details>`;
+ let body="";
+ if(KC){body=m==="kc"?`<p class="small"><b>Saved in your Mac's Keychain</b> · key ending ${esc(l4)}. Ligne F's pages never see it: the Mac app sends your requests to Claude itself.</p>${use}<div class="row"><button class="btn ghost" id="aitest">Test</button><button class="btn ghost" id="aidel">Remove key</button><span class="small" id="aimsg"></span></div><label class="small" style="display:block;margin-top:12px">Replace the key<input class="ans" id="aikey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="row" style="margin-top:8px"><button class="btn ghost" id="aisave">Replace key</button></div>`
+  :m==="pin"?`<p class="small">Your key is locked with a PIN. Unlock it once and the Mac app moves it into your Keychain.</p><div class="row"><button class="btn" id="aitest">Unlock and move to Keychain</button><button class="btn ghost" id="aidel">Remove key</button><span class="small" id="aimsg"></span></div>`
+  :`<label class="small">Claude API key<input class="ans" id="aikey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="row" style="margin-top:10px"><button class="btn" id="aisave">Save in Keychain</button><span class="small" id="aimsg"></span></div><p class="small muted">The key goes into your Mac's Keychain. Ligne F's pages never see it.</p>`}
+ else if(m==="pin")body=`<p class="small"><b>Locked with your PIN</b> · key ending ${esc(l4)} · ${aiPlain()?"unlocked until you close Ligne F":"locked"}</p>${use}<div class="row"><button class="btn ghost" id="aitest">${aiPlain()?"Test":"Unlock and test"}</button>${aiPlain()?`<button class="btn ghost" id="ailock">Lock now</button>`:""}<button class="btn ghost" id="aidel">Remove key</button><span class="small" id="aimsg"></span></div>
+  <details style="margin-top:12px"><summary class="small"><b>Change the PIN</b></summary><div class="grid2" style="margin-top:8px"><input class="ans" id="pinold" type="password" placeholder="Current PIN" autocomplete="current-password"><input class="ans" id="pinnew" type="password" placeholder="New PIN (6 or more)" autocomplete="new-password"></div><button class="btn ghost" id="pinchg" style="margin-top:8px">Change PIN</button></details>
+  <p class="small muted" style="margin-bottom:0">Forgot the PIN? Remove the key and add it again.</p>`;
+ else body=`${m==="plain"?`<div class="fb mid" style="margin:0 0 12px">Your key (ending ${esc(l4)}) is saved on this device without a lock. Choose a PIN below to lock it.</div>`:""}
+  ${m==="plain"?"":`<label class="small">Claude API key<input class="ans" id="aikey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`}
+  <div class="grid2" style="margin-top:10px"><label class="small">PIN (6 or more characters)<input class="ans" id="pin1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label><label class="small">PIN again<input class="ans" id="pin2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="aisave">${m==="plain"?"Lock with PIN":"Save and lock"}</button>${m==="plain"?`<button class="btn ghost" id="aidel">Remove key</button>`:""}<span class="small" id="aimsg"></span></div>
+  <p class="small muted">The key is encrypted on this device with your PIN and unlocked once each time you open Ligne F. Ligne F can't recover a forgotten PIN.${ISAPP?" Once your Mac app has its Keychain update, the key moves into the Keychain instead.":""}</p>`;
+ return`<h2 style="margin-top:28px" id="claude">Claude tutor</h2><div class="card">${intro}${body}${how}</div>`}
+function bindAi(){const msg=t=>{const m=$("#aimsg");if(m)m.textContent=t};
+ const s=$("#aisave");if(s)s.onclick=async()=>{const m=aiMode(),inp=$("#aikey"),v=inp?(inp.value||"").trim():"";
+  if(KC){if(!/^sk-ant-[\w-]{20,}$/.test(v)){msg("That doesn't look like a Claude API key (it starts with sk-ant-).");return}s.disabled=true;const ok=await kcMigrate(v);s.disabled=false;if(!ok){msg("The Keychain didn't accept the key. Try again.");return}method();setTimeout(()=>{const t=$("#aitest");if(t)t.click()},50);return}
+  const key=m==="plain"?aiCfg().key:v;if(!/^sk-ant-[\w-]{20,}$/.test(key)){msg("That doesn't look like a Claude API key (it starts with sk-ant-).");return}
+  const p1=$("#pin1").value,p2=$("#pin2").value;if(!pinOK(p1)){msg("Choose a PIN of 6 or more characters.");return}if(p1!==p2){msg("The two PINs don't match.");return}
+  s.disabled=true;msg("Locking…");try{const enc=await pinLock(key,p1);const c=aiCfg();delete c.key;c.enc=enc;c.last4=key.slice(-4);localStorage.setItem(AIK,JSON.stringify(c));AI_PLAIN=key;AI_PLAIN_T=Date.now();method();setTimeout(()=>{const t=$("#aitest");if(t)t.click()},50)}catch(e){s.disabled=false;msg("This device couldn't lock the key. Try again.")}};
+ const t=$("#aitest");if(t)t.onclick=async()=>{msg("Testing…");try{const r=await aiAsk({max:30,system:"Reply with one short French greeting.",messages:[{role:"user",content:"Bonjour"}]});msg("Working ✓ Claude says: "+r.text);if(KC)setTimeout(()=>{if(location.hash.startsWith("#methode"))method()},1800)}catch(e){msg((e&&e.msg)||"Test failed.")}};
+ const lk=$("#ailock");if(lk)lk.onclick=()=>{aiForget();method()};
+ const d=$("#aidel");if(d)d.onclick=async()=>{if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tap again to remove";return}const c=aiCfg();delete c.key;delete c.enc;delete c.kc;delete c.last4;try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}aiForget();if(KC){try{await KC.clear()}catch(e){}}method()};
+ const pc=$("#pinchg");if(pc)pc.onclick=async()=>{const o=$("#pinold").value,n=$("#pinnew").value;if(!pinOK(n)){msg("Choose a new PIN of 6 or more characters.");return}
+  try{const k=await pinOpen(aiCfg().enc,o);const enc=await pinLock(k,n);aiSet({enc});msg("PIN changed ✓")}catch(e){msg("The current PIN didn't work.")}}}
+kcInit();
 
 IC.cloud='<path d="M7.2 18.5h9.6a4.2 4.2 0 0 0 .6-8.36A6 6 0 0 0 6 9.4a4.6 4.6 0 0 0 1.2 9.1z"/>';
 if(!(S.setup&&S.setup.done)&&!location.hash&&Object.keys(S.done).length===0)location.hash="setup";

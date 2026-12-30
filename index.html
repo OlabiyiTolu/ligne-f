@@ -414,6 +414,7 @@ h2{font-weight:750;font-weight:700;letter-spacing:-.02em}h3{letter-spacing:-.012
 button.lrow{width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;border-radius:0}
 button.lrow:hover{background:var(--sel)}
 .card.lrow{display:flex;padding:14px 16px}
+.dfx{margin-top:8px;font-weight:500;line-height:1.75}.dlab{display:inline-block;min-width:5.8em;font-size:.74em;text-transform:uppercase;letter-spacing:.05em;opacity:.7;font-weight:700;margin-right:6px}mark.dw{color:inherit;border-radius:5px;padding:1px 4px;font-weight:700}mark.dw.x{background:color-mix(in srgb,var(--red) 24%,transparent)}mark.dw.m{background:color-mix(in srgb,#ffb000 32%,transparent)}mark.dw.gone{outline:1.5px dashed currentColor;outline-offset:-1px}mark.dw.ext{background:transparent;text-decoration:line-through;opacity:.65}.dnote{margin:8px 0 0;padding-left:1.2em;font-weight:500;font-size:.92em}.dnote li{margin:3px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -940,9 +941,8 @@ function dictation(s,i,score){score=score||0;if(i>=s.s.length){bump(score);app.i
  app.innerHTML=`<section class="band"><div class="narrow"><h1>Dictation · ${esc(s.t)}</h1><div class="progress">${s.s.map((x,k)=>`<i class="${k<i?"on":""}"></i>`).join("")}</div><div class="card"><p class="q">Sentence ${i+1}: listen and write ${playBtn(line)} <button class="play sm" data-say="${esc(line)}" data-slow="1" aria-label="Slow">🐢</button></p><textarea id="dt" rows="3" spellcheck="false" autocapitalize="off"></textarea><div class="accents">${"é è ê à â ç î ï ô ù û œ".split(" ").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div><button class="btn" id="dc">Check</button><div id="dfb2"></div></div></div></section>`;
  setTimeout(()=>say(line,0.85),300);const t=$("#dt");t.focus();
  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{t.value+=b.dataset.c;t.focus()});
- $("#dc").onclick=()=>{const r=judge(t.value,[line]);if(r!=="no")score++;
-  const want=norm(line).split(" "),got=new Set(norm(t.value).split(" "));
-  $("#dfb2").innerHTML=`<div class="fb ${r}">${r==="ok"?"Perfect!":r==="mid"?"Almost — accents.":"Compare (missed words underlined):"}<br><span style="font-weight:500">${want.map(w=>got.has(w)?esc(w):`<u>${esc(w)}</u>`).join(" ")}</span><br><span class="small">${esc(s.s[i][1])}</span></div><button class="btn" id="dn2" style="margin-top:10px">Next</button>`;$("#dc").disabled=true;$("#dn2").onclick=()=>dictation(s,i+1,score)}}
+ $("#dc").onclick=()=>{const d=judgeX(t.value,[line]),r=d.r;if(r!=="no")score++;
+  $("#dfb2").innerHTML=`<div class="fb ${r}">${r==="ok"?"Perfect!":fbHead(d,true)}${fbBody(d)}<div class="small" style="margin-top:8px;font-weight:500">${esc(s.s[i][1])}</div></div><button class="btn" id="dn2" style="margin-top:10px">Next</button>`;$("#dc").disabled=true;$("#dn2").onclick=()=>dictation(s,i+1,score)}}
 
 /* ================= GAP-FILLING UNITS + C2 ================= */
 LV.C2={c:"var(--c2)",hex:"#62259d",n:"Mastery",h:"≈ 1,000 h+ total"};
@@ -3369,7 +3369,7 @@ function cloze(){const pool=CORPUS.filter(c=>c.lv===CZ.lv&&c.fr.split(" ").lengt
  <div class="card"><p class="small muted">Score ${CZ.ok}/${CZ.n}</p><p class="q">${esc(shown)}</p><p class="muted">${esc(c.en)}</p><div class="row" style="margin-bottom:10px">${playBtn(c.fr)}<span class="small muted">Listen for the missing word</span></div><input class="ans" id="cza" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word"><div class="accents">${"é è ê à â ç î ô û œ".split(" ").map(x=>`<button data-c="${x}">${x}</button>`).join("")}</div><button class="btn" id="czc">Check</button><div id="czf"></div></div></div></section>`;
  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{CZ.lv=b.dataset.l;cloze()});
  const a=$("#cza");a.focus();document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{a.value+=b.dataset.c;a.focus()});
- const chk=()=>{if(!a.value.trim())return;const r=judge(a.value,[pick.w]);CZ.n++;if(r!=="no")CZ.ok++;$("#czf").innerHTML=`<div class="fb ${r}">${r==="ok"?"Correct!":r==="mid"?"Almost — accents.":"The word was"} <b>${esc(pick.w)}</b><br><span style="font-weight:500">${esc(c.fr)}</span></div><button class="btn" id="czn" style="margin-top:10px">Next</button>`;a.disabled=$("#czc").disabled=true;$("#czn").focus();$("#czn").onclick=cloze;if(CZ.n%10===0)bump(5)};
+ const chk=()=>{if(!a.value.trim())return;const d=judgeX(a.value,[pick.w]),r=d.r;CZ.n++;if(r!=="no")CZ.ok++;$("#czf").innerHTML=`<div class="fb ${r}">${r==="ok"?"Correct!":r==="mid"?fbHead(d,true):"The word was"} <b>${esc(pick.w)}</b>${r==="mid"?fbBody(d):""}<br><span style="font-weight:500">${esc(c.fr)}</span></div><button class="btn" id="czn" style="margin-top:10px">Next</button>`;a.disabled=$("#czc").disabled=true;$("#czn").focus();$("#czn").onclick=cloze;if(CZ.n%10===0)bump(5)};
  $("#czc").onclick=chk;a.onkeydown=e=>{if(e.key==="Enter")chk()}}
 
 /* ================= SPEAKING DRILL ================= */
@@ -3809,7 +3809,74 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
 const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?;:«»"…()]/g," ").replace(/\s+/g," ").trim();
-function judge(inp,ans){const n=norm(inp);if(ans.some(a=>norm(a)===n))return"ok";if(ans.some(a=>strip(norm(a))===strip(n)))return"mid";return"no"}
+/* ================= FAIR TYPED-ANSWER CHECK =================
+   Compares word by word. Capitals and punctuation never count.
+   A missing hyphen, apostrophe or accent is a near miss ("mid").
+   One small spelling slip in a word of 5+ letters (not at its ending,
+   so agreement and verb endings still count) is "mid" with again=true. */
+const AXP={"a|à":"a (has) and à (to, at) are different words.","ou|où":"ou means “or”, où means “where”.","la|là":"la means “the”, là means “there”.","du|dû":"du means “of the”, dû is the past participle of devoir.","sur|sûr":"sur means “on”, sûr means “sure”.","mur|mûr":"mur is “wall”, mûr is “ripe”.","des|dès":"des means “some”, dès means “from” or “as soon as”."};
+const SPTIP={"monsieur":"monsieur keeps the “ie” of sieur, even though it sounds like “meu-syeu”.","beaucoup":"beaucoup is beau + coup.","aujourd'hui":"aujourd'hui: au + jour + d'hui, with an apostrophe.","quelqu'un":"quelqu'un: quelque + un, with an apostrophe."};
+function dam(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){let v=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,d[i-2][j-2]+1);d[i][j]=v}
+ return d[a.length][b.length]}
+function wcmp(t,u,o){if(t===u)return"same";const j=x=>x.replace(/['-]/g,"");
+ if(j(t)===j(u))return t.includes("'")&&!t.includes("-")?"apos":"hyph";
+ const a=strip(j(t)),b=strip(j(u));
+ if(a===b)return AXP[t+"|"+u]||AXP[u+"|"+t]?"wrong":"acc";
+ if(o&&o.noSlip)return"wrong";
+ if(a.length>=5&&dam(a,b)===1){let q=0;while(q<a.length&&q<b.length&&a[a.length-1-q]===b[b.length-1-q])q++;if(q>=2)return"slip"}
+ return"wrong"}
+const WCOST={same:0,hyph:.1,apos:.1,acc:.2,slip:.5,wrong:1};
+/* split a text into word units: d = what to show, k = comparison key */
+function wunits(s){const out=[];let lead="";String(s).replace(/’/g,"'").split(/\s+/).filter(Boolean).forEach(tok=>{const ks=norm(tok).split(" ").filter(Boolean);
+ if(!ks.length){if(out.length)out[out.length-1].post+=" "+tok;else lead+=tok+" ";return}
+ const m=tok.match(/^([«"(¿¡]*)(.*?)([.,!?;:»"…)]*)$/);
+ if(ks.length===1){out.push({pre:lead+m[1],d:m[2],post:m[3],k:ks[0]});lead=""}else ks.forEach(k=>{out.push({pre:lead,d:k,post:"",k});lead=""})});return out}
+function walign(T,Uu,o){const n=T.length,m=Uu.length,D=[],P=[];
+ for(let i=0;i<=n;i++){D[i]=[];P[i]=[];for(let j=0;j<=m;j++){D[i][j]=1e9}}D[0][0]=0;
+ const set=(i,j,v,p)=>{if(v<D[i][j]-1e-9){D[i][j]=v;P[i][j]=p}};
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const c=D[i][j];if(c>=1e9)continue;
+  if(i<n&&j<m){const k=wcmp(T[i].k,Uu[j].k,o);set(i+1,j+1,c+WCOST[k],{op:"m",i,j,k})}
+  if(i<n)set(i+1,j,c+1,{op:"del",i});
+  if(j<m)set(i,j+1,c+1,{op:"ins",j});
+  if(i<n&&j+1<m){let k=wcmp(T[i].k,Uu[j].k+Uu[j+1].k,o);if(k==="same")k="slip";if(k!=="wrong")set(i+1,j+2,c+WCOST[k]+.05,{op:"merge",i,j,k})}
+  if(i+1<n&&j<m){let k=wcmp(T[i].k+T[i+1].k,Uu[j].k,o);if(k==="same")k="slip";if(k!=="wrong")set(i+2,j+1,c+WCOST[k]+.05,{op:"split",i,j,k})}}
+ const ops=[];let i=n,j=m;while(i>0||j>0){const p=P[i][j];ops.unshift(p);
+  if(p.op==="m"){i--;j--}else if(p.op==="del")i--;else if(p.op==="ins")j--;else if(p.op==="merge"){i--;j-=2}else{i-=2;j--}}
+ return{cost:D[n][m],ops}}
+function judgeX(inp,ans,o){const n=norm(inp);let best=null;
+ for(const a of ans){if(norm(a)===n)return{r:"ok",ans:a,ops:[],T:[],U:[]}}
+ const Uu=wunits(inp);
+ for(const a of ans){const T=wunits(a),al=walign(T,Uu,o);if(!best||al.cost<best.cost)best={...al,ans:a,T}}
+ const ops=best.ops,cnt={};ops.forEach(p=>{const k=p.op==="del"||p.op==="ins"?"wrong":p.k;cnt[k]=(cnt[k]||0)+1});
+ const wrong=cnt.wrong||0,slip=cnt.slip||0;
+ const r=wrong===0&&slip===0?(cnt.hyph||cnt.apos||cnt.acc?"mid":"ok"):wrong===0&&slip===1?"mid":"no";
+ return{r,again:r==="mid"&&slip===1,ans:best.ans,ops,T:best.T,U:Uu,cnt,o}}
+function judge(inp,ans,o){return judgeX(inp,ans,o).r}
+function fbHead(d,exam){if(d.r==="ok")return"Correct! ";
+ if(d.r==="mid"){if(d.again)return exam?"Almost — one spelling slip. ":"Almost — one spelling slip, so you'll see it once more at the end. ";
+  const w=[d.cnt.hyph&&"the hyphen",d.cnt.apos&&"the apostrophe",d.cnt.acc&&"the accents"].filter(Boolean);
+  return"Almost — just "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0]||"a detail")+" to fix. "}
+ return exam?"Not quite. ":"Not quite — it will come back at the end. "}
+/* the answer and their words side by side, with only the differences marked */
+function fbBody(d,extra){if(!d||d.r==="ok"||!d.T)return"";const T=d.T,Uu=d.U,tm=T.map(()=>""),um=Uu.map(()=>""),notes=[],seen=new Set();
+ const cls=k=>k==="same"?"":k==="hyph"||k==="apos"||k==="acc"?"m":"x";
+ const note=(key,html)=>{if(!seen.has(key)){seen.add(key);notes.push(html)}};
+ const q=/\?\s*$/.test(d.ans),exs=(w,more)=>"<b>"+esc(w)+"</b>"+more.filter(x=>x!==w).map(x=>", "+x).join("")+".";
+ d.ops.forEach(p=>{const ti=p.op==="split"?[p.i,p.i+1]:p.i!=null&&p.op!=="ins"?[p.i]:[],uj=p.op==="merge"?[p.j,p.j+1]:p.j!=null&&p.op!=="del"?[p.j]:[];
+  const k=p.op==="del"?"gone":p.op==="ins"?"ext":p.k;const c=k==="gone"?"x gone":k==="ext"?"ext":cls(k);
+  ti.forEach(i=>tm[i]=c);uj.forEach(j=>um[j]=c);
+  const tw=ti.map(i=>T[i].k).join(" "),uw=uj.map(j=>Uu[j].k).join(" ");
+  if(k==="hyph"){if(!tw.includes("-"))note("nh"+tw,`No hyphen in <b>${esc(tw)}</b>.`);
+   else if(q&&/-(t-)?(je|tu|il|elle|on|nous|vous|ils|elles|ce)$/.test(tw))note("hq","The hyphen joins the verb and the pronoun when you flip them to ask a question: "+exs(tw,["est-ce","a-t-il"]));
+   else if(/-(moi|toi|le|la|les|lui|leur|nous|vous|y|en)$/.test(tw))note("hi","In a command, a hyphen joins the verb and the pronoun after it: "+exs(tw,["donne-moi","allez-y"]));
+   else note("hw"+tw,`<b>${esc(tw)}</b> is written with a hyphen.`)}
+  if(k==="apos")note("ap","The apostrophe marks a dropped vowel before a vowel sound: <b>"+esc(tw)+"</b> (c'est = ce + est, l'ami = le + ami).");
+  if(k==="acc")note("ac"+tw,`Accent: <b>${esc(tw)}</b>, not ${esc(uw)}.`);
+  if(k==="slip")note("sp"+tw,`Spelling: <b>${esc(tw)}</b>, not ${esc(uw)}.`+(SPTIP[tw]?" "+SPTIP[tw]:""));
+  if(k==="wrong"){const ax=AXP[tw+"|"+uw]||AXP[uw+"|"+tw];if(ax)note("ax"+tw,ax)}});
+ const line=(arr,marks)=>arr.map((w,i)=>esc(w.pre)+(marks[i]?`<mark class="dw ${marks[i]}">${esc(w.d)}</mark>`:esc(w.d))+esc(w.post)).join(" ");
+ return`<div class="dfx"><span class="dlab">You wrote</span>${line(Uu,um)||"—"}</div><div class="dfx"><span class="dlab">Answer</span>${line(T,tm)}${extra?" "+extra:""}</div>${notes.length?`<ul class="dnote">${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`}
 function variants(fr){if(fr.includes("(e)")){const b=fr.replace("(e)","");return[b,fr.replace("(e)","e")]}return[fr]}
 const ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
 const playBtn=(t,cls="",vi)=>`<button class="play ${cls}" data-say="${esc(t)}"${vi!=null?` data-v="${vi}"`:""} aria-label="Listen: ${esc(t)}">${ICON}</button>`;
@@ -4413,19 +4480,19 @@ function renderEx(head,X){X=X||L;const e=X.q[X.i],n=X.q.length,hintOK=!X.exam;
  app.innerHTML=`<section class="band"><div class="narrow">${head}<div class="row" style="justify-content:space-between"><p class="small muted" style="margin:0 0 8px">Question ${Math.min(X.i+1,n)} of ${n}${e.retry?" · second chance":""}</p>${lab}</div><div class="card">${inner}<div id="fb"></div></div></div></section>`;
  if(e.t==="listen"&&!e.h)setTimeout(()=>say(e.say),300);
  if(e.auto&&!e.played){e.played=1;setTimeout(()=>say(e.say),300)}
- const done=(res,correct)=>{const first=!e.retry;if(first){X.tries++;if(res!=="no"&&!e.helped)X.ok++;if(X.log)X.log.push({sk:e.sk||e.lab,u:e.u,ok:res!=="no"})}
+ const done=(res,correct,det)=>{const first=!e.retry;if(first){X.tries++;if(res!=="no"&&!e.helped)X.ok++;if(X.log)X.log.push({sk:e.sk||e.lab,u:e.u,ok:res!=="no"})}
   const uid=e.u||X.uid;if(first&&res==="no")recordMiss(e,uid);if(X.smart&&res!=="no"&&uid&&S.err&&S.err[uid]>0){S.err[uid]--;S.miss=(S.miss||[]).filter(m=>m.q!==e.q||m.fr!==e.fr);save()}
-  if(res==="no"&&first&&!X.exam)X.q.push({...e,retry:1,built:[],helped:false,cut:null,h:0,draft:"",played:0,opts:e.opts&&shuf(e.opts)});
+  if((res==="no"||(det&&det.again))&&first&&!X.exam)X.q.push({...e,retry:1,built:[],helped:false,cut:null,h:0,draft:"",played:0,opts:e.opts&&shuf(e.opts)});
   if(res!=="no")lastAct=Date.now();
-  const msg=res==="ok"?(e.helped?"Correct — with a hint. ":"Correct! "):res==="mid"?"Almost — watch the accents. ":X.exam?"Not quite. ":"Not quite — it will come back at the end. ";
-  $("#fb").innerHTML=`<div class="fb ${res}">${msg}${res!=="ok"?`<br>Answer: <b>${esc(correct)}</b>`:""} ${playBtn(correct.replace(/\s\/.*$/,""),"sm")}</div><button class="btn" id="cont" style="margin-top:12px">Continue</button>`;
+  const msg=res==="ok"?(e.helped?"Correct — with a hint. ":"Correct! "):det?fbHead(det,X.exam):res==="mid"?"Almost — watch the accents. ":X.exam?"Not quite. ":"Not quite — it will come back at the end. ";
+  $("#fb").innerHTML=`<div class="fb ${res}">${msg}${res!=="ok"?(det?fbBody(det,playBtn(correct.replace(/\s\/.*$/,""),"sm")):`<br>Answer: <b>${esc(correct)}</b>`):""} ${det&&res!=="ok"?"":playBtn(correct.replace(/\s\/.*$/,""),"sm")}</div><button class="btn" id="cont" style="margin-top:12px">Continue</button>`;
   document.querySelectorAll("#chk,.opt,.tok,#ans,#hint").forEach(x=>x.disabled=true);
   const c=$("#cont");c.focus();c.onclick=()=>{X.i++;if(X.i>=X.q.length)X.finish();else renderEx(head,X)}};
  const hb=$("#hint");
  if(e.t==="mc"){document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const pick=e.opts[+b.dataset.k],ok=pick===e.o[0];b.classList.add(ok?"good":"bad");if(!ok)document.querySelectorAll(".opt").forEach(x=>{if(e.opts[+x.dataset.k]===e.o[0])x.classList.add("good")});done(ok?"ok":"no",e.o[0])});
   if(hb)hb.onclick=()=>{const wrong=e.opts.map((o,k)=>k).filter(k=>e.opts[k]!==e.o[0]);e.cut=wrong[Math.random()*wrong.length|0];e.helped=true;renderEx(head,X)}}
  if(e.t==="type"||e.t==="listen"){const a=$("#ans");a.focus();a.oninput=()=>e.draft=a.value;document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const s=a.selectionStart??a.value.length;a.value=a.value.slice(0,s)+b.dataset.c+a.value.slice(a.selectionEnd??s);e.draft=a.value;a.focus();a.setSelectionRange(s+1,s+1)});
-  const chk=()=>{if(!a.value.trim())return;done(judge(a.value,e.a),e.a[0])};$("#chk").onclick=chk;a.onkeydown=ev=>{if(ev.key==="Enter")chk()};
+  const chk=()=>{if(!a.value.trim())return;const d=judgeX(a.value,e.a);done(d.r,d.ans||e.a[0],d)};$("#chk").onclick=chk;a.onkeydown=ev=>{if(ev.key==="Enter")chk()};
   if(hb)hb.onclick=()=>{e.h=(e.h||0)+1;e.helped=true;renderEx(head,X)}}
  if(e.t==="order"){document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{e.built.push(+b.dataset.t);renderEx(head,X)});document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{e.built=e.built.filter(k=>k!==+b.dataset.b);renderEx(head,X)});
   $("#chk").onclick=()=>{const ans=e.built.map(k=>e.tok[k].w).join(" ");done(norm(ans)===norm(e.fr)?"ok":"no",e.fr)};
@@ -4481,14 +4548,14 @@ function renderR(){const c=R.q[R.i],total=Object.keys(S.cards).length,learned=Ob
  app.innerHTML=`<section class="band"><div class="narrow"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Review</h2><div class="row"><button class="chip ${S.dir==="fr"?"on":""}" data-dir="fr">FR → EN</button><button class="chip ${S.dir==="en"?"on":""}" data-dir="en">EN → FR</button>${S.dir==="en"?`<label class="row small"><input type="checkbox" id="rt" ${S.type?"checked":""}> Type answers</label>`:""}</div></div>
  <div class="meter2" style="margin:0 0 8px"><i style="width:${R.i/R.q.length*100}%"></i></div><p class="small muted">${R.i+1} of ${R.q.length} due · recall the answer <b>before</b> you reveal it.</p>
  <div class="flash"><div><span class="tag" style="background:${LV[c.lv]?LV[c.lv].c:"var(--mute)"}">${c.lv}</span></div><div class="big ${S.dir==="fr"?gcls(c.fr):""}">${esc(front)}</div>${S.dir==="fr"?`<div>${ipa(c.fr,1)}</div>`:""}${S.dir==="fr"?playBtn(c.fr):""}${typed&&!R.shown?`<input class="ans" id="rtype" placeholder="Type the French…" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:420px">`:""}
- <div id="back" ${R.shown?"":"hidden"}><hr style="border:0;border-top:1px solid var(--rule);width:60%;margin:8px auto 12px">${R.res?`<div class="fb ${R.res}" style="margin:0 0 10px">${R.res==="ok"?"Correct!":R.res==="mid"?"Almost — accents.":"Not quite."}</div>`:""}<div class="q ${S.dir==="en"?gcls(c.fr):""}" style="margin:0">${esc(back)}</div>${S.dir==="en"?`<div>${ipa(c.fr,1)}</div>`:""}${S.dir==="en"?playBtn(c.fr):""} ${/\s/.test(headword(c.fr))?"":natBtn(headword(c.fr))}${ex?`<div class="small" style="margin-top:12px;text-align:left;max-width:520px"><span class="muted">Example:</span> ${esc(ex.fr)} ${playBtn(ex.fr,"sm")}<br><span class="muted">${esc(ex.en)}</span></div>`:""}</div></div>
+ <div id="back" ${R.shown?"":"hidden"}><hr style="border:0;border-top:1px solid var(--rule);width:60%;margin:8px auto 12px">${R.res?`<div class="fb ${R.res}" style="margin:0 0 10px">${R.res==="ok"?"Correct!":R.res==="mid"?(R.det?esc(fbHead(R.det,true).trim()):"Almost — accents."):"Not quite."}</div>`:""}<div class="q ${S.dir==="en"?gcls(c.fr):""}" style="margin:0">${esc(back)}</div>${S.dir==="en"?`<div>${ipa(c.fr,1)}</div>`:""}${S.dir==="en"?playBtn(c.fr):""} ${/\s/.test(headword(c.fr))?"":natBtn(headword(c.fr))}${ex?`<div class="small" style="margin-top:12px;text-align:left;max-width:520px"><span class="muted">Example:</span> ${esc(ex.fr)} ${playBtn(ex.fr,"sm")}<br><span class="muted">${esc(ex.en)}</span></div>`:""}</div></div>
  <div class="rvbar">${R.shown?`<div class="grades">${["Again","Hard","Good","Easy"].map((g,q)=>`<button data-g="${q}" style="background:${["var(--red)","#b26a00","var(--ok)","var(--blue)"][q]}">${g}<small>${ivLabel(nextIv(c,q))}</small></button>`).join("")}</div><p class="small muted kb" style="text-align:center;margin:6px 0 0">Keys: 1 2 3 4</p>`:`<button class="btn" id="show" style="width:100%;margin-top:14px">Show answer <span class="small kb" style="opacity:.8">(space)</span></button>`}</div>
  </div></section>`;
  if(S.dir==="fr"&&!R.shown)setTimeout(()=>say(c.fr),200);
  document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{S.dir=b.dataset.dir;save();R.shown=false;renderR()});
  const rti=$("#rt");if(rti)rti.onchange=()=>{S.type=rti.checked;save();renderR()};
  const ti=$("#rtype");if(ti){ti.focus();ti.onkeydown=ev=>{if(ev.key==="Enter")show()}}
- const show=()=>{if(ti&&ti.value.trim()){const ans=c.fr.split(/,\s|\s\/\s/).flatMap(x=>variants(x.replace(/\s*\((m|f|m\.\/f)\.\)/g,"").trim())).concat([headword(c.fr)]);R.res=judge(ti.value,ans)}else R.res=null;R.shown=true;renderR();if(S.dir==="en")say(c.fr)};if($("#show"))$("#show").onclick=show;
+ const show=()=>{if(ti&&ti.value.trim()){const ans=c.fr.split(/,\s|\s\/\s/).flatMap(x=>variants(x.replace(/\s*\((m|f|m\.\/f)\.\)/g,"").trim())).concat([headword(c.fr)]);R.det=judgeX(ti.value,ans);R.res=R.det.r}else{R.res=null;R.det=null}R.shown=true;renderR();if(S.dir==="en")say(c.fr)};if($("#show"))$("#show").onclick=show;
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>gr(+b.dataset.g));
  function gr(q){grade(c,q);if(q===0)R.q.push(c);R.i++;R.shown=false;R.res=null;renderR()}
  document.onkeydown=ev=>{if(!location.hash.startsWith("#revision")||ev.target.tagName==="INPUT"||ev.target.tagName==="TEXTAREA")return;if(ev.key===" "&&!R.shown){ev.preventDefault();show()}else if(R.shown&&"1234".includes(ev.key)&&ev.key.length===1)gr(+ev.key-1)}}
@@ -4511,8 +4578,8 @@ function drill(){const el=$("#drill");if(!C.drill)C.drill={n:0,ok:0,mix:C.drill?
  el.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Drill</h3><label class="row small"><input type="checkbox" id="mix" ${d.mix?"checked":""}> Mix all verbs &amp; tenses</label></div><p class="small muted">Score: ${d.ok}/${d.n}</p><p class="q"><span class="muted">${TN[t]} ·</span> ${v} → <b>${esc(x.pro)}</b>___</p><input class="ans" id="dans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Verb form"><div class="accents">${"é è ê à â ç î ô û".split(" ").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div><button class="btn" id="dchk">Check</button><div id="dfb"></div>`;
  const a=$("#dans");a.focus();$("#mix").onchange=e=>{d.mix=e.target.checked;drill()};
  document.querySelectorAll("#drill [data-c]").forEach(b=>b.onclick=()=>{a.value+=b.dataset.c;a.focus()});
- const chk=()=>{if(!a.value.trim())return;const acc=x.acc.flatMap(f=>[f,x.pro+f]);const r=judge(a.value,acc);d.n++;if(r!=="no")d.ok++;
-  $("#dfb").innerHTML=`<div class="fb ${r}">${r==="ok"?"Correct!":r==="mid"?"Almost — accents!":"The answer is"} <b>${esc(x.pro+x.form)}</b> ${playBtn((x.pro+x.form).replace(/\(e\)|\(s\)/g,""),"sm")}</div><button class="btn" id="dn" style="margin-top:10px">Next</button>`;
+ const chk=()=>{if(!a.value.trim())return;const acc=x.acc.flatMap(f=>[f,x.pro+f]);const dd=judgeX(a.value,acc,{noSlip:true}),r=dd.r;d.n++;if(r!=="no")d.ok++;
+  $("#dfb").innerHTML=`<div class="fb ${r}">${r==="ok"?"Correct!":r==="mid"?fbHead(dd,true):"The answer is"} <b>${esc(x.pro+x.form)}</b> ${playBtn((x.pro+x.form).replace(/\(e\)|\(s\)/g,""),"sm")}</div><button class="btn" id="dn" style="margin-top:10px">Next</button>`;
   $("#dchk").disabled=a.disabled=true;$("#dn").focus();$("#dn").onclick=drill;if(d.n%10===0)bump(5)};
  $("#dchk").onclick=chk;a.onkeydown=e=>{if(e.key==="Enter")chk()}}
 

@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ligne F">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c1c" media="(prefers-color-scheme: dark)">
 <script>try{const t=localStorage.getItem("lignef-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="words.js"></script>
 <script src="ipa.js"></script>
@@ -492,6 +492,150 @@ body.focus .lnav .btn:last-child{flex:1}
 @media(max-width:392px){.schedule .dmodes{grid-template-columns:repeat(4,1fr)}}
 .tgrid .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 
+/* Atelier edition */
+:root{--bg:light-dark(#f8f7f2,#111c1c);--ink:light-dark(#192f30,#f5f1e7);--mute:light-dark(#596969,#abbdb8);--card:light-dark(#fffefa,#1b2a2a);--card2:light-dark(#f1f1e9,#253838);--rule:light-dark(#e1e4da,#354644);--blue:light-dark(#086053,#84dfc9);--sel:light-dark(#e0eee6,#244940);--brand:#10594d;--rust:light-dark(#a34125,#ffab84);--serif:Georgia,"Times New Roman",serif;--sh:0 3px 6px #32382f04}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-size:16px;letter-spacing:-.008em}
+h1,h2,.logo .t,.postcard h2,.scene .q,.big,.flash .big{font-family:var(--serif);font-weight:500;line-height:1.075;letter-spacing:-.038em;text-wrap:pretty}
+h1{font-size:clamp(34px,4vw,50px)}h2{font-size:clamp(26px,2.6vw,33px)}
+h3,.card h3{letter-spacing:-.02em}.eyebrow,.sect,.lab,.stepname{font:650 11px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.135em;text-transform:uppercase;color:var(--mute)}
+h3.sect{margin:26px 0 11px;font-size:12px;letter-spacing:.115em;color:var(--blue)}
+.wrap{max-width:1110px}.narrow{max-width:760px}
+.card,.kpi,.word,.flash,.opt,.lrow.card{border:1px solid var(--rule);box-shadow:var(--sh);border-radius:19px}
+.card{padding:clamp(18px,2.2vw,26px)}
+.btn{border-radius:14px;min-height:48px;background:var(--brand);color:#fff;box-shadow:none;font-weight:600}
+.btn.ghost,.chip{background:var(--card2);color:var(--ink);border:1px solid var(--rule)}
+.chip.on,.chip[aria-pressed=true],.dmode.on,.play{background:var(--brand);color:white}
+.btn:disabled,.chip:disabled{opacity:.53}
+.btn,.opt,.chip,.play,.leg,.lrow,.tck,.iconbtn,#nav a,.dmode{transition:background-color .16s,transform .16s,box-shadow .16s}
+.btn:active,.opt:active,.play:active,.chip:active{transform:scale(.977)}
+:focus-visible{outline:3px solid #d97b3e;outline-offset:3px}
+.top{background:var(--card)}.top::before{display:none}.top .logo .roundel{background:var(--brand);box-shadow:none;border:none;border-radius:13px 13px 13px 3px;color:#fff;width:37px;height:37px;font:italic bold 26px/1 var(--serif)}.top .logo .t{font-size:27px;font-weight:600}
+#nav .ico{stroke-width:1.72}#nav a.on{background:var(--sel);color:var(--blue)}
+#nav .nav2 .lab{margin:4px 12px 9px}#nav .due{background:var(--rust);color:var(--card)}
+.tb .pill,.spill,.topstats a{background:var(--card);border:1px solid var(--rule);box-shadow:none;color:var(--mute);font-size:13px;font-weight:500}
+.spread,.greeting,.topstats,.topstats a,.station,.leg,.goalbox,.toolsearch,.footlinks a{display:flex;align-items:center;gap:10px}
+.spread,.greeting{justify-content:space-between}.spread a,.footlinks a,.stepcap a{color:var(--blue);text-decoration:none;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.spread .ico,.topstats .ico,.leg>.ico{width:18px;height:18px}
+.greeting{margin-bottom:24px}.greeting h1{margin:0}.greeting .eyebrow{color:var(--rust);margin:0 0 6px}
+.topstats a{height:40px;padding:0 14px;border-radius:22px;text-decoration:none;gap:6px}.topstats a:last-child .ico{color:var(--rust)}
+.postcard,.miniJourney,.scene{position:relative;isolation:isolate;overflow:hidden;background:#f7e9ca;color:#183d35;border:0;border-radius:25px}
+.postcard{display:flex;align-items:center;min-height:315px;padding:32px clamp(24px,3vw,46px)}
+.paris{position:absolute;height:100%;width:auto;right:0;bottom:0;z-index:-2;max-width:none}
+.postcard:before,.miniJourney:before,.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f7e9ca 0 37%,transparent 62%);z-index:-1}
+.cover{width:49%}.cover h2{font-size:clamp(36px,4.4vw,65px);margin:17px 0 6px;overflow-wrap:anywhere}
+.cover p{font-size:17px;line-height:1.4;max-width:36ch;margin:0 0 24px;color:#365044}
+.station{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.station b{border:1px solid #2e604c85;border-radius:18px;padding:2px 10px;font-weight:700}
+.embark.btn{display:inline-flex;color:#fff;background:#124f43;border-radius:99px;padding:13px 21px 13px 24px;text-decoration:none;gap:20px}
+.embark .ico{width:18px;height:18px}.upnext{margin:10px 0 0 3px;font-size:13px;color:#39584d}
+.dailygrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);align-items:start;gap:22px;margin-top:23px}
+.dailygrid .card{margin:0}.dayrail{display:grid;gap:16px}.itinerary h2{margin:0}.itinerary .muted{margin:7px 0 17px}
+.leg{gap:14px;position:relative;min-height:69px;border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+.leg>span{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:var(--sel);color:var(--blue);flex:none}
+.leg:nth-child(3n+1)>span{background:light-dark(#fae9d9,#4d382a);color:var(--rust)}
+.leg:nth-child(3n+2)>span{background:light-dark(#e9eafa,#383450);color:light-dark(#565391,#d3ccff)}
+.leg span .ico{width:21px;height:21px}.leg strong{font-size:16px;font-weight:550;line-height:1.28}
+.leg em{font-size:11px;font-weight:650;font-style:normal;background:var(--sel);padding:3px 9px;border-radius:20px;color:var(--blue)}
+.leg small{white-space:nowrap;margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.leg.passed>span{background:var(--brand);color:#fff}.leg>.ico{color:var(--mute)}.footlinks{padding-top:16px;border-top:1px solid var(--rule)}
+.goalbox{gap:16px;flex-wrap:wrap}.goalbox h3,.goalbox p,.phrasebox p{margin:0}.goalbox p{font-size:14px;color:var(--mute);margin-top:4px}
+.dial{width:63px;aspect-ratio:1;display:grid;place-items:center;background:conic-gradient(var(--blue) var(--angle),var(--rule) 0);border-radius:50%}
+.dial b{width:83%;height:83%;background:var(--card);display:grid;place-items:center;border-radius:inherit;font-size:14px}
+.duration{margin-left:auto}.duration summary{list-style:none;display:grid;place-items:center;cursor:pointer;border-radius:50%;background:var(--card2);width:44px;height:44px}.duration summary::-webkit-details-marker{display:none}
+.duration .ico{width:20px}.duration[open]{display:contents}.duration[open] summary{margin-left:auto}.duration[open]>div{width:100%}
+.duration .dmodes{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
+.phrasebox.card{background:var(--sel);border:none}.phrasebox .eyebrow,.phrasebox .ico{color:var(--blue)}
+.phrasebox .row{margin:14px 0}.phrasebox .row p{font:24px/1.2 var(--serif);flex:1}.phrasebox .linkb{color:var(--blue)}
+.testlink{text-decoration:none;color:var(--ink)}.testlink b{color:var(--blue)}
+@media(hover:hover){.leg:hover,.lrow:hover,.opt:not(:disabled):hover{background:var(--card2)}.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 10px #0b242217}.spread a:hover{text-decoration:underline}}
+
+.miniJourney{display:block;text-decoration:none;padding:26px 30px;margin:20px 0}.miniJourney>div{max-width:58%}.miniJourney h2{margin:10px 0 14px;font-size:37px}.miniJourney .eyebrow,.scene .muted{color:#475f4d}
+.card.scene{padding:32px}.scenecopy{max-width:56%}.scene .q{font-size:32px;margin:10px 0 24px!important}.scene .linkb{color:#145446;font-weight:600}
+.scene .play[data-slow]{font-size:13px;padding:0;width:48px;height:48px}
+.stepcap{margin:0 0 13px;font-size:14px;color:var(--mute)}.progress.p10{margin-bottom:18px;gap:5px}.p10 i{height:5px}.p10 i.on{background:var(--blue)}
+body.focus .stepname{color:var(--blue);margin:16px 0}body.focus h1{font-size:clamp(31px,4vw,45px);margin-bottom:24px}body.focus .narrow>h2{margin:18px 0}.coach summary{width:max-content;color:var(--blue);font-size:15px}
+.lnav{border-top:1px solid var(--rule);padding-top:16px}.lnav #next{max-width:250px}.lnav button{border-radius:28px}
+.word{border-radius:16px;padding:16px}.vocab,.opts{gap:10px}.opt{min-height:54px;text-align:left;border-radius:14px}.ans,textarea{border-radius:13px}
+.list .lrow{padding:17px 20px}.list .lrow b{font-size:16px;font-weight:600}.list .lrow small{font-size:14px;line-height:1.4;margin-top:4px}
+.list .lrow .ic,.card.lrow .ic{background:var(--sel)!important;color:var(--blue)}.list .lrow .ic .ico{color:inherit}
+.learnlist.card.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:none;border:none;gap:12px;box-shadow:none;padding:0;overflow:visible}
+.learnlist.list .lrow{background:var(--card);border:1px solid var(--rule);border-radius:17px}.learnlist.list .lrow:hover{background:var(--card2)}
+.learnlist .lrow:nth-child(4n+2) .ic,.learnlist .lrow:nth-child(4n+3) .ic{background:light-dark(#fae9d9,#4d382a)!important;color:var(--rust)}
+.toolsearch{background:var(--card);border-radius:16px;border:1px solid var(--rule);padding:6px 16px;margin-top:20px;flex-wrap:wrap;color:var(--mute)}
+.toolsearch input{background:none;border:none;font:inherit;color:var(--ink);height:42px;flex:1;width:auto}
+.toolsearch:focus-within{outline:2px solid var(--blue)}.toolsearch input:focus{outline:none}#toolstatus{font-size:13px}#toolstatus:empty{display:none}
+.weekly{margin-top:19px}.weekly h2{margin:0}.hist{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;margin:22px 0 0;text-align:center;font-size:13px;color:var(--mute)}.hist i{background:var(--blue);display:block;border-radius:5px;width:70%;max-width:65px;margin:6px auto}.hist div:last-child i{background:var(--rust)}
+[data-page=progres] .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpi b{font:500 32px var(--serif)}
+@media(min-width:900px){.band{padding:36px clamp(28px,3.6vw,64px)}.top .tb{padding:4px 8px 24px}.top .pill{display:none}#nav>a,#nav .nav2 a{font-size:15px;font-weight:500}#nav a.on{font-weight:650}#nav .nav2{margin-top:25px;padding-top:20px}#nav .nav2 a{font-size:14px;color:var(--mute)}#nav .nav2 a:last-child{margin-top:22px;border-top:1px solid var(--rule);border-radius:0;padding-top:14px}.lnav{padding-top:20px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){[data-page=progres] .wrap{max-width:940px}.toolsearch{max-width:650px}}
+@media(max-width:1120px){.dailygrid{grid-template-columns:1fr}.dayrail{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.postcard .paris{height:auto;width:64%}.postcard{min-height:260px}.dashboard .topstats a:first-child:not(:only-child){display:none}}
+@media(max-width:899px){
+ .top .tb{height:60px}.top .logo .roundel{width:32px;height:32px;font-size:23px}.top .logo .t{font-size:24px}
+ .band{padding:21px max(16px,env(safe-area-inset-left)) 8px max(16px,env(safe-area-inset-right))}
+ #nav{border-radius:0;bottom:0;left:0;right:0;padding:7px 5px max(7px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #23372b07;border:0;border-top:1px solid var(--rule)}
+ #nav>a{font-size:11px;gap:4px;border-radius:15px}#nav .ico{width:21px;height:21px}
+ .topstats{display:none}.greeting{margin-bottom:16px}.greeting .eyebrow{font-size:10px}
+ .dailygrid{gap:16px;margin-top:16px}.dayrail{display:contents}.dailygrid .goalbox{order:-1;padding:14px 17px}.goalbox h3{font-size:17px}.dial{width:52px}
+ .dailygrid .itinerary{padding:18px}.leg{gap:10px;min-height:62px}.leg strong{font-size:15px}.leg>span{width:36px;height:36px;border-radius:12px}.leg small{font-size:12px}
+ .learnlist.card.list{grid-template-columns:1fr}.lnav #next{max-width:none}.lnav{padding-bottom:12px!important}
+ [data-page=progres] .kpis{grid-template-columns:repeat(2,1fr);gap:10px}.weekly h2{font-size:22px}
+ .duration .dmodes{grid-template-columns:repeat(3,1fr)}.scenecopy{max-width:60%}
+}
+@media(max-width:620px){
+ .postcard,.miniJourney,.scene{border-radius:20px}.postcard{min-height:0;padding:21px 20px 0;display:block}
+ .postcard .paris{width:100%;height:auto;right:-12%;bottom:-8%}
+ .postcard:before{background:linear-gradient(155deg,#f7e9ca 0 45%,transparent 72%),linear-gradient(90deg,#f7e9ca 0 9%,transparent 47%)}
+ .cover{width:100%}.cover h2{font-size:36px;margin:12px 0 7px}.cover p{font-size:15px;max-width:85%;margin-bottom:16px}.station{font-size:10px}
+ .cover .embark{font-size:14px;min-height:46px;padding:11px 16px;gap:8px}.upnext{font-size:12px;margin:7px 0 0;min-height:clamp(70px,22vw,130px);max-width:49%}
+ .miniJourney,.card.scene{padding:21px}.scene .paris,.miniJourney .paris{height:auto;width:80%;right:-19%}
+ .miniJourney:before,.scene:before{background:linear-gradient(100deg,#f7e9ca 0 48%,transparent 80%)}
+ .scenecopy{max-width:75%}.scene .q{font-size:26px}.scene .row{gap:10px}.scene .linkb{padding:0;min-height:40px;text-align:left}.miniJourney h2{font-size:28px}
+ .stepcap{margin-bottom:10px}.stepname{letter-spacing:.09em}.list .lrow{padding:15px 13px}.list .lrow small{font-size:13px}
+ .toolsearch #toolstatus:not(:empty){width:100%;padding-bottom:7px}
+ .lnav{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:400px){.leg em{display:none}.leg.up>span{background:var(--brand);color:#fff}.leg>.ico{width:15px}.leg{gap:8px}.footlinks a{font-size:13px}.duration .dmodes{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.paris{mask-image:linear-gradient(90deg,transparent,#000 24%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.postcard .paris{height:auto;width:56%;max-height:100%}
+.postcard:before{background:linear-gradient(90deg,#f7e9ca 0 40%,transparent 62%)}
+.scene .play,.scene .play.sm,.scene .play[data-slow]{width:45px;height:45px;flex:none;border-radius:50%;font-size:13px}
+.scene .linkb{border-radius:22px;padding:10px 13px;background:#fff6de;text-decoration:none}
+.jumpselect{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:20px 0;color:var(--mute)}
+.jumpselect select{font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:12px}
+main [id]{scroll-margin-top:82px}
+.mobileSync{display:none}
+[data-page=progres] .kpis{margin-top:20px}.list .lrow small{display:block;overflow:visible}
+[data-page^=methode] .card{overflow-wrap:anywhere}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+@media(max-width:899px){
+.mobileSync{display:block}
+.scene .paris,.miniJourney .paris{width:58%;height:auto}
+.postcard .paris{width:62%}
+}
+@media(max-width:620px){
+ .postcard .paris{width:87%;bottom:0;right:-16%}
+ .postcard:before{background:linear-gradient(105deg,#f7e9ca 0 46%,transparent 69%),linear-gradient(#f7e9ca 0 39%,transparent 59%)}
+ .scene .paris,.miniJourney .paris{width:73%;right:-17%}.scene .scenecopy{max-width:84%}
+ .scene .q{max-width:84%}.cover p{max-width:90%}.cover h2{font-size:clamp(29px,8.8vw,39px)}
+ .upnext{min-height:clamp(55px,16vw,90px);max-width:50%}.scene .row{gap:6px}
+ .scenecopy .linkb{min-height:44px}.leg{min-height:60px}.btn,.chip,.opt{overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ .band{padding-inline:12px}.card:not(.postcard){padding:15px}.card.list:not(.learnlist){padding:0}
+ .postcard .paris{width:80%;right:-16%}.postcard{padding-inline:16px}
+ .cover .embark{padding-inline:13px}.cover .embark .ico{display:none}.upnext{max-width:51%}
+ .scene .scenecopy{max-width:100%}.scene .row{max-width:63%}
+ .grid2,.grid2[style]{grid-template-columns:minmax(0,1fr)!important}
+}
+.microbar{height:5px;background:var(--rule);border-radius:6px;margin:20px auto;overflow:hidden}.microbar i{height:100%;display:block;background:var(--blue)}
+.atelier .spread{margin-top:14px}.atelier .spread .btn{margin:0 0 0 auto}.atelier .opt.good{opacity:1;border-color:var(--blue);background:var(--sel)}.atelier .opt.bad{border-color:var(--rust)}
+.atelier .opt:disabled:not(.good){opacity:.65}
+.postcard .paris{max-height:none;bottom:-1px;width:min(60%,575px)}
+.postcard .paris,.miniJourney .paris,.scene .paris{mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(0deg,#000 0 86%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+@media(min-width:900px){.postcard{min-height:clamp(300px,23vw,360px)}.postcard .paris{width:auto;height:100%}.postcard:before{background:linear-gradient(90deg,#f7e9ca 0 44%,transparent 65%)}}
+@media(max-width:620px){.cover p{max-width:78%}.postcard .paris{width:83%;right:-17%}.postcard:before{background:linear-gradient(100deg,#f7e9ca 0 48%,transparent 67%),linear-gradient(#f7e9ca 0 46%,transparent 64%)}.upnext{min-height:clamp(70px,18vw,99px)}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -507,9 +651,9 @@ body.focus .lnav .btn:last-child{flex:1}
   <a href="#aujourdhui" data-v="aujourdhui today- routine prof profil"><i data-ic="home"></i><span>Today</span></a>
   <a href="#apprendre" data-v="apprendre zero atelier maitrise parcours lecon- examen- test grammaire- decompose"><i data-ic="route"></i><span>Learn</span></a>
   <a href="#revision" data-v="revision centre corriger"><i data-ic="cards"></i><span>Review</span><span class="due" id="dueBadge" hidden></span></a>
-  <a href="#pratique" data-v="pratique ecrire-guide missions mission- conjugaison lecture prononciation tuteur tuteur- journal ecoute niveau"><i data-ic="target"></i><span>Practise</span></a>
+  <a href="#pratique" data-v="pratique ecrire-guide missions mission- conjugaison lecture prononciation tuteur tuteur- journal ecoute"><i data-ic="target"></i><span>Practise</span></a>
   <a href="#progres" data-v="progres niveau plan carnet"><i data-ic="award"></i><span>Progress</span></a>
-  <div class="nav2"><span class="lab">Go straight to</span>
+  <div class="nav2"><span class="lab">Library</span>
     <a href="#conjugaison" data-v="conjugaison"><i data-ic="verbs"></i><span>Verbs</span></a>
     <a href="#lecture" data-v="lecture"><i data-ic="book"></i><span>Read &amp; listen</span></a>
     <a href="#prononciation" data-v="prononciation sons"><i data-ic="wave"></i><span>Sounds</span></a>
@@ -951,14 +1095,14 @@ function practice(sub){if(sub==="nombres")return numbers();if(sub==="genre")retu
  const T=k=>TOOLS.find(t=>t[0]===k)||[k,k,""];
  const it=(href,name,desc,ico,col)=>`<a class="lrow" href="${href}"><span class="ic" style="background:${col}">${ic(ico)}</span><span><b>${name}</b><small>${desc}</small></span>${ic("chev")}</a>`;
  const tl=(k,ico,col)=>{const t=T(k);return it(k==="test"?"#test":"#pratique-"+k,t[1],t[2],ico,col)};
- app.innerHTML=`<section class="band"><div class="wrap"><div class="thead"><div><p class="eyebrow">Short, frequent sessions</p><h1 style="margin:0">Practice</h1></div></div>
- <h3 class="sect">Your 6-month push</h3><div class="card list" style="margin-bottom:22px">${it("#prof","Your teacher","Ask anything. Your teacher knows your lessons, mistakes and notes.","chat","var(--b2)")}${it("#centre","Mistake centre","Every mistake sorted by kind, until it's mastered.","target","var(--red)")}${it("#tuteur-list","Talk with Claude","Conversation in 33 situations, with beginner to advanced modes and corrections when you want them.","chat","var(--a1)")}${it("#journal","Daily writing","A text a day, marked by Claude like a DELF examiner, then rewritten.","pen","var(--c1)")}${it("#missions","Live in French","Missions with a goal: breakfast on 20 euros, a train, a pharmacy, a voicemail.","flag","var(--a2)")}${it("#ecrire-guide","Guided writing","Plan, write, get corrected, rewrite and compare, step by step.","pen","var(--c2)")}${it("#ecoute-etapes","Listening in five stages","Take the help away one step at a time, then add noise and new voices.","wave","var(--a1)")}${it("#ecoute","Listening","Real French radio and podcasts with tasks, plus a listening lab.","wave","var(--a2)")}${it("#niveau","Level check","Once a month: grammar, listening, writing and speaking.","flag","var(--b1)")}${it("#plan","6-month plan","Week by week toward B2 and C1.","route","var(--b2)")}</div>
+ app.innerHTML=`<section class="band"><div class="wrap"><div class="thead"><div><p class="eyebrow">Skill library</p><h1 style="margin:0">Practise</h1></div></div><div class="toolsearch">${ic("search")}<input type="search" placeholder="Find an activity" id="findtool" aria-label="Find an activity"><span id="toolstatus" role="status"></span></div>
+ <h3 class="sect">Guided practice</h3><div class="card list" style="margin-bottom:22px">${it("#prof","Your teacher","Ask anything. Your teacher knows your lessons, mistakes and notes.","chat","var(--b2)")}${it("#centre","Mistake centre","Every mistake sorted by kind, until it's mastered.","target","var(--red)")}${it("#tuteur-list","Talk with Claude","Conversation in 33 situations, with beginner to advanced modes and corrections when you want them.","chat","var(--a1)")}${it("#journal","Daily writing","A text a day, marked by Claude like a DELF examiner, then rewritten.","pen","var(--c1)")}${it("#missions","Live in French","Missions with a goal: breakfast on 20 euros, a train, a pharmacy, a voicemail.","flag","var(--a2)")}${it("#ecrire-guide","Guided writing","Plan, write, get corrected, rewrite and compare, step by step.","pen","var(--c2)")}${it("#ecoute-etapes","Listening in five stages","Take the help away one step at a time, then add noise and new voices.","wave","var(--a1)")}${it("#ecoute","Listening","Real French radio and podcasts with tasks, plus a listening lab.","wave","var(--a2)")}${it("#niveau","Level check","Once a month: grammar, listening, writing and speaking.","flag","var(--b1)")}${it("#plan","6-month plan","Week by week toward B2 and C1.","route","var(--b2)")}</div>
  <div class="pgrid">
  <div><h3 class="sect">Everyday skills</h3><div class="card list">${it("#conjugaison","Verb trainer","Conjugation tables and quick drills for the verbs you use most.","verbs","var(--c1)")}${it("#lecture","Read &amp; listen","Graded stories at every level. Tap a sentence to hear it.","book","var(--a2)")}${it("#sons","Sound academy","Each hard sound: how to make it, the trap, an ear test and a recorder.","mic","var(--b2)")}${it("#prononciation","Sounds of French","Pronunciation guide with IPA, minimal pairs and an ear test.","wave","var(--b1)")}${tl("parler","mic","var(--b2)")}${tl("conversation","chat","var(--a1)")}${tl("mots","cards","var(--c2)")}</div></div>
  <div><h3 class="sect">Fix weak points</h3><div class="card list">${tl("faible","target","var(--b2)")}${tl("trous","gap","var(--a2)")}${tl("genre","gender","var(--b1)")}${tl("fauxamis","swap","var(--c1)")}${tl("erreurs","alert","var(--c2)")}${tl("nombres","hash","var(--a1)")}</div></div>
  <div><h3 class="sect">Reference</h3><div class="card list">${tl("grammaire","search","var(--a2)")}${tl("phrases","quote","var(--a1)")}${tl("ecrire","pen","var(--c2)")}${tl("culture","globe","var(--b1)")}${tl("delf","award","var(--c1)")}${tl("test","flag","#6b7280")}</div></div>
  </div>
- <h3 class="sect" style="margin-top:28px">Level checkpoint exams</h3><div class="card"><p class="muted small" style="margin:0 0 12px">Listening, grammar, vocabulary, reading and sentence building, plus a self-assessed writing and speaking part. Pass mark 70%.</p><div class="exrow">${LVORD.map(l=>`<a class="btn" style="background:${LV[l].c}" href="#examen-${l.toLowerCase()}">${l}${S.exams[l]?` · ${S.exams[l].pct}%${S.exams[l].pass?" ✓":""}`:""}</a>`).join("")}</div></div></div></section>`}
+ <div class="catalogExtras"><h3 class="sect" style="margin-top:28px">Level checkpoint exams</h3><div class="card"><p class="muted small" style="margin:0 0 12px">Listening, grammar, vocabulary, reading and sentence building, plus a self-assessed writing and speaking part. Pass mark 70%.</p><div class="exrow">${LVORD.map(l=>`<a class="btn" style="background:${LV[l].c}" href="#examen-${l.toLowerCase()}">${l}${S.exams[l]?` · ${S.exams[l].pct}%${S.exams[l].pass?" ✓":""}`:""}</a>`).join("")}</div></div></div></div></section>`;filterTools()}
 const backP=`<a href="#pratique" class="backl">‹ Practice</a>`;
 
 let NM={mode:"100",dir:"listen",n:0,ok:0};
@@ -3854,9 +3998,9 @@ function setup(){const items=setupItems();if(SU>=items.length)SU=items.length-1;
  if(it.id==="sync"&&NSYNC)body=`<p>Nothing to choose: the Mac app saves to <b>iCloud Drive › Downloads</b> automatically and merges your iPhone's progress each time you open it.</p><div class="row"><button class="btn" id="nsync">Sync now</button></div><div id="syncr" class="small" style="margin-top:8px"></div>`;
  else if(it.id==="sync")body=FSA&&LOCAL?`<p>Click below and choose <b>iCloud Drive › Downloads</b> (the folder where iPhone Safari saves files). Ligne F will save there automatically and pick up your iPhone's progress each time you open it.</p><div class="row"><button class="btn" id="syncs">${SYNCH?"Change sync folder":"Choose sync folder"}</button></div><p class="small muted">${SYNCH?`Syncing with <b>${esc(SYNCH.name)}</b>.`:"Make sure iCloud Drive is on: System Settings › your name › iCloud › iCloud Drive."}</p><div id="syncr" class="small"></div>`:`<p><b>On iPhone:</b> start each session with <b>Load progress</b> (pick <b>ligne-f-progress.json</b> in iCloud Drive › Downloads) and finish with <b>Save progress</b> into the same folder. The buttons are on the home screen and the Method page.</p><div class="row"><label class="btn" style="display:inline-flex;align-items:center">Load progress now<input type="file" id="suload" accept=".json,application/json" hidden></label></div><div id="syncr" class="small" style="margin-top:8px"></div>`;
  if(it.id==="start")body=`<div class="grid2"><a class="card opt" style="text-decoration:none" href="#zero" data-fin="1"><h3 style="margin:0 0 4px">I'm a complete beginner</h3><span class="small muted">Learn the sounds and build your first sentence</span></a><a class="card opt" style="text-decoration:none" href="#test" data-fin="1"><h3 style="margin:0 0 4px">I already know some French</h3><span class="small muted">5-minute placement test, then skip ahead</span></a></div><p class="small muted">Your daily routine (about 45 minutes) is on the Route screen. A reminder is set on your phone for 7 pm.</p>`;
- app.innerHTML=`<section class="band"><div class="narrow"><p class="small muted" style="margin:0">Setting up Ligne F · step ${SU+1} of ${items.length}</p><div class="progress">${items.map((x,i)=>`<i class="${i<=SU?"on":""}"></i>`).join("")}</div>
+ app.innerHTML=`<section class="band"><div class="narrow"><p class="small muted" style="margin:0">Welcome to Ligne F · step ${SU+1} of ${items.length}</p><div class="progress">${items.map((x,i)=>`<i class="${i<=SU?"on":""}"></i>`).join("")}</div>
  <div class="row" style="justify-content:space-between;align-items:flex-start"><h1 style="margin:0">${esc(it.t)}</h1>${badge(stt)}</div><p class="q" style="font-weight:500">${esc(it.d)}</p><div class="card">${body}</div>
- <div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn ghost" id="sback" ${SU===0?"disabled":""}>Back</button><div class="row">${it.id==="start"?"":`<button class="btn ghost" id="sskip">${stt==="ok"||stt==="good"?"":"Skip for now"}</button><button class="btn" id="snext">Next</button>`}</div></div>
+ <div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn ghost" id="sback" ${SU===0?"disabled":""}>Back</button><div class="row">${it.id==="start"?"":`<button class="btn ghost" id="sskip">Skip for now</button><button class="btn" id="snext">Next</button>`}</div></div>
  <div class="card" style="margin-top:20px"><h3 style="margin-top:0">Checklist</h3>${items.map((x,i)=>`<div class="row" style="justify-content:space-between;padding:4px 0"><button class="chip" data-go="${i}" style="min-height:36px">${esc(x.t)}</button>${badge(setupStatus(x.id))}</div>`).join("")}</div></div></section>`;
  const mark=(k,v)=>{S.setup=S.setup||{};S.setup[k]=v;save()};
  $("#sback").onclick=()=>{SU--;setup()};
@@ -4305,7 +4449,7 @@ function notesView(){S.notes=S.notes||{};let L=nlist();if(NID&&(!S.notes[NID]||S
 let confirmDel=0;
 
 function route(){const h=(location.hash||"#aujourdhui").slice(1);clearInterval(window.EXT);try{synth&&synth.cancel()}catch(e){}
- navMark(h);
+ navMark(h);$("#lfsheet")?.remove();window.scrollTo(0,0);
  if(h.startsWith("lecon-")){const u=U.find(x=>"lecon-"+x.id===h);if(u)return lesson2(u)}
  if(XR[h]){window.scrollTo(0,0);XR[h]();updateBadge();return}
  if(h.startsWith("examen-")){const lv=h.slice(7).toUpperCase();if(LV[lv]){window.scrollTo(0,0);return exam(lv)}}
@@ -4339,14 +4483,14 @@ const IC={home:'<path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v
  flame:'<path d="M12 21.5c4 0 7-2.7 7-6.6 0-3.6-2.4-5.7-3.9-8.3-.7 2-1.7 3-3 3.5.6-3.2-.6-6.4-3-8.6.2 3.8-4.1 6.5-4.1 12.3 0 4.6 3 7.7 7 7.7z"/>'};
 const ic=(n,cls="")=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||""}</svg>`;
 document.querySelectorAll("i[data-ic]").forEach(e=>{e.outerHTML=ic(e.dataset.ic)});
-function navMark(h){document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v.split(" ").some(v=>v.endsWith("-")?h.startsWith(v):h===v||h.startsWith(v+"-"))));
+function navMark(h){document.body.dataset.page=h;document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v.split(" ").some(v=>v.endsWith("-")?h.startsWith(v):h===v||h.startsWith(v+"-"))));document.querySelectorAll("#nav [data-v]").forEach(x=>{if(x.classList.contains("on"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
  const f=/^(lecon-|examen-|test$|setup$)/.test(h);document.body.classList.toggle("focus",f);
- const x=$("#xclose");if(x)x.href=h==="setup"?"#aujourdhui":(h.startsWith("examen")||h==="test")?"#pratique":"#parcours";
+ const x=$("#xclose");if(x)x.href=h==="setup"?"#aujourdhui":(h.startsWith("examen")||h==="test")?"#pratique":"#aujourdhui";
  const g=document.querySelector(".tb .gear");if(g)g.classList.toggle("on",h==="methode");try{updateBadge();rtPaint()}catch(e){}}
 function themeNow(){try{const t=localStorage.getItem("lignef-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return"auto"}}
 function setTheme(t,init){try{if(!init){if(t==="auto")localStorage.removeItem("lignef-theme");else localStorage.setItem("lignef-theme",t)}}catch(e){}
  const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;
- document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{const dk=t==="auto"?/dark/.test(m.media||""):t==="dark";m.content=dk?"#0d0f13":"#f4f5f7"})}
+ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{const dk=t==="auto"?/dark/.test(m.media||""):t==="dark";m.content=dk?"#111c1c":"#f8f7f2"})}
 function liveStreak(){const y=ydayL();return S.last===today()||S.last===y||restOK(S.last)?S.streak:0}
 function todayViewV7(){const nu=nextUnit(),done=Object.keys(S.done).length,due=dueList().length,cards=Object.keys(S.cards).length;
  const doneN=RB.filter(b=>rtDone(b.id)).length,minD=RB.filter(b=>rtDone(b.id)).reduce((a,b)=>a+b.m,0),tot=RB.reduce((a,b)=>a+b.m,0),rs=rtStreak();
@@ -4414,7 +4558,7 @@ async function saveAllAudio(cb){if(!window.caches||!AUD.set)return{ok:false};con
  const keys=new Set((await c.keys()).map(r=>r.url));
  for(let i=0;i<all.length;i+=8){await Promise.all(all.slice(i,i+8).map(async h=>{const u=new URL(AUD.base+"audio/"+h+".mp3",location.href).href;if(!keys.has(u)){try{const x=await fetch(u);if(x.ok)await c.put(u,x);else fail++}catch(e){fail++}}n++}));cb&&cb(n,all.length)}
  return{ok:!fail,fail}}
-function voiceCard(){const v=voicePref(),n=AUD.set?AUD.set.size:0;return`<div class="card" style="margin-top:16px"><h3>French voice</h3>
+function voiceCard(){const v=voicePref(),n=AUD.set?AUD.set.size:0;return`<div class="card" style="margin-top:16px"><h3 id="voiceSection">French voice</h3>
  <div class="seg" role="radiogroup" aria-label="French voice">${[["natural","Natural voice"],["device","Device voice"]].map(([k,l])=>`<button class="chip ${v===k?"on":""}" role="radio" aria-checked="${v===k}" data-vp="${k}">${l}</button>`).join("")}</div>
  <p class="small muted" style="margin:10px 0 0">${v==="natural"?`Lessons, words, phrases and stories play a natural French voice recorded for Ligne F${n?` (${n.toLocaleString()} recordings)`:""}. Anything else, like your notes, uses your device's voice.`:"Everything is read by your device's built-in voice."}</p>
  ${v==="natural"&&window.caches?`<div class="row" style="margin-top:12px"><button class="btn ghost" id="aall">Save all audio for offline use</button><span class="small muted" id="aallm">About 60 MB. Clips you play are saved anyway.</span></div>`:""}
@@ -4562,7 +4706,7 @@ function renderEx(head,X){X=X||L;if(X===L||X.lesson)lsSave();const e=X.q[X.i],n=
  if(e.t==="mc")inner=`${e.pre||""}<p class="q">${e.q} ${e.say?playBtn(e.say,"sm"):""}</p><div class="opts">${e.opts.map((o,k)=>`<button class="opt" data-k="${k}" ${e.cut===k?"disabled style='opacity:.3'":""}>${esc(o)}</button>`).join("")}</div>${hintOK&&e.cut==null&&e.opts.length>2?`<button class="btn ghost" id="hint" style="margin-top:12px">Hint: remove a wrong answer</button>`:""}`;
  if(e.t==="type"||e.t==="listen")inner=`<p class="q">${e.t==="listen"?`Listen and write what you hear ${playBtn(e.say)} <button class="play sm" data-say="${esc(e.say)}" data-slow="1" aria-label="Listen slowly" title="Slow">🐢</button>`:e.q}</p>${e.h?`<p class="fb mid" style="margin:0 0 10px">Hint: ${hintText(e)}</p>`:""}<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="${esc(e.draft||"")}"><div class="accents">${"é è ê à â ç î ï ô ù û œ ë".split(" ").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div><div class="row"><button class="btn" id="chk">Check</button>${hintOK&&(e.h||0)<2?`<button class="btn ghost" id="hint">${e.h?"More help":"Hint"}</button>`:""}</div>`;
  if(e.t==="order"){e.tok=e.tok||shuf(e.fr.split(" ").map((w,i)=>({w,i})));e.built=e.built||[];inner=`<p class="q">Put the words in order: <span class="muted" style="font-weight:500">“${esc(e.en)}”</span></p><div class="built" id="built">${e.built.map(k=>`<button class="tok" data-b="${k}">${esc(e.tok[k].w)}</button>`).join("")}</div><div class="bank">${e.tok.map((t,k)=>`<button class="tok ${e.built.includes(k)?"used":""}" data-t="${k}">${esc(t.w)}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn" id="chk">Check</button>${hintOK?`<button class="btn ghost" id="hint">Hint: next word</button>`:""}</div>`}
- app.innerHTML=`<section class="band"><div class="narrow">${head}<div class="row" style="justify-content:space-between"><p class="small muted" style="margin:0 0 8px">Question ${Math.min(X.i+1,n)} of ${n}${e.retry?" · second chance":""}</p>${lab}</div><div class="card">${inner}<div id="fb"></div></div></div></section>`;
+ app.innerHTML=`<section class="band"><div class="narrow">${head}<div class="row" style="justify-content:space-between"><p class="small muted" style="margin:0 0 8px">Question ${Math.min(X.i+1,n)} of ${n}${e.retry?" · second chance":""}</p>${lab}</div><div class="card">${inner}<div id="fb" role="status"></div></div>${X.lesson?helpBar():""}</div></section>`;
  if(e.t==="listen"&&!e.h)setTimeout(()=>say(e.say),300);
  if(e.auto&&!e.played){e.played=1;setTimeout(()=>say(e.say),300)}
  const done=(res,correct,det)=>{const first=!e.retry;if(first){X.tries++;if(res!=="no"&&!e.helped)X.ok++;if(X.log)X.log.push({sk:e.sk||e.lab,u:e.u,ok:res!=="no"})}
@@ -4623,7 +4767,7 @@ function finishL(){lsClear();if(dayTopic().id===L.u.id&&RB.some(b=>b.id==="lesso
 /* ================= REVIEW ================= */
 let R=null;
 function review(){const q=dueList().slice(0,60),total=Object.keys(S.cards).length;R={q,i:0,shown:false,n:q.length};
- if(!total){app.innerHTML=`<section class="band"><div class="narrow"><h1>Review</h1><div class="card"><p class="q">Your deck is empty.</p><p>Finish the Words step of any lesson and its vocabulary appears here, scheduled by a spaced-repetition algorithm.</p><a class="btn" style="text-decoration:none;display:inline-flex" href="#lecon-${nextUnit().id}">Start ${esc(nextUnit().t)}</a></div>${addForm()}</div></section>`;bindAdd();return}
+ if(!total){app.innerHTML=`<section class="band"><div class="narrow"><p class="eyebrow">Spaced practice</p><h1>Review</h1>${stationBanner(nextUnit())}<div class="card"><p class="q">Your first review starts here.</p><p>Explore new expressions in a lesson today. We’ll bring them back tomorrow, then space them out as they become familiar.</p><a class="btn" style="text-decoration:none;display:inline-flex" href="#pratique-mots">Explore vocabulary</a></div>${addForm()}</div></section>`;bindAdd();return}
  renderR()}
 function addForm(){return`<details class="card" style="margin-top:16px"><summary style="font-weight:700;cursor:pointer;min-height:32px">Add your own card</summary><div class="grid2" style="margin-top:10px"><input class="ans" id="nf" lang="fr" placeholder="French"><input class="ans" id="ne" placeholder="English"></div><button class="btn" id="addc" style="margin-top:10px">Add card</button><span class="small muted" id="addm"></span></details>`}
 function bindAdd(){const b=$("#addc");if(!b)return;b.onclick=()=>{const f=$("#nf").value.trim(),e=$("#ne").value.trim();if(!f||!e)return;S.cards[f]={fr:f,en:e,lv:"Mine",due:Date.now(),iv:0,ef:2.5,reps:0};save();$("#nf").value=$("#ne").value="";$("#addm").textContent=" Added ✓";updateBadge()}}
@@ -4720,13 +4864,14 @@ function method(){const code=(()=>{try{return btoa(unescape(encodeURIComponent(J
  ["Scaffolding","Each lesson moves from support to independence: goal → words → explanation → dialogue with translation → without translation → shadowing → warm-up from last lesson → recognise → recall → produce → free speaking. Hints fade the support step by step instead of giving the answer."],
  ["Assessment","A placement test to find your level, practice that re-tests your mistakes, spaced review that measures what you remember over time, and a checkpoint exam at the end of every level with a skill-by-skill breakdown."]];
  const cnt=l=>U.filter(u=>u.lv===l).length;
- app.innerHTML=`<section class="band"><div class="narrow"><h1>Settings</h1>
+ app.innerHTML=`<section class="band"><div class="narrow"><h1>Settings</h1><label class="jumpselect">Jump to
+<select id="settingsjump"><option value="">Choose a section</option><option value="voiceSection">Audio and speech</option><option value="claude">Claude tutor</option><option value="frcard">Language</option><option value="ghsync">Sync</option><option value="backups">Backups</option><option value="aboutcourse">Course guide</option></select></label>
  <div class="card"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Appearance">${["auto","light","dark"].map(t=>`<button class="chip ${themeNow()===t?"on":""}" role="radio" aria-checked="${themeNow()===t}" data-thm="${t}">${{auto:"Match my device",light:"Light",dark:"Dark"}[t]}</button>`).join("")}</div></div>
  ${voiceCard()}${packCard()}${listenCard()}
  ${aiCard()}${frCard()}${ghCard()}${backupCard()}${syncCard()}
  <div class="card" style="margin:16px 0 0"><div class="row" style="justify-content:space-between"><span><b>Setup checklist</b>: voice, microphone, native recordings, sync.</span><a class="btn ghost" style="text-decoration:none" href="#setup">Run setup again</a></div></div>
- <h2 style="margin-top:28px">Back up your progress</h2><div class="card"><p class="small muted">Progress is saved in this browser only. Copy this code somewhere safe; paste it on another device to restore.</p><textarea rows="3" id="bk" readonly>${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">Copy code</button></div><textarea rows="2" id="rs" placeholder="Paste a backup code here" style="margin-top:14px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="rsb">Restore</button><button class="btn red" id="rst">Reset all progress</button><span class="small" id="bkm"></span></div></div>
- <h2 style="margin-top:40px">The method behind Ligne F</h2><p class="q" style="font-weight:500">Honest promise: finishing every station and checkpoint gives you a solid A1–B2 core and a map of C1. Real proficiency also needs hours — the US Foreign Service Institute puts professional working French at roughly 600–750 hours for English speakers.</p>
+ <h2 style="margin-top:28px">Back up your progress</h2><div class="card"><p class="small muted">This code contains a copy of your progress on this device. Copy this code somewhere safe; paste it on another device to restore.</p><textarea rows="3" id="bk" readonly>${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">Copy code</button></div><textarea rows="2" id="rs" placeholder="Paste a backup code here" style="margin-top:14px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="rsb">Restore</button><button class="btn red" id="rst">Reset all progress</button><span class="small" id="bkm"></span></div></div>
+ <h2 id="aboutcourse" style="margin-top:40px">The method behind Ligne F</h2><p class="q" style="font-weight:500">Honest promise: finishing every station and checkpoint gives you a solid A1–B2 core and a map of C1. Real proficiency also needs hours — the US Foreign Service Institute puts professional working French at roughly 600–750 hours for English speakers.</p>
  <div class="grid2" style="margin:20px 0">${P.map(p=>`<div class="card"><h3>${p[0]}</h3><p style="margin:0">${p[1]}</p></div>`).join("")}</div>
  <h2>Your roadmap</h2><div class="scroll"><table class="plan stack"><thead><tr><th>Level</th><th>Total hours</th><th>In this app</th><th>Add outside the app</th></tr></thead><tbody>
  <tr><td><span class="tag" style="background:var(--a1)">A1</span></td><td class="n">60–100 h</td><td>${cnt("A1")} stations, sounds + checkpoint</td><td>Coffee Break French, kids' cartoons with French subtitles</td></tr>
@@ -5156,7 +5301,7 @@ function lsResume(u){const sv=lsGet(u.id);if(!sv||(!sv.step&&!sv.i))return false
  Object.assign(L,{step:Math.min(5,sv.step|0),q:sv.q,i:sv.i|0,ok:sv.ok|0,tries:sv.tries|0,resumed:1});
  if(L.step===4){while(L.i<L.q.length&&L.q[L.i].fin)L.i++;if(L.i>=L.q.length)L.step=5}return true}
 function lsBar(){if(!L||!L.resumed)return"";L.resumed=0;return`<div class="resbar small"><span>Picked up where you stopped.</span><button class="linkb" id="lrestart">Start the lesson over</button></div>`}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#lrestart");if(!b||!L)return;lsClear();const u=L.u;L=null;lesson(u)});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#lrestart");if(!b||!L)return;if(!confirm("Restart this lesson? Your answers for this attempt will be cleared."))return;lsClear();const u=L.u;L=null;lesson2(u)});
 
 /* ---------- offline lesson packs (natural voice clips) ---------- */
 function unitTexts(u){const t=[];(u.v||[]).forEach(([fr])=>{t.push(fr);fr.split(" / ").forEach(x=>t.push(x.replace(/\(e\)/g,"")))});(u.d||[]).forEach(l=>t.push(l[1]));(u.x||[]).forEach(x=>{if(x.a)x.a.forEach(a=>t.push(a))});if(u.sp)t.push(u.sp);return[...new Set(t)]}
@@ -5175,7 +5320,7 @@ function bindPacks(){CKEYS=null;document.querySelectorAll("[data-packst]").forEa
 
 /* ---------- sync status on Today, and backups in Settings ---------- */
 function ago(t){if(!t)return"";const s=(Date.now()-t)/1000;return s<90?"just now":s<3600?Math.round(s/60)+" min ago":s<86400?Math.round(s/3600)+" h ago":new Date(t).toLocaleDateString([], {day:"numeric",month:"short"})}
-function syncPill(){if(GH_HOSTED)return"";if(!ghOn())return NSYNC?"":`<a class="spill" href="#methode-sync">${ic("cloud")}Sync is off on this device</a>`;
+function syncPill(){if(GH_HOSTED)return"";if(!ghOn())return NSYNC?"":`<a class="spill" href="#methode-sync">${ic("cloud")}Sync off</a>`;
  if(GH.ok)return`<a class="spill ok" href="#methode-sync">${ic("cloud")}Synced ${ago(GH.at)}</a>`;
  return`<a class="spill bad" href="#methode-sync">${ic("cloud")}${navigator.onLine===false?"Offline · will sync later":"Sync needs a look"}</a>`}
 function backupCard(){return`<h2 style="margin-top:28px" id="backups">Backups on this device</h2><div class="card"><p class="small muted" style="margin-top:0">Ligne F keeps a copy of your progress each day you use it (last 7 days) and before any sync that changed something (last 5). Restoring replaces this device's progress${ghOn()?" and the copy on GitHub; your other device then adds back anything newer it has":""}.</p><div id="snaplist" class="small">Loading…</div>
@@ -5442,9 +5587,9 @@ XR["grammaire-lab"]=()=>{const f=frSay(PG.v,PG.p,PG.t,PG.neg,PG.q),en=enSay(PG.v
  $("#pgv").onchange=e=>{PG.v=e.target.value;XR["grammaire-lab"]()};$("#pgbd").onclick=()=>breakdown(f,en)};
 
 /* ---------- Learn hub (course map, grammar, words) ---------- */
-XR["apprendre"]=()=>{const nu=nextUnit();app.innerHTML=`<section class="band"><div class="wrap"><div class="thead"><div><p class="eyebrow">Curriculum, grammar and words</p><h1 style="margin:0">Learn</h1></div></div>
- <div class="card list">
- ${[["#zero","flag","var(--a1)","Start from zero","Sounds, spelling and your first sentences"],["#atelier","route","var(--b1)","A day in Paris","A story, picture cards and sentence building"],["#parcours","route","var(--a1)","The line: all lessons",`Next: ${esc(nu.t)} (${nu.lv})`],["#grammaire-lab","verbs","var(--c1)","Grammar playground","Change the person, tense or shape of a sentence and see what moves"],["#grammaire-mots","search","var(--a2)","Grammar words, explained","Subject, infinitive, auxiliary, subjunctive… in plain English"],["#pratique-grammaire","book","var(--b1)","Grammar index","Every rule in the course, searchable"],["#decompose","quote","var(--b2)","Break down a sentence","Paste any French and see each word"],["#pratique-mots","cards","var(--c2)","2,000-word deck","The most common words, 10 a day"],["#pratique-phrases","chat","var(--a1)","Phrasebook","Ready-made sentences to learn whole"],["#conjugaison","verbs","var(--c1)","Verb tables","Every tense of the core verbs"]].map(([h,i,c,n,s])=>`<a class="lrow" href="${h}"><span class="ic" style="background:${c}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span>${ic("chev")}</a>`).join("")}
+XR["apprendre"]=()=>{const nu=nextUnit();app.innerHTML=`<section class="band"><div class="wrap"><div class="thead"><div><p class="eyebrow">Your course</p><h1 style="margin:0">Learn</h1></div></div>${stationBanner(nu)}
+ <div class="card list learnlist">
+ ${[["#zero","flag","var(--a1)","Start from zero","Sounds, spelling and your first sentences"],["#atelier","route","var(--b1)","A day in Paris","A story, picture cards and sentence building"],["#parcours","route","var(--a1)","All 84 stations",`Next: ${esc(nu.t)} (${nu.lv})`],["#grammaire-lab","verbs","var(--c1)","Grammar playground","Change the person, tense or shape of a sentence and see what moves"],["#grammaire-mots","search","var(--a2)","Grammar words, explained","Subject, infinitive, auxiliary, subjunctive… in plain English"],["#pratique-grammaire","book","var(--b1)","Grammar index","Every rule in the course, searchable"],["#decompose","quote","var(--b2)","Break down a sentence","Paste any French and see each word"],["#pratique-mots","cards","var(--c2)","2,000-word deck","The most common words, 10 a day"],["#pratique-phrases","chat","var(--a1)","Phrasebook","Ready-made sentences to learn whole"],["#conjugaison","verbs","var(--c1)","Verb tables","Every tense of the core verbs"]].map(([h,i,c,n,s])=>`<a class="lrow" href="${h}"><span class="ic" style="background:${c}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span>${ic("chev")}</a>`).join("")}
  </div></div></section>`};
 
 /* ---------- day modes: 5 to 240 minutes, one topic a day ---------- */
@@ -5481,34 +5626,135 @@ function dailyJump(b,alt){return dailyTypes[b.id]?`<a class="btn" href="${b.id==
 
 
 
+// Paris at golden hour. Each façade uses the same architectural grid.
+function skyline(){
+ const rows=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+ const house=(x,y,w,shade,roof,cols=4)=>`<g transform="translate(${x} ${y})">
+ <path fill="${shade}" d="M0 0H${w}V240H0Z"/><path fill="${roof}" d="M-4 0L8 -26H${w-9}L${w+4} 0Z"/>
+ <path fill="${roof}" d="M16 -24v-13h6v13m3 0v-10h6v10"/>
+ ${rows(cols,i=>`<g transform="translate(${w*(i+.5)/cols-5})"><path fill="#ffdfb5" d="M-2 -2v-11l7-6 7 6v11"/><rect y="-12" width="10" height="10" fill="${roof}"/>
+ ${rows(4,j=>`<g transform="translate(0 ${j*32+8})"><path fill="${(i+j)%5?"#3c5659":"#efaa51"}" d="M-1 20V0H11V20Z"/><path stroke="#e9bf90" d="M5 0V20M0 6H11"/><path stroke="#2e474a" d="M-4 15h18m-18 5h18m-16-5v5m12-5v5"/></g>`)}</g>`)}
+ ${rows(4,i=>`<rect x="-2" width="${w+4}" height="2" y="${i*32}" fill="#fff0cd"/>`)}</g>`;
+ const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path stroke="#183e3b" stroke-width="5" fill="none" d="M0 75V0M0 42l-19-23M0 55l24-33"/>${rows(18,i=>`<circle cx="${Math.sin(i*2.4)*Math.sqrt(i)*7}" cy="${Math.cos(i*2.4)*Math.sqrt(i)*10}" r="${14+i%6}" fill="${["#174842","#346554","#668459","#19493e","#326756"][i%5]}"/>`)}</g>`;
+ return `<svg class="paris" aria-hidden="true" viewBox="0 0 520 320" preserveAspectRatio="xMaxYMax meet">
+ <defs><linearGradient id="ciel" x2="0" y2="1"><stop stop-color="#f7e9ca"/><stop offset=".65" stop-color="#f6c998"/><stop offset="1" stop-color="#f5b687"/></linearGradient><pattern id="awning" width="24" height="45" patternUnits="userSpaceOnUse" patternTransform="skewX(-20)"><rect width="24" height="45" fill="#f9e8bf"/><rect width="12" height="45" fill="#bc4432"/></pattern></defs>
+ <rect width="520" height="320" fill="url(#ciel)"/>
+ <circle cx="240" cy="102" r="67" fill="#ee9963"/>
+ <path fill="#fff2d9" d="M29 119q30-4 44-18q22-13 46 0q21-2 39 10l63 8ZM292 70l40-6q24-21 48-6l64 12Z"/>
+ <path d="M128 67q7-2 10 4q3-7 11-7m11-15q6 0 8 4q2-6 10-6m147 55q7 0 10 5q2-7 12-7" stroke="#354c42" stroke-width="2" fill="none"/>
+ ${rows(25,i=>`<rect x="${i*22}" y="${178+16*Math.sin(i*4)}" width="24" height="90" fill="#c39a79"/>`)}
+ <g transform="translate(239 14)" fill="#264943" stroke="#264943" stroke-linejoin="round">
+ <path d="M-4 35h8L7 77Q14 150 63 215H44Q0 151-44 215h-19Q-14 150-7 77Z" fill-rule="evenodd"/>
+ <path d="M0 48Q-2 123-27 172H27Q2 123 0 48" fill="#f6c791"/>
+ <path d="M0 38V7M-7 35H7M-19 121H19M-37 170H37M-33 176H33" fill="none" stroke-width="4"/>
+ <path d="M-5 93l11 13-17 13 29 17-40 15 48 18m-21-76-11 13 17 13-29 17 40 15-48 18" fill="none" stroke-width="2"/></g>
+ ${house(25,187,84,"#e6b37b","#68796d") + house(114,208,69,"#f9dfab","#51665f",3)+house(325,158,87,"#ebae79","#465958")+house(399,104,132,"#ffe1ac","#354d4d",5)}
+ <path fill="#8faea0" d="M0 239h520v81H0Z"/><path stroke="#ffe4bc" stroke-width="2" d="M80 255h86m15 7h70m-83 10h52m-17 13h80m-39-33h38m-35 21h70"/>
+ <path fill="#756e55" d="M0 216H365V255H322Q281 211 241 255H221Q183 211 141 255H0Z"/><path stroke="#f9ddac" stroke-width="5" d="M0 220H365"/>
+ ${tree(109,215,.93)+tree(160,224,.58)+tree(315,205,.9)+tree(357,183,1.1)}
+ <path fill="#20463d" d="M0 265Q58 232 129 284L192 320H0ZM520 224L386 230L156 320H520Z"/>
+ <path fill="#d89e6c" d="M520 264L383 263L219 320H520Z"/>
+ <g transform="translate(374 174)"><rect width="154" height="105" fill="#113834"/><rect x="10" y="42" width="136" height="52" fill="#e6a657"/>
+ <path d="M37 42v54m40-54v54m40-54v54M8 59h145" stroke="#233f35" stroke-width="5"/>
+ <text x="78" y="17" font-family="Georgia" font-size="14" fill="#ffe6b4" letter-spacing="4" text-anchor="middle">CAFÉ</text>
+ <path fill="url(#awning)" d="M-2 22H160V44H-16Z"/><path fill="#982f22" d="M-16 44H160V49H-16Z"/>
+ ${rows(3,i=>`<path transform="translate(${21+i*52} 98)" stroke="#152f29" stroke-width="4" d="M-17 0h34M0 0v23m-9 0H9m-29-3v-31m0 18h13m28 13v-31m0 18H8"/>`)}</g>
+ <path d="M318 284V145m-8 0h16l5-29h-26Zm-6-32h28l-14-13Z" stroke="#193c36" stroke-width="4" fill="#fff3c8"/>
+ ${tree(520,78,1.35)+tree(485,34,1.1)+tree(419,-14,.9)}
+ <path fill="#143c35" d="M301 320q4-26 28-21q8-26 30-15q16-15 36 4q20-10 27 12q35-15 48 2q40-15 55 0v18Z"/>
+ ${rows(25,i=>`<circle r="${2+i%3}" cx="${330+i*8}" cy="${305+Math.sin(i*2)*10}" fill="${i%3?"#d95d43":"#f5af77"}"/>`)}
+ </svg>`
+}
+function weeklyChart(){
+ const days=Array.from({length:7},(_,i)=>{const date=dstr(6-i);return{date,n:actGet(date).mn||0}});
+ const max=Math.max(10,...days.map(x=>x.n));
+ return `<section class="card weekly"><div class="spread"><h2>Last seven days</h2><b>${Math.round(days.reduce((a,x)=>a+x.n,0))} min</b></div><div class="hist">${days.map(({date,n})=>`<div aria-label="${date}, ${n} minutes"><small>${n||"–"}</small><i style="height:${Math.max(3,n/max*75)}px"></i>${new Date(date+"T12:00").toLocaleDateString("en",{weekday:"short"})}</div>`).join("")}</div></section>`
+}
+function filterTools(){
+ const box=$("#findtool");if(!box)return;
+ const cards=[...app.querySelectorAll(".list")];
+ box.oninput=()=>{
+ const words=norm(box.value).split(" ").filter(Boolean);let count=0;
+ for(const card of cards){
+ const rows=[...card.querySelectorAll(".lrow")];if(!rows.length)continue;
+ let found=false;
+ rows.forEach(row=>{row.hidden=!words.every(k=>norm(row.textContent).includes(k));if(!row.hidden){found=true;count++}});
+ card.hidden=!found;
+ const title=card.previousElementSibling;if(title?.matches("h3"))title.hidden=!found;
+ if(card.parentElement.parentElement?.matches(".pgrid"))card.parentElement.hidden=!found
+ }
+ $("#toolstatus").textContent=!words.length?"":count?count+" matching activities":"No matches. Try listening, verbs or writing.";
+ app.querySelectorAll(".catalogExtras").forEach(n=>n.hidden=!!words.length);
+ }
+}
+function stationBanner(u){
+ return `<a href="#lecon-${u.id}" class="miniJourney">${skyline()}<div><span class="eyebrow">${u.lv} · Station ${U.indexOf(u)+1}</span><h2>${esc(u.t)}</h2><b>${lsGet(u.id)?"Resume":"Open lesson"} →</b></div></a>`
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){const open=app.querySelector(".duration[open],.coach[open]");if(open){open.open=false;open.querySelector("summary").focus()}}
+});
+document.addEventListener("click",e=>{
+ const d=app.querySelector(".duration[open]");if(d&&!d.contains(e.target))d.open=false
+});
+
+document.addEventListener("change",event=>{
+ const s=event.target;if(s.id!=="settingsjump"||!s.value)return;
+ const el=document.getElementById(s.value);s.value="";
+ if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:"start"})}
+});
 
 function todayView(){const nu=dayTopic(),hr=new Date().getHours(),greet=hr<5||hr>=18?"Bonsoir":"Bonjour",name=(S.prof&&S.prof.name)||"";
  const mins=dayMins(),minD=Math.round(actGet(lday()).mn||0),tot=dayMins(),pct=Math.min(100,Math.round(minD/Math.max(1,tot)*100));
  const na=nextAct(),wk=S.plan?planWeek():0,ui=U.indexOf(nu),checks=todayChecks(),done=Object.keys(S.done).length;
  let date="";try{date=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}catch(e){}
- app.innerHTML=`<section class="band"><div class="wrap">
- <div class="thead"><div><p class="eyebrow">${esc(date)}</p><h1 style="margin:0">${greet}${name?", "+esc(name):""} !</h1></div><div class="row" style="gap:8px">${syncPill()}<a class="spill" href="#parcours">${ic("flame")}${liveStreak()} days</a></div></div>
- <div class="tgrid"><div class="tcol">
-  <div class="card hero3"><svg class="railart" aria-hidden="true" viewBox="0 0 300 140" fill="none" stroke="currentColor" stroke-width="5"><path d="M-10 95H75Q90 95 110 75L133 52Q145 40 163 40H320M30 145L100 75Q120 55 140 75L165 100Q180 115 205 115H310"/><g fill="#153860"><circle cx="75" cy="95" r="8"/><circle cx="163" cy="40" r="8"/><circle cx="205" cy="115" r="8"/></g></svg><p class="small" style="margin:0;opacity:.85">${nu.lv}${wk?` · Week ${wk}`:""} · Station ${ui+1} of ${U.length}</p><svg class="railart" aria-hidden="true" viewBox="0 0 300 140" fill="none" stroke="currentColor" stroke-width="5"><path d="M-10 95H75Q90 95 110 75L133 52Q145 40 163 40H320M30 145L100 75Q120 55 140 75L165 100Q180 115 205 115H310"/><g fill="#153860"><circle cx="75" cy="95" r="8"/><circle cx="163" cy="40" r="8"/><circle cx="205" cy="115" r="8"/></g></svg><p class="small" style="margin:10px 0 2px;opacity:.85">Today's goal</p><h2 style="margin:0 0 12px">${esc(nu.can)}</h2>
-   <div class="meter3"><i style="width:${pct}%"></i></div><p class="small" style="margin:6px 0 14px;opacity:.85">${minD} of ${tot} active min · ${pct}%</p>
-   <a class="btn big1 light" href="${na.h}">${na.h==="#progres"?"See progress":"Continue learning"}<small>${esc(na.n)}${na.m?" · "+na.m+" min":""}</small></a></div>
-  ${TODAY_HOOKS.map(f=>{try{return f()||""}catch(e){return""}}).join("")}
-  <div class="card activities"><h3 style="margin-top:0">Today's activities</h3><div class="tchecks">${checks.map(([ok,n,h,m])=>`<a class="tck ${ok?"ok":""}" href="${h}"><span class="dot">${ok?ic("check"):""}</span>${esc(n)}<small style="margin-left:auto;color:var(--mute)">${m} min</small></a>`).join("")}</div></div><div class="row shortcuts"><a href="#zero">Start from zero</a><a href="#atelier">A day in Paris ↗</a></div>
- </div><div class="tcol">
-  <div class="card schedule"><div class="row" style="justify-content:space-between"><h3 style="margin:0">How long today?</h3><a class="small" href="#routine">Open the routine</a></div>
-   <div class="dmodes">${DAYMODES.map(([m,n,s])=>`<button class="dmode ${m===mins?"on":""}" data-dm="${m}"><b>${m<60?m+" min":m/60+" h"}</b><span>${n}</span></button>`).join("")}</div>
-   <p class="small muted" style="margin:10px 0 0">Today's topic: <b>${esc(dayTopic().t)}</b></p>
-<div class="quickscene"><p class="eyebrow">From the scene</p><p class="q" lang="fr">${esc(nu.d[0][1])}</p><div class="row">${playBtn(nu.d[0][1])}<button class="chip" id="quickmeaning">Show meaning</button></div><p id="meaningline" hidden>${esc(nu.d[0][2])}</p></div></div>
-  <div class="kpis"><a class="kpi" href="#revision"><b${dueList().length?' style="color:var(--red)"':""}>${dueList().length}</b><span>cards due</span></a><a class="kpi" href="#parcours"><b>${done}<small>/${U.length}</small></b><span>lessons</span></a><a class="kpi" href="#progres"><b>${Math.round(S.min/6)/10}</b><span>hours</span></a></div>
-  ${done===0?`<a class="card lrow" href="#test"><span class="ic" style="background:var(--a1)">${ic("flag")}</span><span><b>Already know some French?</b><small>Take the placement test to find your starting point.</small></span>${ic("chev")}</a>`:""}
- </div></div></div></section>${asrBanner()}${voiceBanner()}`;
- document.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{S.day={d:lday(),h:+b.dataset.dm};rbApply();{const day=rtDay();if(S.rt&&S.rt.days&&S.rt.days[lday()])S.rt.days[lday()].need=RB.map(x=>x.id)}save();RT={i:0,left:RB[0].m*6e4,end:0,run:false};rtSaveT();todayView()});
- $("#quickmeaning").onclick=e=>{const line=$("#meaningline");line.hidden=!line.hidden;e.target.textContent=line.hidden?"Show meaning":"Hide meaning"};
+ const totalDone=checks.filter(x=>x[0]).length;
+ const icons={review:"cards",lesson:"book",listen:"wave",accent:"mic",tutor:"chat",speak:"mic",read:"book",write:"pen",gram:"verbs",fix:"target"};
+ app.innerHTML=`<section class="band"><div class="wrap dashboard">
+ <div class="greeting"><div><p class="eyebrow">${esc(date)}</p><h1>${greet}${name?", "+esc(name):""} !</h1></div>
+ <div class="topstats">${syncPill()}<a href="#progres">${ic("flame")} ${liveStreak()} day${liveStreak()===1?"":"s"}</a></div></div>
+ <article class="postcard">${skyline()}<div class="cover">
+ <div class="station"><b>${nu.lv}</b> Station ${String(ui+1).padStart(2,"0")} / ${U.length}</div>
+ <h2 lang="fr">${esc(nu.t)}</h2><p>${esc(nu.can)}</p>
+ <a class="btn embark" href="${na.h}">${na.h==="#progres"?"See progress":na.h.startsWith("#lecon")&&lsGet(nu.id)?"Resume lesson":totalDone||done||dueList().length?"Continue learning":"Start learning"} ${ic("chev")}</a>
+ <div class="upnext">${na.n.startsWith("Resume ")?ST10[lsGet(nu.id)?.step||0]:esc(na.n)}${na.m?" · "+na.m+" min":""}</div></div></article>
+ <div class="dailygrid">
+ <div class="card itinerary"><div class="spread"><h2>Today’s route</h2><a href="#routine">${ic("target")} Timer</a></div>
+ <div class="muted small">${totalDone} of ${checks.length} activities complete</div>
+ ${checks.map(([ok,n,h,m],i)=>`<a class="leg ${ok?"passed":na.h===h?"up":""}" href="${h}"><span>${ic(ok?"check":icons[RB[i].id]||"star")}</span><strong>${esc(n)}</strong>${na.h===h&&!ok?'<em>Next</em>':""}<small>${m} min</small>${ic("chev")}</a>`).join("")}
+ <div class="spread footlinks"><a href="#zero">Start from zero</a><a href="#atelier">A day in Paris ${ic("chev")}</a></div></div>
+ <aside class="dayrail">
+ <div class="card goalbox"><div class="dial" style="--angle:${pct*3.6}deg"><b>${pct}%</b></div><div><h3>Daily goal</h3><p>${minD} of ${tot} active min</p></div>
+ <details class="duration"><summary aria-label="Change daily goal">${ic("settings")}</summary>
+ <div><h3>Time for French</h3><p class="small">Change today only. Your main plan stays the same.</p><div class="dmodes">${DAYMODES.map(([m,n])=>`<button aria-pressed="${m===mins}" class="dmode ${m===mins?"on":""}" data-dm="${m}"><b>${m<60?m+" min":m/60+" h"}</b><span>${n}</span></button>`).join("")}</div></div></details></div>
+ <div class="card phrasebox"><div class="spread"><p class="eyebrow">Listen & repeat</p>${ic("wave")}</div><div class="row">${playBtn(nu.d[0][1])}<p lang="fr">${esc(nu.d[0][1])}</p></div>
+ <button class="linkb" id="quickmeaning" aria-controls="meaningline" aria-expanded="false">Show meaning</button><p id="meaningline" hidden>${esc(nu.d[0][2])}</p></div>
+ ${TODAY_HOOKS.map(f=>f()).join("")}
+ ${!done?'<a class="card testlink" href="#test">Already know some French?<br><b>Find your level →</b></a>':""}
+ <div class="mobileSync">${syncPill()}</div></aside></div></div></section>${asrBanner()}${voiceBanner()}`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ document.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{if(RT.run&&!confirm("Changing today’s goal resets the current timer. Continue?"))return;S.day={d:lday(),h:+b.dataset.dm};rbApply();{const day=rtDay();if(S.rt&&S.rt.days&&S.rt.days[lday()])S.rt.days[lday()].need=RB.map(x=>x.id)}save();RT={i:0,left:RB[0].m*6e4,end:0,run:false};rtSaveT();todayView();$(".duration summary").focus({preventScroll:true})});
+ $("#quickmeaning").onclick=e=>{const line=$("#meaningline");line.hidden=!line.hidden;e.target.setAttribute("aria-expanded",String(!line.hidden));e.target.textContent=line.hidden?"Show meaning":"Hide meaning"};
  bindAsrBanner();const vok=$("#vok");if(vok)vok.onclick=()=>{S.voiceOK=1;save();route()}}
 
 /* ---------- Progress (filled by later parts) ---------- */
-XR["progres"]=()=>{const done=Object.keys(S.done).length;app.innerHTML=`<section class="band"><div class="wrap"><div class="thead"><div><p class="eyebrow">What you can do, and how you got here</p><h1 style="margin:0">Progress</h1></div></div>
- <div class="kpis"><div class="kpi"><b>${liveStreak()}</b><span>day streak</span></div><div class="kpi"><b>${Math.round(S.min/60*10)/10}</b><span>hours</span></div><div class="kpi"><b>${done}<small>/${U.length}</small></b><span>lessons finished</span></div><div class="kpi"><b>${Object.values(S.cards).filter(c=>c.iv>=21).length}</b><span>words in long-term memory</span></div></div>
+XR["progres"]=()=>{const done=Object.keys(S.done).length;app.innerHTML=`<section class="band"><div class="wrap"><div class="thead"><div><p class="eyebrow">Your learning record</p><h1 style="margin:0">Progress</h1></div></div>
+ <div class="kpis"><div class="kpi"><b>${liveStreak()}</b><span>day streak</span></div><div class="kpi"><b>${Math.round(S.min/60*10)/10}</b><span>hours</span></div><div class="kpi"><b>${done}<small>/${U.length}</small></b><span>lessons finished</span></div><div class="kpi"><b>${Object.values(S.cards).filter(c=>c.iv>=21).length}</b><span>words in long-term memory</span></div></div>${weeklyChart()}
  ${PROG_HOOKS.map(f=>{try{return f()||""}catch(e){console.error(e);return""}}).join("")}
  <div class="card list" style="margin-top:16px">${[["#niveau","flag","var(--b1)","Level check","Grammar, listening, writing and speaking"],["#plan","route","var(--b2)","6-month plan","Week by week"],["#carnet","notes","var(--c2)","Notes","Your own notebook"]].map(([h,i,c,n,s])=>`<a class="lrow" href="${h}"><span class="ic" style="background:${c}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span>${ic("chev")}</a>`).join("")}</div>
  </div></section>`;PROG_AFTER.forEach(f=>{try{f()}catch(e){}})};
@@ -5522,37 +5768,37 @@ function soundTip(u){const txt=u.v.map(v=>v[0]).join(" ")+" "+u.d.map(d=>d[1]).j
  if(/\b\w*(an|en|on|in|ain|un)\b/.test(t))return SOUNDS[1];if(/\bu\b|tu\b|\w+u\b/.test(t))return SOUNDS[0];if(/r/.test(t))return SOUNDS[2];return SOUNDS[3]}
 function lesson2(u){const sv=lsGet(u.id);const all=buildEx(u),pr=all.filter(e=>e.t==="mc"),rc=all.filter(e=>e.t!=="mc");
  L={u,uid:u.id,v:2,step:0,grp:0,P1:{q:pr,i:0,ok:0,tries:0,uid:u.id,lesson:1},P2:{q:rc,i:0,ok:0,tries:0,uid:u.id,lesson:1},mist:[],ok:0,tries:0,q:[],i:0,finish(){}};
- if(sv&&sv.v===2&&(sv.step||sv.P1&&sv.P1.i)){Object.assign(L,{step:sv.step|0,grp:sv.grp|0,P1:{...L.P1,...sv.P1,lesson:1,uid:u.id},P2:{...L.P2,...sv.P2,lesson:1,uid:u.id},mist:sv.mist||[],resumed:1})}
+ if(sv&&sv.v===2&&(sv.step||sv.P1&&sv.P1.i)){Object.assign(L,{step:sv.step|0,grp:sv.grp|0,P1:{...L.P1,...sv.P1,lesson:1,uid:u.id},P2:{...L.P2,...sv.P2,lesson:1,uid:u.id},note:sv.note||"",mist:sv.mist||[],resumed:1})}
  [L.P1,L.P2].forEach(P=>{while(P.i<P.q.length&&P.q[P.i].fin)P.i++});
  prefetchUnit(u);renderL2()}
-function l2save(){try{if(!L||L.v!==2||L.done)return;localStorage.setItem(LSK,JSON.stringify({v:2,uid:L.uid,step:L.step,grp:L.grp,P1:{q:L.P1.q,i:L.P1.i,ok:L.P1.ok,tries:L.P1.tries},P2:{q:L.P2.q,i:L.P2.i,ok:L.P2.ok,tries:L.P2.tries},mist:L.mist,t:Date.now()}))}catch(e){toast("Could not save this step. Check free space on this device.","no",4000)}}
-function l2head(){const u=L.u,lc=LV[u.lv].c;return`${lsBar()}<div class="progress p10" style="--lc:${lc}">${ST10.map((s,i)=>`<i class="${i<=L.step?"on":""}" title="${s}"></i>`).join("")}</div><div class="stepname" style="--lc:${lc}">${u.lv} · ${esc(u.t)} · ${L.step+1}. ${ST10[L.step]} <span class="muted" style="font-weight:500">· ${ST10D[L.step]}</span></div>`}
+function l2save(){try{if(!L||L.v!==2||L.done)return;localStorage.setItem(LSK,JSON.stringify({v:2,uid:L.uid,step:L.step,grp:L.grp,P1:{q:L.P1.q,i:L.P1.i,ok:L.P1.ok,tries:L.P1.tries},P2:{q:L.P2.q,i:L.P2.i,ok:L.P2.ok,tries:L.P2.tries},note:L.note||"",mist:L.mist,t:Date.now()}))}catch(e){toast("Could not save this step. Check free space on this device.","no",4000)}}
+function l2head(){const u=L.u,lc=LV[u.lv].c;return`${lsBar()}<div class="spread stepcap"><a href="#aujourdhui">‹ Save & close</a><b>${L.step+1} / ${ST10.length}</b></div><div class="progress p10" style="--lc:${lc}">${ST10.map((s,i)=>`<i class="${i<=L.step?"on":""}" title="${s}"></i>`).join("")}</div><div class="stepname" style="--lc:${lc}">${u.lv} · ${esc(u.t)} · ${ST10[L.step]}</div>`}
 function l2go(d){L.step=Math.max(0,Math.min(9,L.step+d));l2save();renderL2();window.scrollTo(0,0)}
 function helpBar(ctx){return`<details class="coach"><summary>Need help?</summary><div class="helpbar"><button class="chip" data-help="simpler">Explain more simply</button><button class="chip" data-help="different">Explain differently</button><button class="chip" data-help="example">Another example</button><button class="chip" data-help="why">Why is this correct?</button><button class="chip" data-help="english">Compare with English</button><button class="chip" data-help="breakdown">Break down a sentence</button><button class="chip" data-help="test">Test me again</button><button class="chip" data-help="lost">I still don't understand</button></div></details>`}
 function renderL2(){const u=L.u,st=L.step,lc=LV[u.lv].c,head=l2head();l2save();
  if(st===5||st===6){const P=st===5?L.P1:L.P2;P.finish=()=>{l2go(1)};if(!P.q.length||P.i>=P.q.length){app.innerHTML=`<section class="band"><div class="narrow">${head}<div class="card"><p class="q">${st===5?"Guided questions":"Recall"} done: ${P.ok} of ${P.tries} right first time.</p></div>${l2nav()}</div></section>`;l2bindNav();return}
   renderEx(head,P);const card=app.querySelector(".card");if(card&&!app.querySelector(".helpbar"))card.insertAdjacentHTML("afterend",helpBar());return}
  let body="";const kl=keyLine(u),grp=u.v.slice(L.grp*5,L.grp*5+5),ng=Math.ceil(u.v.length/5);
- if(st===0)body=`<p class="eyebrow" style="color:${lc}">Today's mission</p><h1 style="margin-top:4px">${esc(u.can)}</h1><div class="card scene"><p class="small muted" style="margin:0 0 6px">Picture this. ${esc(u.d[0][0])} says:</p><p class="q" lang="fr" style="margin:0 0 8px">${esc(u.d[0][1])}</p><div class="row">${playBtn(u.d[0][1],"sm")}<button class="play sm" data-say="${esc(u.d[0][1])}" data-slow="1" aria-label="Listen slowly">🐢</button><button class="linkb" id="sceneen">What does it mean?</button></div><p class="small" id="sceneent" hidden style="margin:8px 0 0">${esc(u.d[0][2])}</p></div><p class="muted small">Ten short stages, a few minutes each. Your place is kept if you stop.</p>`;
+ if(st===0)body=`<h1 style="margin-top:4px">${esc(u.can)}</h1><div class="card scene">${skyline()}<div class="scenecopy"><p class="small muted" style="margin:0 0 6px">${esc(u.d[0][0])}</p><p class="q" lang="fr" style="margin:0 0 8px">${esc(u.d[0][1])}</p><div class="row">${playBtn(u.d[0][1],"sm")}<button class="play sm" data-say="${esc(u.d[0][1])}" data-slow="1" aria-label="Listen slowly">Slow</button><button class="linkb" id="sceneen">Show meaning</button></div><p class="small" id="sceneent" hidden style="margin:8px 0 0">${esc(u.d[0][2])}</p></div></div><p class="muted small">Your place is saved automatically on this device.</p>`;
  if(st===1)body=`<h2>Listen to the situation</h2><p class="muted">Play it once just to listen. Then turn on the English, and play it again slowly.</p><div class="row" style="margin-bottom:12px"><button class="btn" id="dlgPlay">Play</button><button class="btn ghost" id="dlgSlow">Play slowly</button><button class="btn ghost" id="shadow">Repeat after each line</button><label class="row small"><input type="checkbox" id="hideEn" checked> Hide English</label></div><div class="dlg hide-en" id="dlg" style="--lc:${lc}">${u.d.map((l,i)=>`<div class="line" data-l="${i}" style="grid-template-columns:auto minmax(0,1fr)">${playBtn(l[1],"sm",spk(u,l[0]))}<div><div class="who">${esc(l[0])}</div><div class="fr">${esc(l[1])}</div><div class="en">${esc(l[2])}</div></div></div>`).join("")}</div><p class="small muted" id="shMsg"></p>`;
  if(st===2)body=`<h2>New expressions <span class="muted small" style="font-weight:500">${L.grp+1} of ${ng}</span></h2><p class="muted">Listen to each one and say it out loud twice. Tap Aa to see how it's built.</p><div class="vocab">${grp.map(([f,e])=>`<div class="word">${playBtn(f,"sm")}${micBtn(f.replace(/\(e\)/g,"").split(" / ")[0])}<div><b class="${gcls(f)}">${esc(f)}</b>${ipa(f,1)}<span>${esc(e)}</span></div></div>`).join("")}</div>`;
  if(st===3){const ch=bdChunks(kl[1]);body=`<h2>How it's built</h2><div class="card"><p class="q" lang="fr" style="margin:0 0 4px">${esc(kl[1])} ${playBtn(kl[1],"sm")}</p><p class="muted" style="margin:0 0 10px">${esc(kl[2])}</p><table class="bdt"><tbody>${ch.map(c=>`<tr><td lang="fr"><b>${esc(c.fr)}</b></td><td>${c.e?esc(c.e.en):"…"}${c.e&&c.e.note?`<div class="small muted">${esc(c.e.note)}</div>`:""}</td></tr>`).join("")}</tbody></table>${bdNotes(kl[1]).map(n=>`<p class="small" style="margin:8px 0 0">${esc(n)}</p>`).join("")}</div>
   <h2 style="margin-top:22px">${esc(u.g.h)}</h2><div class="card gram" id="gramtxt" style="--lc:${lc}">${u.g.b}</div><div class="row" style="margin-top:10px"><button class="btn ghost" data-help="beginner">Explain like I'm a complete beginner</button><a class="btn ghost" href="#grammaire-lab">Try it in the playground</a></div>`}
  if(st===4){const tip=soundTip(u),lines=[kl[1],...u.d.filter(l=>l!==kl&&l[1].split(" ").length<=10).slice(0,3).map(l=>l[1])];body=`<h2>Listen and repeat</h2><div class="card"><h3 style="margin-top:0">${esc(tip.h)}</h3><p class="small" style="margin:0">${esc(tip.b)}</p><a class="small" href="#sons">Open the sound academy</a></div><div class="acc" style="margin-top:14px">${lines.map(x=>`<div class="word"><span style="flex:1"><b lang="fr" style="font-size:17px">${esc(x)}</b></span>${playBtn(x,"sm")}<button class="play sm" data-say="${esc(x)}" data-slow="1" aria-label="Listen slowly">🐢</button>${micBtn(x)}</div>`).join("")}</div><p class="small muted">Copy the melody: French stresses the last syllable of each group.</p>`}
- if(st===7)body=`<h2>Use it</h2><div class="card"><p class="q">${esc(u.sp)}</p><p class="small muted">Say it out loud first. Then write it and check it.</p><textarea rows="4" id="note" lang="fr" spellcheck="true" placeholder="Write what you said…"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="ncheck">Check my French</button>${aiOn()?`<button class="btn ghost" id="nai">Correct it with Claude</button>`:""}<a class="btn ghost" href="#tuteur-list" id="acttut">Act it out with your tutor</a></div><div id="nres"></div></div>`;
+ if(st===7)body=`<h2>Use it</h2><div class="card"><p class="q">${esc(u.sp)}</p><p class="small muted">Say it out loud first. Then write it and check it.</p><textarea rows="4" id="note" lang="fr" spellcheck="true" placeholder="Write what you said…">${esc(L.note||"")}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="ncheck">Check my French</button>${aiOn()?`<button class="btn ghost" id="nai">Correct it with Claude</button>`:""}<a class="btn ghost" href="#tuteur-list" id="acttut">Act it out with your tutor</a></div><div id="nres"></div></div>`;
  if(st===8){const ms=L.mist||[];body=`<h2>Fix today's mistakes</h2>${ms.length?`<p class="muted">${ms.length} thing${ms.length===1?"":"s"} to fix. Read why, then type the right answer.</p>${ms.map((m,k)=>`<div class="card" style="margin-bottom:12px"><p class="small muted" style="margin:0 0 4px">${esc((m.e&&(m.e.lab||m.e.t))||"Question")}</p><p style="margin:0 0 6px">${m.e&&m.e.q?m.e.q:"Listen and write: "+playBtn(m.correct,"sm")}</p><p class="small" style="margin:0 0 8px">You wrote <b>${esc(m.got||"—")}</b>. Answer: <b lang="fr">${esc(m.correct)}</b></p>${m.why?`<p class="small" style="margin:0 0 8px">${esc(m.why)}</p>`:""}<div class="row"><input class="ans" data-fx="${k}" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it correctly" style="max-width:420px"><button class="btn ghost sm" data-fxk="${k}">Check</button></div><div data-fxr="${k}"></div></div>`).join("")}`:`<div class="card"><p class="q">No mistakes in this lesson. Bravo !</p></div>`}`}
  if(st===9){const dn=u.v.length;body=`<h2>Remember it</h2><div class="card"><p>The ${dn} new expressions join your review and come back <b>tomorrow</b>, then at growing intervals.</p>${(L.mist||[]).length?`<p>Your ${L.mist.length} mistake${L.mist.length===1?"":"s"} from today come back in your teacher's practice tomorrow.</p>`:""}<p class="small" style="margin-bottom:0">Practice score: ${L.P1.ok+L.P2.ok} right first time out of ${L.P1.tries+L.P2.tries}.</p></div><div class="card"><p style="margin-top:0"><b>Can you do this now?</b> ${esc(u.can)}</p><div class="seg" id="canrow">${[["yes","Yes"],["mostly","Mostly"],["no","Not yet"]].map(([k,l])=>`<button class="chip" data-can="${k}">${l}</button>`).join("")}</div></div>`}
  app.innerHTML=`<section class="band"><div class="narrow">${head}${body}${st!==9?helpBar():""}${l2nav()}</div></section>`;l2bindNav();
  if(st===3)glossify($("#gramtxt"));
- if(st===0)$("#sceneen").onclick=()=>{$("#sceneent").hidden=false};
+ if(st===0)$("#sceneen").onclick=()=>{const t=$("#sceneent");t.hidden=!t.hidden;$("#sceneen").textContent=t.hidden?"Show meaning":"Hide meaning"};
  if(st===2){addCards({...u,v:grp})}
  if(st===1){$("#hideEn").onchange=e=>$("#dlg").classList.toggle("hide-en",e.target.checked);
   const run=(shadow,slow)=>{let i=0;const lines=[...document.querySelectorAll(".line")];const go=()=>{lines.forEach(l=>l.classList.remove("speaking"));if(i>=u.d.length){$("#shMsg").textContent=shadow?"Bravo! Do it 2–3 times until it feels smooth.":"";return}const el=lines[i];el.classList.add("speaking");const t=u.d[i][1],who=u.d[i][0];i++;say(t,slow?0.7:1,()=>{if(shadow){$("#shMsg").textContent="Your turn: repeat the line out loud…";setTimeout(()=>{$("#shMsg").textContent="";go()},800+t.length*85)}else setTimeout(go,400)},spk(u,who))};go()};
   $("#dlgPlay").onclick=()=>run(false);$("#dlgSlow").onclick=()=>run(false,true);$("#shadow").onclick=()=>run(true)}
- if(st===7){$("#ncheck").onclick=()=>renderCheck($("#note").value,$("#nres"));const na=$("#nai");if(na)na.onclick=()=>wrCorrect($("#note").value,u.lv,u.sp,$("#nres"));$("#acttut").onclick=()=>{S.topic={d:lday(),u:u.id};save()}}
+ if(st===7){$("#note").oninput=e=>{L.note=e.target.value;l2save()};$("#ncheck").onclick=()=>renderCheck($("#note").value,$("#nres"));const na=$("#nai");if(na)na.onclick=()=>wrCorrect($("#note").value,u.lv,u.sp,$("#nres"));$("#acttut").onclick=()=>{S.topic={d:lday(),u:u.id};save()}}
  if(st===8)document.querySelectorAll("[data-fxk]").forEach(b=>b.onclick=()=>{const k=+b.dataset.fxk,m=L.mist[k],inp=document.querySelector(`[data-fx="${k}"]`),d=judgeX(inp.value,[m.correct]);document.querySelector(`[data-fxr="${k}"]`).innerHTML=`<div class="fb ${d.r}">${d.r==="ok"?"Fixed ✓":fbHead(d,true)}${d.r!=="ok"?fbBody(d):""}</div>`;if(d.r==="ok"){m.fixed=1;l2save();if(typeof mxStage==="function")mxStage(m.k,2)}});
  if(st===9)document.querySelectorAll("[data-can]").forEach(b=>b.onclick=()=>{S.can=S.can||{};S.can[u.id]={v:b.dataset.can,t:Date.now()};save();document.querySelectorAll("[data-can]").forEach(x=>x.classList.toggle("on",x===b))})}
-function l2nav(){return`<div class="row lnav" style="margin-top:22px;justify-content:space-between"><button class="btn ghost" id="back" ${L.step===0?"disabled":""}>Back</button><button class="btn" id="next">${L.step===9?"Finish lesson":L.step===2&&L.grp+1<Math.ceil(L.u.v.length/5)?"More expressions":"Continue"}</button></div>`}
+function l2nav(){return`<div class="row lnav" style="margin-top:22px;justify-content:space-between"><button class="btn ghost" id="back" ${L.step===0?"hidden":""}>Back</button><button class="btn" id="next">${L.step===9?"Finish lesson":L.step===2&&L.grp+1<Math.ceil(L.u.v.length/5)?"More expressions":"Continue"}</button></div>`}
 function l2bindNav(){const b=$("#back"),n=$("#next");if(b)b.onclick=()=>{if(L.step===2&&L.grp>0){L.grp--;return renderL2()}l2go(-1)};if(n)n.onclick=()=>{if(L.step===9){L.ok=L.P1.ok+L.P2.ok;L.tries=L.P1.tries+L.P2.tries;actAdd("ls");return finishL()}if(L.step===2&&L.grp<Math.ceil(L.u.v.length/5)-1){L.grp++;renderL2();window.scrollTo(0,0);return}l2go(1)}}
 /* help buttons: Claude when connected, built-in help otherwise */
 function helpCtx(){if(!L||!L.u)return{};const u=L.u,st=L.step;let focus="";if(st===5||st===6){const P=st===5?L.P1:L.P2,e=P.q[Math.min(P.i,P.q.length-1)];if(e)focus=(e.q?e.q.replace(/<[^>]+>/g,""):"")+" | answer: "+(e.t==="mc"?e.o[0]:e.t==="order"?e.fr:(e.a||[])[0]||"")}else if(st===3)focus=u.g.h+": "+u.g.b.replace(/<[^>]+>/g," ").slice(0,900);else focus=keyLine(u)[1];return{u,st,focus}}
@@ -6094,13 +6340,15 @@ function speakAlong(u){
  rec.onerror=e=>{if(e.error!=="no-speech"){stop();out.textContent="Microphone unavailable. Turn off voice commands to practise with pauses."}};
  rec.onend=()=>{if(off)return;if(cmd==="arrête"||cmd==="stop")return stop();if(cmd==="répète")return step();if(cmd==="traduction"){out.textContent=en;timer=setTimeout(step,4000);return}next()};rec.start()}catch{stop();out.textContent="Try again with voice commands off."}})
  }
- button.onclick=()=>{if(button.dataset.run==="1"&&!off)return stop();i=0;off=false;button.dataset.run="1";button.textContent="Stop";window.addEventListener("hashchange",stop,{once:true});step()}
+ button.onclick=()=>{if(button.dataset.run==="1"&&!off)return stop();i=0;off=false;button.dataset.run="1";button.textContent="Stop";window.addEventListener("hashchange",stop,{once:true});step()};return ()=>{if(button.dataset.run==="1"&&!off)stop()}
 }
 function topicPractice(id){
  const u=dayTopic(),key=lday()+id+u.id,role=id==="speak"||id==="tutor";
  const mode=role?"role":id,tip=soundTip(u);
  const items=mode==="gram"?u.x:mode==="review"?u.v.slice(0,5):u.d;
- let i=0,miss=0;
+ let i=Math.min(S.trail?.[key]?.index||0,items.length-1),miss=0;
+ let stopRehearsal;
+
  function paint(){
  const v=items[i],fr=mode==="gram"?"":mode==="review"?v[0]:v[1],en=mode==="review"?v[1]:v[2];
  let prompt="",answer=fr,choices=null,lead="",help="",alts,listen=mode==="listen";
@@ -6111,12 +6359,12 @@ function topicPractice(id){
  else if(mode==="review"){prompt=fr;lead=playBtn(fr);choices=[en,...u.v.map(x=>x[1]).filter(x=>x!==en).slice(0,2)];answer=en;help=reveal(en,"Learn this expression")}
  else{prompt=mode==="fix"?"Write what you hear.":en;lead=mode==="fix"?playBtn(fr):"Write the French from the scene.";help=reveal(fr,"Show a hint")}
  const last=i===items.length-1,oral=role||mode==="accent";
- studyPage(u.lv+" · "+u.t+" · "+(i+1)+" / "+items.length,dailyTypes[id],`<div class="card">${lead}<p class="q">${esc(prompt)}</p>${help}
+ studyPage(u.lv+" · "+u.t+" · "+(i+1)+" / "+items.length,dailyTypes[id],`<div class="microbar" aria-hidden="true"><i style="width:${(i+1)*100/items.length}%"></i></div><div class="card">${lead}<p class="q">${esc(prompt)}</p>${help}
  ${oral?"":choices?`<div class="opts">${shuf([...new Set(choices)]).map(x=>`<button class="opt" data-pick="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:`<form id="tryline"><input aria-label="Your French answer" class="ans" required autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Check</button></form>`}
- <div role="status" id="linefb"></div><button id="linego" class="btn" ${oral?"":"hidden"}>${oral?"I said it · ":""}${last?"Finish":"Next"}</button></div>
+ <div role="status" id="linefb"></div><div class="spread"><button id="lineprev" class="chip" ${i?"":"hidden"}>Back</button><button id="linego" class="btn" ${oral?"":"hidden"}>${oral?"I said it · ":""}${last?"Finish":"Next"}</button></div></div>
  ${role?`<div class="card"><h3>Hands-free rehearsal</h3><p>Listen, then repeat during each pause. With voice commands on, say répète, traduction or stop during your turn.</p><label><input type="checkbox" id="voiceMic"> Voice commands using the microphone</label><p id="voiceState" aria-live="polite"></p><button class="btn ghost" id="voiceStart">Start voice practice</button> <a href="#tuteur-list">Free conversation</a></div>`:""}
  ${mode==="gram"?'<a href="#grammaire-lab">Explore other grammar</a>':""}`);
- if(role)speakAlong(u);
+ if(role)stopRehearsal=speakAlong(u);
  if(listen)$("#slowline").onclick=()=>say(fr,.65);
  const go=$("#linego"),fb=$("#linefb");
  function check(x){
@@ -6125,11 +6373,13 @@ function topicPractice(id){
  miss++;fb.innerHTML=`<div class="fb mid">${result?fbHead(result,false)+fbBody(result):"Try again."}${miss===1&&!choices?"":miss===1&&listen?" Listen again slowly.":`<p>${esc(answer)}</p>`}${miss>=2?mode==="gram"?u.g.b:`<p>${esc(fr)} · ${esc(en)}</p>${playBtn(fr,"sm")}`:""}</div>`;
  if(miss===1)mxAdd({k:"guided:"+u.id+":"+id+":"+i,cat:listen?"Listening":mode==="gram"?"Grammar":"Vocabulary",q:prompt,a:answer,got:x,say:fr,why:"Revisit "+u.t,src:"Today"});
  if(miss>=3){go.hidden=false;go.textContent="Review later and continue"}return}
- fb.innerHTML=`<div class="fb ok">${miss?"Correct after practice":"Correct"} · ${esc(fr||answer)}</div>`;go.hidden=false;go.focus();
+ fb.innerHTML=`<div class="fb ok">${miss?"Correct after practice":"Correct"} · ${esc(fr||answer)}</div>`;go.hidden=false;go.textContent=last?"Finish":"Next";app.querySelectorAll("[data-pick], #tryline input, #tryline button").forEach(b=>b.disabled=true);go.focus();
  }
- app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>check(b.dataset.pick));
+ app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{app.querySelectorAll("[data-pick]").forEach(x=>x.classList.remove("good","bad"));b.classList.add(b.dataset.pick===answer?"good":"bad");check(b.dataset.pick)});
  if($("#tryline"))$("#tryline").onsubmit=e=>{e.preventDefault();check(e.target.querySelector("input").value.trim())};
- go.onclick=()=>{if(!last){i++;miss=0;return paint()}trailSet(key);if(RT.run&&RB[RT.i]?.id===id)rtPause();if(!rtDone(id))rtMark(id,true);actAdd(({gram:"pg",listen:"li",tutor:"tu",fix:"fx"})[id]||id);location.hash="aujourdhui"}
+ function move(by){stopRehearsal?.();i+=by;miss=0;trailSet(key,{index:i});paint();window.scrollTo(0,0)}
+ $("#lineprev").onclick=()=>{if(i)move(-1)};
+ go.onclick=()=>{if(!last)return move(1);stopRehearsal?.();trailSet(key);if(RT.run&&RB[RT.i]?.id===id)rtPause();if(!rtDone(id))rtMark(id,true);actAdd(({gram:"pg",listen:"li",tutor:"tu",fix:"fx"})[id]||id);location.hash="aujourdhui"}
  }
  paint()
 }

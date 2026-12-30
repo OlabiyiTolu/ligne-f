@@ -416,6 +416,9 @@ h2{font-weight:750;font-weight:700;letter-spacing:-.02em}h3{letter-spacing:-.012
 .lbl{padding:6px 8px;border-radius:8px;cursor:pointer}
 .lbl.on{background:var(--sel)}
 .lbq .opts{gap:6px}.lbq .opt{min-height:42px;padding:8px 12px;font-size:15px}
+.lrow>span.tag{flex:none;align-self:center}
+button.lrow{width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;border-radius:0}
+button.lrow:hover{background:var(--sel)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>

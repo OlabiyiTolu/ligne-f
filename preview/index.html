@@ -4680,7 +4680,7 @@ function method(){const code=(()=>{try{return btoa(unescape(encodeURIComponent(J
  let armed=false;$("#rst").onclick=()=>{if(!armed){armed=true;$("#rst").textContent="Tap again to confirm";return}S={done:{},xp:0,streak:0,last:"",cards:{},min:0,dir:"fr",exams:{},voice:S.voice,err:{},miss:[],rate:1,type:false};save();$("#bkm").textContent="Progress reset";$("#rst").textContent="Reset all progress";armed=false}}
 
 /* ================= v7: Claude (Haiku 5.5) — the key stays on this device ================= */
-const AI_MODEL="claude-haiku-5-5",AIK="lignef-ai",AI_IN=0.10/1e6,AI_OUT=0.50/1e6;
+const AI_MODEL="claude-haiku-5-5",AIK="lignef-preview-ai",AI_IN=0.10/1e6,AI_OUT=0.50/1e6;
 function aiCfg(){try{return JSON.parse(localStorage.getItem(AIK)||"{}")||{}}catch(e){return{}}}
 function aiSet(o){const c=Object.assign(aiCfg(),o);try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}return c}
 const aiOn=()=>!!aiMode();
